@@ -437,7 +437,7 @@ A test case can be `VALID` while `NOT RUN`. A test case with a useful idea but a
 - Prompt templates in AI-01, AI-02, AI-03, and AI-05 are useful for reproducibility but are not automatically verbatim records of the exact prompt entered in the original conversation.
 - AI-06 has a detailed prompt retained in `AI_AUDIT_ENTRY_FR07_AI06.md`.
 - AI-07 was produced from a short continuation instruction plus the HW06 audit criteria. Do not claim a separate long user prompt was entered verbatim.
-- Copilot's five-case extension design was completed and logged; the test cases themselves have not been executed.
+- Copilot's five-case extension design was completed and logged. At the time this section was first written they had not been executed; the later full workbook run and current results are recorded in Section 10.
 
 ---
 
@@ -456,12 +456,13 @@ A test case can be `VALID` while `NOT RUN`. A test case with a useful idea but a
 | FR-14 AI candidate tests and audit | 35 candidates; 18 VALID, 17 INCOMPLETE, 0 INVALID; five additional proposals accepted as a batch |
 | FR-07 AI candidate tests and audit | 35 candidates; draft audit has 26 VALID, 9 INCOMPLETE, 0 INVALID |
 | Five manual Postman cases | Student executed; screenshots/results supplied in conversation |
-| Five additional FR-07 student-designed cases beyond the 35 AI cases | STU_FR07_001 through STU_FR07_005; KEEP accepted as a batch |
-| Copilot execution for student extension | Completed; Copilot SDK in VS Code artifact and prompt record are logged |
-| Execution of all 35 AI-generated tests for every API | Not yet completed; workbook execution summaries identify the subset actually exercised |
-| Local Newman execution | Expanded run recorded as HTML, sanitized JSON, and log; 25 requests, 33 assertions, three failures (duplicate product and two role-boundary checks) |
-| Per-feature Newman reports | Created for FR-05, FR-07, and FR-14; reports record only the selected collection folders and required smoke/setup requests |
-| FR-05/FR-14 Postman coverage | Dedicated FR-05 search and FR-14 category/authentication folders added; positive admin CRUD remains unautomated because no admin credential is stored |
+| Five additional FR-07 student-designed cases beyond the 35 AI cases | STU_FR07_001 through STU_FR07_005; KEEP accepted as a batch; later execution results are in the workbook |
+| Copilot execution for student extension | Cases were attempted in the full workbook run; outcomes include PASS and BLOCKED as recorded in the workbook |
+| Execution status for the workbook | All 125 cases have a status: 68 PASS, 15 FAIL, 42 BLOCKED, 0 NOT RUN. The 105 previously unrun cases were attempted in the full run |
+| Latest full workbook Newman run | 139 requests, 104 assertions, 11 failed assertions; HTML, sanitized JSON, and CLI log are saved under `reports/newman/HW06_Workbook_All_Test_Cases_20261203.*` |
+| Earlier expanded all-API Newman run | Historical report: 25 requests, 33 assertions, three failures (duplicate product and two role-boundary checks); superseded for workbook coverage by the full workbook run |
+| Per-feature Newman reports | FR-05, FR-07, and FR-14 reports record selected collection folders and smoke/setup requests; full workbook run is a separate report |
+| FR-05/FR-14 Postman coverage | Dedicated FR-05 search and FR-14 category/authentication folders added. The checked-in collection does not store admin credentials; the workbook run used a temporary isolated setup |
 | FR-05/FR-14 per-feature screenshots | PENDING_HUMAN; Newman HTML/logs are saved, but these are not screenshots |
 | Postman Desktop Console screenshot | PENDING_HUMAN; imported script is visible in Desktop, but the Console screenshot could not be captured/saved through Computer Use |
 | GitHub Actions CI/CD evidence | Still absent; hosted pass/fail runs and screenshots remain outstanding |
@@ -470,7 +471,7 @@ A test case can be `VALID` while `NOT RUN`. A test case with a useful idea but a
 
 ## 7. Declaration for Final Submission
 
-This report documents the AI assistance used during HW06 based on the available conversation and saved artifacts. It includes explicit limitations where exact prompts or timestamps were not retained. The student accepted the proposed case/verdict disposition as a batch KEEP decision; execution and final submission checks remain outstanding. No unexecuted test result, screenshot, GitHub Actions run, or exact timestamp is claimed as genuine evidence.
+This report documents the AI assistance used during HW06 based on the available conversation and saved artifacts. It includes explicit limitations where exact prompts or timestamps were not retained. The student accepted the proposed case/verdict disposition as a batch KEEP decision. The full workbook execution is recorded in Section 10; screenshots and GitHub Actions evidence remain outstanding. No unexecuted test result, screenshot, GitHub Actions run, or exact timestamp is claimed as genuine evidence.
 
 ## 8. Supplemental Interaction — Complete Remaining HW06 Artifacts
 
@@ -518,5 +519,19 @@ The tool name is recorded as **Copilot SDK in VS Code**, matching the assistant 
 | Clarification | The user identified VS Code Explorer and selected AI test-case design documents, separate Newman HTML/JSON/log reports, per-FR screenshots, and Postman folders/requests; exact filenames were not yet checked. |
 | Inputs | Assignment PDF supplied earlier; current repository artifacts; EShop API specification and SRS; existing Postman collection and workbook |
 | AI output | Added consolidated FR-05 and FR-14 design records for analysis, partitions, boundaries, security, response schema, generation, audit, and student additions. Existing FR-07 documents were verified. Generated dedicated Newman HTML, sanitized JSON, and CLI logs for all three FRs. Updated workbook evidence links and removed stale NOT RUN notes from executed cases. |
-| Execution results | FR-05: 2 requests / 3 assertions / 0 failures. FR-07: 14 / 21 / 1 failure. FR-14: 13 / 17 / 2 failures. Runs used a temporary copy of the backend/database; the source SUT database was not changed. |
+| Execution results at that stage | FR-05: 2 requests / 3 assertions / 0 failures. FR-07: 14 / 21 / 1 failure. FR-14: 13 / 17 / 2 failures. These per-feature runs used a temporary copy of the backend/database and were later supplemented by the full workbook run in Section 10. |
 | Limits | The collection already has folders for all three FRs; these are selected executable requests, not all 35 AI candidates. Genuine FR-05/FR-14 screenshots and the Postman Console screenshot remain PENDING_HUMAN because the available UI interface cannot save desktop captures to repository paths. GitHub Actions runs also remain pending. |
+
+## 10. Supplemental Interaction — Full Workbook Execution
+
+| Field | Record |
+|---|---|
+| AI tool | Copilot SDK in VS Code |
+| Date | 2026-12-03 |
+| User instruction | “chạy thực thi hết luôn đi chờ gì nữa” |
+| Inputs | `test-cases/HW06_Test_Cases.xlsx`, the Postman collection, the EShop API/SRS materials, and an isolated copy of the SUT |
+| Work performed | Attempted all 105 workbook cases that had been marked `NOT RUN`, using a temporary Newman collection and fresh isolated database. Prior recorded results were preserved. Cases without a defensible expected-result oracle were marked `BLOCKED`, not reported as passing. |
+| Newman result | 139 requests, 104 assertions, 11 failed assertions. The run is saved as `reports/newman/HW06_Workbook_All_Test_Cases_20261203.html`, sanitized `.json`, and `.log`. The source SUT database was not modified; raw output containing credentials/tokens was not copied into the repository. |
+| Final workbook status | FR-05: 33 PASS / 0 FAIL / 7 BLOCKED; FR-07: 12 PASS / 5 FAIL / 28 BLOCKED; FR-14: 23 PASS / 10 FAIL / 7 BLOCKED. Total: 68 PASS / 15 FAIL / 42 BLOCKED / 0 NOT RUN. |
+| Interpretation | The 11 failed Newman assertions and 15 workbook `FAIL` statuses are different measures: workbook totals also retain earlier recorded results. The 42 `BLOCKED` cases were attempted but lack a clear oracle in the available requirements. |
+| Remaining evidence | Genuine FR-05/FR-14 screenshots, the Postman Desktop Console screenshot, and GitHub Actions evidence remain PENDING_HUMAN. Local Newman reports are not CI evidence. |
