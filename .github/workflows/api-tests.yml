@@ -5,40 +5,68 @@ on:
   pull_request:
   workflow_dispatch:
 
+env:
+  # EShop SUT pinned to a known commit of the official repository.
+  SUT_REPOSITORY: ttbhanh/eshop-sut
+  SUT_REF: 85af3ba875c88283615e22cb108f13e2fccaf0e9
+  # The SUT runs on this runner, so Newman targets localhost.
+  BASE_URL: http://localhost:3000
+
 jobs:
   newman:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout HW06 tests
         uses: actions/checkout@v4
+
+      - name: Checkout EShop SUT
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SUT_REPOSITORY }}
+          ref: ${{ env.SUT_REF }}
+          path: eshop-sut
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
+      - name: Validate required configuration
+        env:
+          STUDENT_ID: ${{ vars.STUDENT_ID }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+        run: |
+          test -n "$STUDENT_ID" || { echo "Repository variable STUDENT_ID is required."; exit 1; }
+          test -n "$ADMIN_EMAIL" || { echo "Repository secret ADMIN_EMAIL is required."; exit 1; }
+          test -n "$ADMIN_PASSWORD" || { echo "Repository secret ADMIN_PASSWORD is required."; exit 1; }
+
+      - name: Install and start the SUT backend
+        working-directory: eshop-sut/backend
+        run: |
+          npm ci
+          nohup node server.js > "$RUNNER_TEMP/sut.log" 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS "$BASE_URL/api/categories" > /dev/null; then echo "SUT is up at $BASE_URL"; exit 0; fi
+            sleep 1
+          done
+          echo "SUT did not start"; cat "$RUNNER_TEMP/sut.log"; exit 1
+
       - name: Install Newman and HTML reporter
         run: npm install --global newman newman-reporter-htmlextra
 
-      - name: Validate required configuration
+      - name: Run API regression collection
         env:
-          BASE_URL: ${{ vars.BASE_URL }}
-          STUDENT_ID: ${{ vars.STUDENT_ID }}
-        run: |
-          test -n "$BASE_URL" || { echo "Repository variable BASE_URL is required and must be reachable from this runner."; exit 1; }
-          test -n "$STUDENT_ID" || { echo "Repository variable STUDENT_ID is required."; exit 1; }
-
-      - name: Run API collection
-        env:
-          BASE_URL: ${{ vars.BASE_URL }}
           STUDENT_ID: ${{ vars.STUDENT_ID }}
           ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
         run: |
           mkdir -p reports/newman
-          newman run postman/HW06_Collection.json \
+          newman run postman/HW06_CI_Regression.json \
             --env-var "baseUrl=${BASE_URL}" \
-            --env-var "studentId=${STUDENT_ID}"             --env-var "adminEmail=${ADMIN_EMAIL}"             --env-var "adminPassword=${ADMIN_PASSWORD}" \
+            --env-var "studentId=${STUDENT_ID}" \
+            --env-var "adminEmail=${ADMIN_EMAIL}" \
+            --env-var "adminPassword=${ADMIN_PASSWORD}" \
             --reporters cli,htmlextra \
             --reporter-htmlextra-export reports/newman/newman-report.html \
             --reporter-htmlextra-skipSensitiveData \
