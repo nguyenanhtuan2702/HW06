@@ -405,8 +405,8 @@ Recommend KEEP for STU-001, STU-003, STU-004, and STU-005, and KEEP STU-002 in i
 | `reports/newman/FR05_Newman_20261203.html` / `.json` / `.log` | Dedicated FR-05 folder run | 2 requests, 3 assertions, 0 failures |
 | `reports/newman/FR07_Newman_20261203.html` / `.json` / `.log` | Dedicated FR-07 run including smoke/setup requests | 14 requests, 21 assertions, 1 duplicate-product failure |
 | `reports/newman/FR14_Newman_20261203.html` / `.json` / `.log` | Dedicated FR-14 run including smoke/setup requests | 13 requests, 17 assertions, 2 regular-user role-boundary failures |
-| `evidence/pre-request/X-Student-Id-Console.png` | Postman Desktop Console screenshot | PENDING_HUMAN; imported script is visible in Desktop, but Console screenshot capture/save remains unavailable |
-| `evidence/FR-05/` and `evidence/FR-14/` | Feature-specific application screenshots | Directories created; genuine screenshots remain PENDING_HUMAN because this interface cannot save desktop captures to repository paths |
+| `evidence/pre-request/X-Student-Id-Console.png` | Postman Desktop Console screenshot | Captured by the student in Postman Desktop: the Console shows `X-Student-Id: 23120184` logged by the collection pre-request script |
+| `evidence/FR-05/` and `evidence/FR-14/` | Feature-specific application screenshots | Done in interaction 15 (Section 11.6): Postman Desktop screenshots of 7 key failing cases |
 
 ---
 
@@ -462,12 +462,12 @@ A test case can be `VALID` while `NOT RUN`. A test case with a useful idea but a
 | Student-extension execution | All STU cases run in the full collection run (Section 11): STU_FR05_003, STU_FR07_001/003/005, STU_FR14_001/002 FAIL; the rest PASS |
 | Execution status for the workbook | All 125 cases executed from the committed collection: 78 PASS, 47 FAIL, 0 BLOCKED, 0 NOT RUN (Section 11) |
 | Latest full Newman run | `reports/newman/HW06_Full_Collection_20261203.*`: 130 collection requests, 291 assertions, 64 failed; supersedes the Section 10 run |
-| Bug reports | 12 bugs in `docs/BUG_REPORTS.md`; GitHub Issues not yet created |
+| Bug reports | 12 bugs in `docs/BUG_REPORTS.md`; GitHub Issues #204–#215 on `nguyenanhtuan2702/eshop-sut` |
 | Earlier expanded all-API Newman run | Historical report: 25 requests, 33 assertions, three failures (duplicate product and two role-boundary checks); superseded for workbook coverage by the full workbook run |
 | Per-feature Newman reports | FR-05, FR-07, and FR-14 reports record selected collection folders and smoke/setup requests; full workbook run is a separate report |
 | Postman coverage | One request per workbook case in folders `01`–`03` of the committed collection; admin credentials come from the private environment only |
-| FR-05/FR-14 per-feature screenshots | PENDING_HUMAN; Newman HTML/logs are saved, but these are not screenshots |
-| Postman Desktop Console screenshot | PENDING_HUMAN; imported script is visible in Desktop, but the Console screenshot could not be captured/saved through Computer Use |
+| FR-05/FR-14 per-feature screenshots | Postman Desktop screenshots of 7 key failing cases in `evidence/FR-05/` and `evidence/FR-14/` (Section 11.6) |
+| Postman Desktop Console screenshot | Captured by the student in Postman Desktop: the Console shows `X-Student-Id: 23120184` logged by the collection pre-request script |
 | GitHub Actions CI/CD evidence | Passing run 47138102110 (commit 014312c) and failing run 47138317711 (commit 884ce8e) with screenshots; see `docs/CI_CD_REPORT.md` |
 
 ---
@@ -559,6 +559,19 @@ The tool name is recorded as **Copilot SDK in VS Code**, matching the assistant 
 | 6 | “Commit the working tree changes with a sensible message.” | Commit `2d964a5`. |
 | 7 | “Tiếp theo nên làm gì” | Proposed order: CI/CD, GitHub Issues, screenshots, student-only items, packaging. |
 | 8 | “làm mấy phần này cho tôi lun đi làm trên github này https://github.com/nguyenanhtuan2702/HW06 phần chụp ảnh bạn chụp dùm tui lun cũng được” (with the CI/CD plan pasted) | CI/CD pipeline and both sample runs (11.3). |
+| 9 | “làm phần github issues rồi push lên phần issues của repo này https://github.com/nguyenanhtuan2702/eshop-sut nhấn mạnh chỉ push phần gits issue lên thôi không được push gì lên hết” | 12 GitHub Issues created (11.4); no git push. |
+| 10 | “oke tiếp theo nên làm gì” | Listed the remaining items: self-drawn diagram, Console screenshot, FR-05/FR-14 Postman screenshots, oracle review, AI Critique, self-assessment, commit/push, PDFs, ZIP. |
+| 11 | “Sơ đồ Agent Skill tự vẽ bằng draw.io, Excalidraw hoặc công cụ tương tự, lưu thành agent-skill/diagram.png. Bạn có thể dựa theo agent-skill/pseudocode.md, nhưng phải tự vẽ. này vẽ sao á” | Explained how to read the pseudocode and how to draw a flowchart in draw.io / Excalidraw. No diagram was produced. |
+| 12 | “cho tui xin 1 promt để nhờ lucichart vẽ dùm” | Declined: the assignment requires a self-drawn diagram, so no prompt for an AI drawing tool was written. |
+| 13 | “agent-skill/pseudocode.md. giờ có ổn tham khảo để vẽ chưa” | Reviewed the pseudocode and listed six gaps against the process actually used (11.5). |
+| 14 | “chỉnh dùm tui trc khi tôi vẽ” | Revised `agent-skill/pseudocode.md` (11.5). |
+| 15 | “trong lúc tui vẽ thì bạn làm phần này đi Ảnh FR-05 và FR-14 trong Postman: vài ảnh của các ca FAIL quan trọng, như STU_FR05_003 (SQL injection) và TC_FR14_AI_007 (user thường tạo được danh mục). Nếu tiện, kéo thả luôn ảnh vào issue tương ứng.” | Postman Desktop screenshots of 7 key failing cases (11.6). |
+| 16 | (pasted list of stale statements to fix: AI_CRITIQUE “unexecuted proposals”, AI_AUDIT Console screenshot PENDING_HUMAN, report §13) | Replaced the stale AI_CRITIQUE sentence; marked the Console and FR-05/FR-14 screenshots as captured in §3/§6 and report §6/§8; added a dated status note to the pre-execution FR-05/FR-07/FR-14 design records instead of rewriting them; rewrote report §13. |
+| 17 | “Tui tên Nguyễn Anh Tuấn, MSSV:23120184, lớp Kiểm thử phần mềm - CQ2023/31, link repo bài tập :https://github.com/nguyenanhtuan2702/HW06 bổ sug” (with the two report items to complete) | Filled student name, class and repository URL in the report and README. Asked the student two questions; the student answered that the group-duplication check was done (no duplicate) and that they agree with all Section 4 oracles and the 12 bug reports. Both decisions are recorded in report §2 and §4. |
+| 18 | “không cái đó là do tui vẽ ghi vô báo cáo dùm” | Recorded `agent-skill/diagram.png` (Lucidchart) as drawn by the student, per the student's statement, in report §13, README and Section 11.5. |
+| 19 | “viết dùm tôi pâhnf AI crituq dùm” | Rewrote `docs/AI_CRITIQUE.md` as a first-person draft covering all three APIs, based on facts in this record (BUG-01/BUG-02 hidden by BLOCKED oracles, the cart SQL-string case, the missing-price case). The file states that it was drafted with Claude Code. |
+| 20 | “Chấm điểm dùm tôi đi phần agent thì mai tui mới quay video chắc cho 8 hoặc 9 đi” | Filled the README self-assessment as suggested values: FR-05 28, FR-07 29, FR-14 28, Agent Skills 8 (the student's range 8–9; video not yet recorded); total 93. |
+| 21 | “tạm thơi commit + push + cậm nhật commit log + xuất pdf các file cần thiết có gì mai tui tự zip nhớ chừa chổ để mai tui dan link video agent” | Added a video-link placeholder in report §10, embedded the GitHub Issues screenshots in `BUG_REPORTS.md`, removed the work-in-progress labels, exported PDFs (report, AI audit, AI critique, bug reports, CI/CD report, README) with headless Chrome, committed and pushed, and refreshed `docs/commit-log.txt`. |
 
 ### 11.2 Work performed in interaction 5
 
@@ -576,3 +589,32 @@ The tool name is recorded as **Copilot SDK in VS Code**, matching the assistant 
 - With the student's permission, set the repository variable `STUDENT_ID` and secrets `ADMIN_EMAIL`, `ADMIN_PASSWORD` with `gh`, and pushed to `main`.
 - Passing sample: commit `014312c`, run 47138102110, 199 assertions, 0 failed. Failing sample: commit `884ce8e` (adds TC_FR07_DUPLICATE_001 / BUG-03), run 47138317711, 201 assertions, 1 failed. A third commit restores the passing suite.
 - With the student's permission, captured screenshots of both runs with headless Chrome (signed out, so step logs are hidden), downloaded each run's Newman log and HTML artifact with `gh`, and screenshotted the artifacts. Files are in `evidence/ci/pass/` and `evidence/ci/fail/`. These are captures of the real runs; nothing was edited.
+
+### 11.4 Work performed in interaction 9 (GitHub Issues)
+
+- Created issues #204–#215 on `nguyenanhtuan2702/eshop-sut` with `gh issue create`, label `bug`, title `[HW06][BUG-xx] …`. Each body is taken from `docs/BUG_REPORTS.md` and adds the environment, the test case IDs, and links to the Newman report, bug report, and collection in the HW06 repository (pinned to commit `2f68315`).
+- BUG-03, BUG-05 and BUG-06 embed the student's existing Postman screenshots from `evidence/FR-07/` (already in the HW06 repository). GitHub only accepts image uploads through the web editor, so the issues were first created without other screenshots. The student later attached the two Postman screenshots of each key FR-05/FR-14 case (Section 11.6) to #204, #205 and #211–#215; `gh issue view` shows two `user-attachments` images in each of those issue bodies.
+- Captured each issue page and the filtered issue list with headless Chrome into `evidence/bugs/`.
+- As instructed, nothing was pushed to any repository: the documentation updates are local, uncommitted changes.
+
+### 11.5 Work performed in interaction 14 (pseudocode revision)
+
+`agent-skill/pseudocode.md` was revised so that it matches the process used in this assignment:
+
+1. Added a response-schema step (JSON Schema built from the specification).
+2. Marked each step `[AI]`, `[CODE]` or `[HUMAN]`, with one AI prompt per technique (partitions, boundaries, state transitions, security, schema).
+3. Required a concrete oracle for every case, with its source (`SPEC | SRS | SEC | RFC | NONE`); "record the response" is no longer allowed.
+4. Added an explicit human review gate (VALID / INVALID / INCOMPLETE, oracle correction, at least 5 student-added cases).
+5. Added export (workbook, Postman collection), Newman execution, and the FAIL → confirm → bug report or back-to-review loop.
+6. Added a coverage loop until the targets are met (at least 35 cases per API, all four categories).
+
+Claude Code did not draw or generate `agent-skill/diagram.png`. The student provided the diagram, drawn in Lucidchart, and states it is self-drawn.
+
+### 11.6 Work performed in interaction 15 (FR-05 / FR-14 Postman screenshots)
+
+- With the student's permission, Claude Code controlled Postman Desktop through computer use. It imported `postman/HW06_Collection.json` as a copy ("HW06 - API Testing Copy"), leaving the student's original collection unchanged. It also imported a temporary environment "HW06 - Evidence (localhost:3000)" with `baseUrl`, `studentId` and an admin JWT obtained from the local SUT; Postman moved the JWT into its Local Vault.
+- Each case was sent once against the student's local SUT at `http://localhost:3000`, and two screenshots were saved per case: request + response (`<CaseID>_Response.png`) and test results (`<CaseID>_Tests.png`). The cases are one per FR-05/FR-14 bug: STU_FR05_003 (BUG-01), TC_FR05_AI_032 (BUG-02), TC_FR14_AI_007 (BUG-08), TC_FR14_AI_008 (BUG-09), TC_FR14_AI_030 (BUG-10), TC_FR14_AI_032 (BUG-11), TC_FR14_AI_033 (BUG-12). All seven failed in the same way as in the reference run.
+- The screenshots are unedited (converted from JPEG to PNG only). No password or JWT value is visible.
+- References were added to `docs/BUG_REPORTS.md`, report §6, `evidence/README.md`, and the workbook's Evidence column.
+- A misplaced click opened a Postman AI chat about TC_FR14_AI_033; it suggested a code change and stated that it changed nothing. No suggestion was accepted.
+

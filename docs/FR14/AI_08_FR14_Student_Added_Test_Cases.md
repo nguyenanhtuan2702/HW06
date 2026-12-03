@@ -1,5 +1,7 @@
 # AI-08 - FR-14 Student-Added Test Proposals
 
+> **Status update (2026-12-04):** This is a design record written before execution. Its `NOT RUN` / pending statements are historical. All 125 workbook cases were later executed from `postman/HW06_Collection.json` (78 PASS, 47 FAIL, 0 BLOCKED, 0 NOT RUN). Current results are in `test-cases/HW06_Test_Cases.xlsx`, `reports/newman/HW06_Full_Collection_20261203.*` and `docs/report.md` §6; bugs are in `docs/BUG_REPORTS.md`.
+
 The student accepted these five proposed KEEP dispositions as a batch on 2026-12-03. They remain NOT RUN unless the workbook records an execution.
 
 | ID | Distinct contribution | Review note |

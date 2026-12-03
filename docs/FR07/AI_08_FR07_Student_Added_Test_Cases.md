@@ -1,5 +1,7 @@
 # AI-08 - FR-07 Student-Added Test Cases
 
+> **Status update (2026-12-04):** This is a design record written before execution. Its `NOT RUN` / pending statements are historical. All 125 workbook cases were later executed from `postman/HW06_Collection.json` (78 PASS, 47 FAIL, 0 BLOCKED, 0 NOT RUN). Current results are in `test-cases/HW06_Test_Cases.xlsx`, `reports/newman/HW06_Full_Collection_20261203.*` and `docs/report.md` §6; bugs are in `docs/BUG_REPORTS.md`.
+
 ## 1. Objective
 
 This report extends the existing FR-07 cart suite with five original test cases that were not covered by the 35 AI-generated candidates or the five existing manual cases. The cases focus on multi-request state consistency, JWT-session state, client-controlled price integrity, ownership spoofing, and missing price data.

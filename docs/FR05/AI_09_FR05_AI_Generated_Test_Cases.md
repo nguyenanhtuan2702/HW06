@@ -1,5 +1,7 @@
 # AI-09 — FR-05 Product Listing / Search Test Cases
 
+> **Status update (2026-12-04):** This is a design record written before execution. Its `NOT RUN` / pending statements are historical. All 125 workbook cases were later executed from `postman/HW06_Collection.json` (78 PASS, 47 FAIL, 0 BLOCKED, 0 NOT RUN). Current results are in `test-cases/HW06_Test_Cases.xlsx`, `reports/newman/HW06_Full_Collection_20261203.*` and `docs/report.md` §6; bugs are in `docs/BUG_REPORTS.md`.
+
 - **Assignment:** HW06 — API Testing
 - **Feature:** FR-05 — Product Listing / Search
 - **Sources:** EShop API Specification §3.1; EShop SRS FR-05; implementation observations were used only to understand the selected route, not as requirements.

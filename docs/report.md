@@ -1,11 +1,11 @@
-# HW06 — API Testing Report (Work in Progress)
+# HW06 — API Testing Report
 
 ## 1. General Information
 
 - Student ID: 23120184
-- Student name: **Student to complete**
-- Course / class: **Student to complete**
-- Public GitHub repository: **Student to add after publication**
+- Student name: Nguyễn Anh Tuấn
+- Course / class: Kiểm thử phần mềm — CQ2023/31
+- Public GitHub repository: https://github.com/nguyenanhtuan2702/HW06
 - SUT repository: https://github.com/ttbhanh/eshop-sut
 - Execution environment: Windows; SUT base URL `http://localhost:3000` (spec default) for Postman Desktop, and `http://localhost:3301` for the isolated Newman runs (a copy of the EShop backend with a fresh seeded database, so the developer's own SUT data is never modified); local Node.js v24.15.0 and Newman v6.2.3. Postman export metadata reports v12.39.4.
 
@@ -17,7 +17,7 @@
 | B | Shopping Cart | FR-07 | GET, POST | `/api/cart` | Exercises JWT-protected cart operations and state transitions. |
 | C | Category Management | FR-14 | GET, POST, PUT, DELETE | `/api/categories` | Exercises category listing and admin-protected changes. |
 
-**Pending student check:** Confirm the selected API set is not duplicated by another group member. The endpoint/method inventory is from API Specification §§3.1, 3.4, and 4.1–4.2. FR-12 supplies the admin-role rule for category writes.
+**Group check (2026-12-04):** The student confirmed with the group that no other member selected the same API set. The endpoint/method inventory is from API Specification §§3.1, 3.4, and 4.1–4.2. FR-12 supplies the admin-role rule for category writes.
 
 ## 3. Test Design and AI Generation
 
@@ -59,7 +59,7 @@ For every AI-generated case, the workbook records a `VALID`, `INVALID`, or `INCO
 | Category name rules | 4xx for missing, empty, null or whitespace-only name | SRS FR-14 |
 | Unsupported method / protocol checks | HEAD: 200 with empty body; PATCH: 4xx and no change; repeated/odd parameters: no 5xx | RFC 9110, API spec method list |
 
-The student should review this table before submission; it is the main human-audit decision added in this revision.
+**Student review (2026-12-04):** The student reviewed this oracle table and the 12 bug reports in `docs/BUG_REPORTS.md` and accepted them without changes.
 
 ## 5. Original Test Cases
 
@@ -70,7 +70,7 @@ The student accepted all 15 new original-case KEEP recommendations as a batch: f
 - Tool and version: Postman export metadata v12.39.4; local Newman v6.2.3; local Node.js v24.15.0.
 - Postman collection: `postman/HW06_Collection.json`. Folder `00 - Smoke Tests` logs in the regular user and the admin; folders `01`–`03` contain **one request per workbook test case** (40 FR-05, 45 FR-07, 40 FR-14). Each request name starts with its Test Case ID, so every workbook row maps to exactly one request in the report.
 - Environment: `postman/environments/HW06_Local.postman_environment.json` (private, git-ignored) holds `baseUrl`, `studentId`, `adminEmail`, `adminPassword`; the committed template `local.template.json` has the same keys with empty credentials. Admin credentials are never stored in the collection.
-- The collection-level pre-request script reads `studentId`, upserts `X-Student-Id`, and logs its value; helper requests sent from scripts (`pm.sendRequest`) add the same header. Capturing a genuine Postman Console screenshot remains **PENDING_HUMAN** at `evidence/pre-request/X-Student-Id-Console.png`.
+- The collection-level pre-request script reads `studentId`, upserts `X-Student-Id`, and logs its value; helper requests sent from scripts (`pm.sendRequest`) add the same header. The Postman Desktop Console screenshot `evidence/pre-request/X-Student-Id-Console.png` shows the logged `X-Student-Id: 23120184` for each request.
 - Test isolation: each FR-07 case registers a fresh user in the folder pre-request, so its cart starts empty; FR-14 write cases create their own disposable categories. The run uses an isolated backend copy with a fresh database at `http://localhost:3301`.
 - Current run: `reports/newman/HW06_Full_Collection_20261203.html` (htmlextra, sensitive data skipped), sanitized JSON `HW06_Full_Collection_20261203.json` (request names, URLs without credentials, status codes, assertion results, and per-case PASS/FAIL), and CLI log `HW06_Full_Collection_20261203.log`. Command:
 
@@ -80,7 +80,7 @@ The student accepted all 15 new original-case KEEP recommendations as a batch: f
 
 - Result: 130 collection requests (5 smoke + 125 cases; Newman's request counter shows 337 because it also counts helper requests sent from scripts), 291 assertions, 64 failed assertions, across 47 failing cases. All request URLs use host `localhost:3301`.
 - Older reports in `reports/newman/` (`HW06_Newman_All_APIs_*`, `FR05/FR07/FR14_Newman_*`, `FR07_*`, `HW06_Newman_Full_*`) are historical runs of earlier, smaller versions of the collection and are kept for traceability only. The earlier `HW06_Workbook_All_Test_Cases_20261203.*` run was removed because its temporary collection was never committed, so it could not be reproduced from this repository.
-- The FR-07 evidence folder contains existing screenshots. FR-05 and FR-14 screenshot folders are still empty (**PENDING_HUMAN**); HTML/log reports are not screenshots.
+- Screenshots: `evidence/FR-07/` holds the student's FR-07 Postman screenshots. `evidence/FR-05/` and `evidence/FR-14/` hold Postman Desktop screenshots of one failing case per FR-05/FR-14 bug (STU_FR05_003, TC_FR05_AI_032, TC_FR14_AI_007, 008, 030, 032, 033): `<CaseID>_Response.png` shows the request and response, `<CaseID>_Tests.png` the test results. They were re-run on 2026-12-03 against the local SUT at `http://localhost:3000` (imported copy of `postman/HW06_Collection.json`) and reproduce the reference-run failures.
 
 | API | Defined | Executed | Passed | Failed | Blocked | Not run | Bugs |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -110,7 +110,7 @@ Full reports with steps, expected/actual results, requirement references, and ev
 | BUG-11 | Category delete leaves products with a dangling `category_id` | Medium | TC_FR14_AI_032 |
 | BUG-12 | Malformed JSON returns a stack trace | Low | TC_FR14_AI_033 |
 
-Bugs the AI missed: BUG-01 and BUG-04 were found by student-added cases; BUG-02 and BUG-07 were hidden because the AI cases only "recorded" the response, or were marked PASS without checking what was accepted. GitHub Issues have **not** been created yet; each issue, its URL and its screenshot must be added from the real Issues page.
+Bugs the AI missed: BUG-01 and BUG-04 were found by student-added cases; BUG-02 and BUG-07 were hidden because the AI cases only "recorded" the response, or were marked PASS without checking what was accepted. All 12 bugs are filed as GitHub Issues on the SUT fork: [nguyenanhtuan2702/eshop-sut #204–#215](https://github.com/nguyenanhtuan2702/eshop-sut/issues?q=is%3Aissue%20HW06%20in%3Atitle) (BUG-01 = #204 … BUG-12 = #215). Screenshots of each issue page: `evidence/bugs/`.
 
 ## 8. Postman Features Used
 
@@ -129,7 +129,7 @@ Bugs the AI missed: BUG-01 and BUG-04 were found by student-added cases; BUG-02 
 | Dynamic data | Unique e-mails and names from `Date.now()` / random numbers |
 | Newman CLI + htmlextra reporter | Local runs and the GitHub Actions workflow |
 
-Newman execution confirms the script log, and the imported Desktop collection contains the script. The genuine Desktop Console screenshot remains **PENDING_HUMAN**. Not used yet: monitors, mock servers, and data-file (CSV/JSON) runs in the Collection Runner.
+Newman execution confirms the script log, and the Desktop Console screenshot `evidence/pre-request/X-Student-Id-Console.png` shows it in Postman. Not used yet: monitors, mock servers, and data-file (CSV/JSON) runs in the Collection Runner.
 
 ## 9. CI/CD Integration
 
@@ -149,11 +149,11 @@ See `CI_CD_REPORT.md` and `evidence/ci/`.
 - Design overview: Parse authoritative requirements, derive traceable test candidates, flag unspecified oracles, and record human approval before execution.
 - Self-drawn diagram: `agent-skill/diagram.png`
 - Pseudocode: `agent-skill/pseudocode.md`
-- Demonstration video: Optional; none recorded.
+- Demonstration video (YouTube): _link to be added_
 
 ## 11. Limitations and Lessons Learned
 
-Key lessons proposed for review: separate requirements from examples and implementation observations; do not claim a security property from an unrelated input probe; use NEEDS CLARIFICATION when the oracle is absent; keep verdicts separate from execution outcomes; and never fabricate runs, screenshots, issues, or AI interactions. A further lesson: an exploratory "record the response" oracle hides real defects. Three of the high-severity bugs (BUG-01, BUG-02, BUG-04) were first recorded as BLOCKED or exploratory, and only surfaced once each case was given an explicit, requirement-based expected result. All 125 cases are now executed with PASS/FAIL results. The self-drawn diagram and GitHub CI runs remain outstanding.
+Key lessons proposed for review: separate requirements from examples and implementation observations; do not claim a security property from an unrelated input probe; use NEEDS CLARIFICATION when the oracle is absent; keep verdicts separate from execution outcomes; and never fabricate runs, screenshots, issues, or AI interactions. A further lesson: an exploratory "record the response" oracle hides real defects. Three of the high-severity bugs (BUG-01, BUG-02, BUG-04) were first recorded as BLOCKED or exploratory, and only surfaced once each case was given an explicit, requirement-based expected result. All 125 cases are now executed with PASS/FAIL results, and both sample GitHub Actions runs are recorded.
 
 ## 12. References
 
@@ -162,9 +162,17 @@ Key lessons proposed for review: separate requirements from examples and impleme
 
 ## 13. Remaining student actions
 
-1. Fill in student name, course/class, repository URL, and group-duplication check.
-2. Review the corrected oracles in Section 4 and the 12 bug reports in `docs/BUG_REPORTS.md`.
-3. Create the GitHub Issues for BUG-01 to BUG-12, attach a screenshot to each, and record the issue URLs.
-4. Done: GitHub Actions passing and failing sample runs are recorded in `CI_CD_REPORT.md` with screenshots.
-5. Draw/export the required Agent Skill diagram personally; review/personalize the suggested AI Critique draft.
-6. Refresh the commit log and prepare the final submission ZIP/PDF.
+Done:
+
+- 125/125 cases executed (Section 6); 12 bug reports in `docs/BUG_REPORTS.md`.
+- GitHub Issues #204–#215 on `nguyenanhtuan2702/eshop-sut`; the student attached the FR-05/FR-14 Postman screenshots to #204, #205 and #211–#215.
+- GitHub Actions passing and failing sample runs, with screenshots (`CI_CD_REPORT.md`).
+- AI Critique (`docs/AI_CRITIQUE.md`) and self-assessment in `README.md` (93/100).
+- Agent Skill diagram `agent-skill/diagram.png`, drawn by the student in Lucidchart.
+- Student information, group-duplication check, and student review of the Section 4 oracles and the 12 bug reports.
+- Postman Console screenshot (`evidence/pre-request/`) and FR-05/FR-14 Postman screenshots of the key failing cases (`evidence/FR-05/`, `evidence/FR-14/`).
+
+Still to do:
+
+1. Optional: record the Agent Skill demonstration video and paste its YouTube link in Section 10 (placeholder `_link to be added_`).
+2. Commit and push, refresh `docs/commit-log.txt`, export the PDFs, and build the submission ZIP.

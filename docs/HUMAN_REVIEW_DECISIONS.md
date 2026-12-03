@@ -1,5 +1,7 @@
 # Proposed Human Review Decisions
 
+> **Status update (2026-12-04):** This is a design record written before execution. Its `NOT RUN` / pending statements are historical. All 125 workbook cases were later executed from `postman/HW06_Collection.json` (78 PASS, 47 FAIL, 0 BLOCKED, 0 NOT RUN). Current results are in `test-cases/HW06_Test_Cases.xlsx`, `reports/newman/HW06_Full_Collection_20261203.*` and `docs/report.md` §6; bugs are in `docs/BUG_REPORTS.md`.
+
 **Decision recorded:** The student selected “Giữ hết đề xuất” in the conversation on 2026-12-03. This is a batch KEEP decision for the recommendations below; no individual case-by-case edits were requested. KEEP does not mean a test passed or that an incomplete oracle is now specified. All new cases remain `NOT RUN`.
 
 ## Student-added test cases — accepted decision: KEEP

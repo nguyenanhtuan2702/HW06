@@ -1,12 +1,14 @@
-# HW06 — API Testing (Work in Progress)
+# HW06 — API Testing
 
+**Student:** Nguyễn Anh Tuấn  
 **Student ID:** 23120184  
+**Class:** Kiểm thử phần mềm — CQ2023/31  
 **Assignment:** HW06-AI — API Testing  
-**Course:** Software Testing / API Testing
+**Repository:** https://github.com/nguyenanhtuan2702/HW06
 
-This repository contains the HW06 API-testing deliverables in progress. It is **not a completed submission**: human approval, execution, CI evidence, and student-only artifacts remain. Never replace missing evidence with a fabricated result.
+This repository contains the HW06 API-testing deliverables: test cases, Postman collection, Newman reports, CI workflow, bug reports, AI audit and evidence. Never replace missing evidence with a fabricated result.
 
-## Selected feature set (proposed)
+## Selected feature set
 
 | Pool | Feature | Requirement | Status |
 |---|---|---|---|
@@ -27,17 +29,17 @@ Source: `reports/newman/HW06_Full_Collection_20261203.html` (Newman 6.2.3, isola
 | FR-14 `/api/categories` | 35 | 5 | 40 | 40 | 23 | 17 | 5 |
 | **Total (3 APIs)** | **105** | **20** | **125** | **125** | **78** | **47** | **12** |
 
-FR-07 student-added cases: 5 earlier manual cases plus 5 extension cases. Bug details: `docs/BUG_REPORTS.md` (GitHub Issues still to be created).
+FR-07 student-added cases: 5 earlier manual cases plus 5 extension cases. Bug details: `docs/BUG_REPORTS.md`; GitHub Issues #204–#215 on https://github.com/nguyenanhtuan2702/eshop-sut/issues.
 
 ## Self-assessment
 
 | No. | Criteria | Grade | Self-assessed grade |
 |---|---|---:|---:|
-| 1 | API 1 (FR-05) — full pipeline (generate + audit + extend + execute + bugs) | 30 | _student to fill_ |
-| 2 | API 2 (FR-07) — full pipeline | 30 | _student to fill_ |
-| 3 | API 3 (FR-14) — full pipeline | 30 | _student to fill_ |
-| 4 | Agent Skills (AI-driven test generator) | 10 | _student to fill_ |
-| | **Total** | **100** | _student to fill_ |
+| 1 | API 1 (FR-05) — full pipeline (generate + audit + extend + execute + bugs) | 30 | 28 |
+| 2 | API 2 (FR-07) — full pipeline | 30 | 29 |
+| 3 | API 3 (FR-14) — full pipeline | 30 | 28 |
+| 4 | Agent Skills (AI-driven test generator) | 10 | 8 |
+| | **Total** | **100** | **93** |
 
 ## Suggested workflow
 
@@ -45,9 +47,9 @@ FR-07 student-added cases: 5 earlier manual cases plus 5 extension cases. Bug de
 2. The workbook contains at least 35 AI candidate cases and five original-case proposals per API; FR-07 has five additional extension cases.
 3. Proposed case verdicts and rationales are recorded in the workbook; the student accepted them as a batch KEEP decision on 2026-12-03.
 4. Done: all 125 cases are executed from the committed collection (78 PASS / 47 FAIL); review the corrected oracles in `docs/report.md` §4.
-5. Create GitHub Issues for BUG-01 … BUG-12 (`docs/BUG_REPORTS.md`) with a screenshot each.
+5. Done: GitHub Issues #204–#215 on `nguyenanhtuan2702/eshop-sut`, screenshots in `evidence/bugs/`.
 6. Done: GitHub Actions pass/fail sample runs (`docs/CI_CD_REPORT.md`, `evidence/ci/`).
-7. Draw the Agent Skill diagram yourself; the supplied pseudocode is a design aid only.
+7. Done: Agent Skill diagram `agent-skill/diagram.png`, drawn by the student in Lucidchart.
 8. Complete the student identity/repository fields, review the AI Critique draft, update commit/run links, and prepare the final submission ZIP.
 
 ## Folder guide
