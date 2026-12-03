@@ -1,16 +1,16 @@
-HW06 Git Commit Log — Captured from Current HEAD
-
-The following is the actual committed history at HEAD `f4bd9ee` on 2026-12-03. It does not include the current uncommitted working-tree changes; refresh this file after the student decides whether to commit them.
-
-```text
-f4bd9ee 2026-12-03 15:09:35 +0700 export post man
-1eae777 2026-12-03 13:49:29 +0700 Đọc và review các tc do AI sinh ra
-b5bbf33 2026-12-03 13:12:45 +0700 Generate 35 Test Cases cho FR07
-fa7aea1 2026-12-03 12:24:40 +0700 AI-05 – Response Schema Validation
-2925bf1 2026-12-03 12:21:51 +0700 Thêm phần 4 security
-4afd4a0 2026-12-03 12:17:02 +0700 add boundery value
-5b3b96e 2026-12-03 12:11:30 +0700 Phân vùng thiết kế
-bcc3c14 2026-12-03 12:08:41 +0700 AI analyst và test case cho fr07
-f1793f7 2026-12-03 09:53:22 +0700 Khởi tao cấu trúc bài tập
-56d249c 2026-12-03 09:52:46 +0700 first commit
-```
+﻿2e2f738 Update HW06 reports and evidence status
+60e004d Record per-feature Newman results
+d0231c6 Document FR14 test design and audit
+b68ea31 Document FR05 test design and audit
+457f5e9 Promt các chức năng
+48c9596 Complete HW06 API test suite and reports
+f4bd9ee export post man
+1eae777 Đọc và review các tc do AI sinh ra
+b5bbf33 Generate 35 Test Cases cho FR07
+fa7aea1 AI-05 – Response Schema Validation
+2925bf1 Thêm phần 4 security
+4afd4a0 add boundery value
+5b3b96e Phân vùng thiết kế
+bcc3c14 AI analyst và test case cho fr07
+f1793f7 Khởi tao cấu trúc bài tập
+56d249c first commit
