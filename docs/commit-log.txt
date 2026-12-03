@@ -1,16 +1,23 @@
-﻿2e2f738 Update HW06 reports and evidence status
-60e004d Record per-feature Newman results
-d0231c6 Document FR14 test design and audit
-b68ea31 Document FR05 test design and audit
-457f5e9 Promt các chức năng
-48c9596 Complete HW06 API test suite and reports
-f4bd9ee export post man
-1eae777 Đọc và review các tc do AI sinh ra
-b5bbf33 Generate 35 Test Cases cho FR07
-fa7aea1 AI-05 – Response Schema Validation
-2925bf1 Thêm phần 4 security
-4afd4a0 add boundery value
-5b3b96e Phân vùng thiết kế
-bcc3c14 AI analyst và test case cho fr07
-f1793f7 Khởi tao cấu trúc bài tập
-56d249c first commit
+9fc4210 | 2026-12-04 00:25 | Nguyen Anh Tuan | Add FR-05/FR-14 evidence, issue screenshots, final docs and PDFs
+2f68315 | 2026-12-03 22:27 | Nguyen Anh Tuan | CI: restore the passing regression suite and record both sample runs
+884ce8e | 2026-12-03 22:25 | Nguyen Anh Tuan | CI demo: add one known-failing case to the regression suite
+014312c | 2026-12-03 22:24 | Nguyen Anh Tuan | CI: run SUT on the runner and execute the passing regression suite
+2d964a5 | 2026-12-03 22:18 | Nguyen Anh Tuan | Rebuild collection per workbook case and re-run all 125 tests
+f5c7d2a | 2026-12-03 22:00 | Nguyen Anh Tuan | Thực thi và kiểm tra các TC
+691a2da | 2026-12-03 21:09 | Nguyen Anh Tuan | Refresh HW06 commit log
+2e2f738 | 2026-12-03 21:09 | Nguyen Anh Tuan | Update HW06 reports and evidence status
+60e004d | 2026-12-03 21:09 | Nguyen Anh Tuan | Record per-feature Newman results
+d0231c6 | 2026-12-03 21:09 | Nguyen Anh Tuan | Document FR14 test design and audit
+b68ea31 | 2026-12-03 21:09 | Nguyen Anh Tuan | Document FR05 test design and audit
+457f5e9 | 2026-12-03 17:30 | Nguyen Anh Tuan | Promt các chức năng
+48c9596 | 2026-12-03 17:28 | Nguyen Anh Tuan | Complete HW06 API test suite and reports
+f4bd9ee | 2026-12-03 15:09 | Nguyen Anh Tuan | export post man
+1eae777 | 2026-12-03 13:49 | Nguyen Anh Tuan | Đọc và review các tc do AI sinh ra
+b5bbf33 | 2026-12-03 13:12 | Nguyen Anh Tuan | Generate 35 Test Cases cho FR07
+fa7aea1 | 2026-12-03 12:24 | Nguyen Anh Tuan | AI-05 – Response Schema Validation
+2925bf1 | 2026-12-03 12:21 | Nguyen Anh Tuan | Thêm phần 4 security
+4afd4a0 | 2026-12-03 12:17 | Nguyen Anh Tuan | add boundery value
+5b3b96e | 2026-12-03 12:11 | Nguyen Anh Tuan | Phân vùng thiết kế
+bcc3c14 | 2026-12-03 12:08 | Nguyen Anh Tuan | AI analyst và test case cho fr07
+f1793f7 | 2026-12-03 09:53 | Nguyen Anh Tuan | Khởi tao cấu trúc bài tập
+56d249c | 2026-12-03 09:52 | Nguyen Anh Tuan | first commit
