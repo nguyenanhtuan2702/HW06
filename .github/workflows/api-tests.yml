@@ -7,9 +7,6 @@ on:
 
 jobs:
   newman:
-    # The starter workspace has no exported collection yet. This job becomes active
-    # after postman/HW06_Collection.json is added to the repository.
-    if: ${{ hashFiles('postman/HW06_Collection.json') != '' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -23,6 +20,14 @@ jobs:
       - name: Install Newman and HTML reporter
         run: npm install --global newman newman-reporter-htmlextra
 
+      - name: Validate required configuration
+        env:
+          BASE_URL: ${{ vars.BASE_URL }}
+          STUDENT_ID: ${{ vars.STUDENT_ID }}
+        run: |
+          test -n "$BASE_URL" || { echo "Repository variable BASE_URL is required and must be reachable from this runner."; exit 1; }
+          test -n "$STUDENT_ID" || { echo "Repository variable STUDENT_ID is required."; exit 1; }
+
       - name: Run API collection
         env:
           BASE_URL: ${{ vars.BASE_URL }}
@@ -33,7 +38,9 @@ jobs:
             --env-var "baseUrl=${BASE_URL}" \
             --env-var "studentId=${STUDENT_ID}" \
             --reporters cli,htmlextra \
-            --reporter-htmlextra-export reports/newman/newman-report.html
+            --reporter-htmlextra-export reports/newman/newman-report.html \
+            --reporter-htmlextra-skipSensitiveData \
+            --reporter-htmlextra-logs
 
       - name: Upload Newman report
         if: always()

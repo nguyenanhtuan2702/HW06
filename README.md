@@ -1,40 +1,39 @@
-# HW06 – API Testing (Starter Workspace)
+# HW06 — API Testing (Work in Progress)
 
 **Student ID:** 23120184  
 **Assignment:** HW06-AI — API Testing  
 **Course:** Software Testing / API Testing
 
-This repository is a starter workspace for the individual HW06 assignment. It contains templates and a suggested folder structure; it is **not a completed submission**. Replace every TODO and attach only evidence produced by your own execution.
+This repository contains the HW06 API-testing deliverables in progress. It is **not a completed submission**: human approval, execution, CI evidence, and student-only artifacts remain. Never replace missing evidence with a fabricated result.
 
 ## Selected feature set (proposed)
 
 | Pool | Feature | Requirement | Status |
 |---|---|---|---|
-| A | Product Listing / Search | FR-05 | Proposed — verify endpoint and behavior in the official `api_specification.md` |
-| B | Shopping Cart | FR-07 | Proposed — verify endpoint and behavior in the official `api_specification.md` |
-| C | Category Management | FR-14 | Proposed — verify admin authorization and endpoint in the official `api_specification.md` |
+| A | Product Listing / Search | FR-05 | `GET /api/products`; optional `search` query |
+| B | Shopping Cart | FR-07 | `GET /api/cart`, `POST /api/cart`; Bearer JWT |
+| C | Category Management | FR-14 | `GET/POST/PUT/DELETE /api/categories`; JWT and admin role for mutations |
 
 **Important:** Confirm that no other member of your group selected the same three APIs. The assignment requires one feature from each of Pools A, B, and C. Do not assume endpoint paths, response fields, status codes, or undocumented business rules; derive them from the SUT specification and actual behavior.
 
 ## Suggested workflow
 
-1. Clone and run the EShop SUT locally. Read its `api_specification.md` and confirm the three selected APIs.
-2. Generate at least 35 test cases per API through a step-by-step AI-assisted process.
-3. Audit every AI-generated test case as `VALID`, `INVALID`, or `INCOMPLETE`, with reasoning and corrections.
-4. Add at least five original test cases per API and explain what the AI missed.
-5. Execute the collection with Postman + Newman (or an allowed alternative). Every request must carry `X-Student-Id: 23120184`.
-6. Record genuine bugs only. Attach real screenshots to GitHub Issues.
-7. Configure CI/CD and preserve evidence of one passing run and one failing run, associated with sample commits.
-8. Complete the Agent Skill design. The diagram must be drawn by you; do not submit an AI-generated diagram.
-9. Finish the report, AI Audit Report, 200–300-word AI Critique, Git commit log, and submission ZIP.
+1. Confirm that no other group selected the same three APIs.
+2. The workbook contains at least 35 AI candidate cases and five original-case proposals per API; FR-07 has five additional extension cases.
+3. Proposed case verdicts and rationales are recorded in the workbook; the student accepted them as a batch KEEP decision on 2026-12-03.
+4. Execute the approved cases with Postman/Newman and keep every actual result/evidence genuine.
+5. Confirm reproducible bugs against requirements before creating GitHub Issues.
+6. Configure a reachable `BASE_URL` and run the GitHub Actions pass/fail demonstrations.
+7. Draw the Agent Skill diagram yourself; the supplied pseudocode is a design aid only.
+8. Complete the student identity/repository fields, review the AI Critique draft, update commit/run links, and prepare the final submission ZIP.
 
 ## Folder guide
 
-- `docs/`: main report, AI audit, AI critique and CI/CD report templates.
-- `test-cases/`: Excel workbook template with 40 reserved rows per API and a summary sheet.
-- `postman/`: place the exported Postman collection and your environment files here.
+- `docs/`: main report, AI audit, AI Critique draft, API case audits, and CI/CD status.
+- `test-cases/`: Excel workbook with API cases and a summary sheet.
+- `postman/`: exported collection and local environment files.
 - `scripts/`: local Newman runner helper.
-- `.github/workflows/`: starter GitHub Actions workflow; it skips until a collection file exists.
+- `.github/workflows/`: GitHub Actions Newman workflow; it requires a reachable SUT URL in repository variables.
 - `reports/newman/`: actual Newman HTML reports.
 - `evidence/`: genuine screenshots for header verification, CI runs and bugs.
 - `agent-skill/`: pseudocode and instructions for your self-drawn diagram.
@@ -45,4 +44,4 @@ This repository is a starter workspace for the individual HW06 assignment. It co
 - Check the SUT specification and actual endpoints.
 - Do not commit passwords, access tokens, private environment files, or personal secrets.
 - Do not fabricate test execution, bugs, screenshots, CI runs, or AI interactions.
-- Add the public GitHub repository URL and the final report/PDF to your submission materials.
+- Add the public GitHub repository URL and final report/PDF to your submission materials.

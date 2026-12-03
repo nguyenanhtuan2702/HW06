@@ -28,7 +28,7 @@ The student remains responsible for reviewing the original requirements, approvi
 | Tool | Use status | Purpose |
 |---|---|---|
 | ChatGPT (OpenAI) | Used | Requirements analysis, test-design analysis, test-case generation, audit-draft assistance, Postman guidance, and workbook/report preparation |
-| GitHub Copilot Chat / Copilot SDK in VS Code | Used | Reviewed the FR-07 suite and implementation, identified coverage gaps, generated five student-added test designs, updated the workbook, and prepared audit/report files |
+| Copilot SDK in VS Code | Used | Reviewed the FR-07 suite and implementation, identified coverage gaps, generated five student-added test designs, updated the workbook, and prepared audit/report files |
 
 ---
 
@@ -246,7 +246,7 @@ The nine INCOMPLETE cases were identified as needing additional oracle, setup, o
 
 **Human review / disposition**
 
-This output is explicitly a **draft for student review**. It is not the student's final human review until the student reads each case, confirms or changes the verdict and rationale, and records those decisions. The 35 AI-generated cases remain `NOT RUN`; no Actual Result or evidence was fabricated.
+This output remained an AI-assisted audit draft; on 2026-12-03 the student accepted the proposed 26 VALID / 9 INCOMPLETE verdict set as a batch KEEP decision. No individual changes were requested. The 35 AI-generated cases remain `NOT RUN`; no Actual Result or evidence was fabricated.
 
 **Prompt record limitation**
 
@@ -326,7 +326,7 @@ The workbook retained the five manual cases and added 35 AI-generated cases. The
 
 **Human review / disposition**
 
-The student should check workbook integrity, all 40 rows, formulas/summary, case IDs, verdicts, execution statuses, and evidence references. The 26 VALID / 9 INCOMPLETE draft classification is subject to student approval.
+The student accepted the 26 VALID / 9 INCOMPLETE classification as a batch. The student should still verify workbook integrity, formulas/summary, case IDs, execution statuses, and evidence references before submission.
 
 ---
 
@@ -340,11 +340,11 @@ The student should check workbook integrity, all 40 rows, formulas/summary, case
 | Task | Draft a detailed Copilot Agent prompt to inspect the existing FR-07 suite and identify five genuinely uncovered student-designed test cases |
 | Actual user instruction captured | “đưa tui promt chi tiết để tui kiu copilot làm lại phần này đi chứ tui chưa thấy bạn làm chưa ổn làm phần task này là làm về gì á” |
 | Output | Detailed Copilot prompt covering repository inspection, coverage-gap analysis, non-duplication, security/state-transition focus, expected-result traceability, Excel updates, and deliverables |
-| Status | Prompt preparation completed; the same extension task was subsequently executed by GitHub Copilot Chat/Copilot SDK in VS Code and is logged below. |
+| Status | Prompt preparation completed; the same extension task was subsequently executed by Copilot SDK in VS Code and is logged below. |
 
 **Human review / disposition**
 
-The original output identifies a prepared prompt, while actual execution was completed in a separate Copilot Chat/Copilot SDK interaction. The saved output and workbook update must still be reviewed by the student.
+The original output identifies a prepared prompt, while actual execution was completed in a separate Copilot SDK in VS Code interaction. The saved output and workbook update must still be reviewed by the student.
 
 ---
 
@@ -352,7 +352,7 @@ The original output identifies a prepared prompt, while actual execution was com
 
 | Field | Record |
 |---|---|
-| AI tool | GitHub Copilot Chat / Copilot SDK in VS Code |
+| AI tool | Copilot SDK in VS Code |
 | Date | 2026-12-03 |
 | Time | Not captured |
 | Task | Inspect the existing FR-07 suite and implementation, replace the unsuitable SQL-oriented case, design exactly five additional test cases, update the Excel workbook, and create audit/report artifacts |
@@ -364,9 +364,9 @@ The original output identifies a prepared prompt, while actual execution was com
 
 Copilot produced `STU_FR07_001` through `STU_FR07_005` and added five rows to the workbook. It kept execution fields as `NOT RUN`, actual results as `NOT EXECUTED`, and evidence as `PENDING`. The first workbook/report draft used a SQL-oriented name case; subsequent human review identified it as unsuitable for the Cart implementation, so the case was replaced with a User-ID/ownership-spoofing test.
 
-**Human review / disposition**
+**Proposed human-review disposition**
 
-The student accepts STU-001, STU-003, STU-004, and STU-005 as proposed and STU-002 in its corrected ownership-spoofing form. Each case still requires student approval and genuine Postman execution. No PASS/FAIL or screenshot claim is created by this audit entry.
+Recommend KEEP for STU-001, STU-003, STU-004, and STU-005, and KEEP STU-002 in its corrected ownership-spoofing form. The student accepted all five KEEP recommendations as a batch on 2026-12-03. Each case still requires genuine Postman execution. No PASS/FAIL or screenshot claim is created by this audit entry.
 
 ---
 
@@ -379,15 +379,25 @@ The student accepts STU-001, STU-003, STU-004, and STU-005 as proposed and STU-0
 | `docs/FR07/AI_03_FR07_Boundary_Value_Analysis.md` | Boundary-value analysis | Created; most numeric/string limits are exploratory because no formal bounds were found in the cited section |
 | `docs/FR07/AI_04_FR07_Security_Testing.md` | Security analysis and scenario design | Created; some checks require UI or source-code inspection |
 | `docs/FR07/AI_05_FR07_Response_Schema_Validation.md` | Response observations and candidate schema checks | Created; observed responses are not automatically normative schemas |
-| `docs/FR07/AI_06_FR07_AI_Generated_Test_Cases.md` | 35 AI-generated candidate tests | Created; 35 cases remain candidates pending student audit/execution |
-| `docs/FR07/AI_07_FR07_Human_Audit_Draft.md` | Draft human audit of 35 AI cases | Created; AI-assisted draft, not final student approval |
+| `docs/FR07/AI_06_FR07_AI_Generated_Test_Cases.md` | 35 AI-generated candidate tests | Created; retained, execution pending |
+| `docs/FR07/AI_07_FR07_Human_Audit_Draft.md` | Draft human audit of 35 AI cases | Created; batch KEEP disposition accepted, execution pending |
 | `test-cases/HW06_Test_Cases_FR07_5_Manual_plus_35_AI.xlsx` | Five manual + 35 AI cases | Created |
-| `test-cases/HW06_Test_Cases_FR07_5_Manual_plus_35_AI_Audited.xlsx` | Workbook with draft verdicts/rationales | Created; student review required |
+| `test-cases/HW06_Test_Cases_FR07_5_Manual_plus_35_AI_Audited.xlsx` | Workbook with draft verdicts/rationales | Created; batch disposition accepted |
 | `docs/FR07/AI_AUDIT_ENTRY_FR07_AI06.md` | AI-06 prompt/output record | Created |
 | `docs/FR07/AI_AUDIT_ENTRY_FR07_HUMAN_AUDIT.md` | AI-assisted human-audit entry | Created |
-| `docs/FR07/AI_08_FR07_Student_Added_Test_Cases.md` | Five student-designed FR-07 additions | Created; student review and execution remain required |
+| `docs/FR07/AI_08_FR07_Student_Added_Test_Cases.md` | Five student-designed FR-07 additions | Created; KEEP accepted as a batch, execution remains required |
 | `docs/FR07/AI_AUDIT_ENTRY_FR07_STUDENT_EXTENSION.md` | Copilot student-extension prompt/output audit | Created |
-| `test-cases/HW06_Test_Cases.xlsx` | Workbook containing manual, 35 AI, and five student-added FR-07 cases | Updated; reopen integrity checked |
+| `test-cases/HW06_Test_Cases.xlsx` | Workbook containing manual, 35 AI, and five student-added FR-07 cases, plus FR-05/FR-14 suites | Selected Newman outcomes recorded; FR-07 manual failures retain the additional isolated-run evidence |
+| `reports/newman/FR07_Newman_Isolated_Smoke_20261203.html` | Isolated local smoke run | 4 requests, 8 assertions, no failures; not GitHub Actions evidence |
+| `reports/newman/FR07_Newman_Isolated_Full_20261203.html` | Isolated local full collection run | 14 requests, 21 assertions; duplicate-product behavior reproduced |
+| `postman/HW06_Collection.json` | FR-05 product search, FR-14 category/authentication, and FR-07 tests; collection-level `X-Student-Id` pre-request script | 25 requests; Newman confirms the script ran for all requests |
+| `reports/newman/HW06_Newman_Full_20261203.html` | Earlier full Newman run | Historical: 14 requests, 21 assertions, 1 duplicate-product assertion failure |
+| `reports/newman/HW06_Newman_Full_20261203.json` | Earlier sanitized Newman summary | Historical run; headers, bodies, and environment values omitted |
+| `reports/newman/HW06_Newman_Full_20261203.log` | Earlier Newman CLI and console output | Historical run; records the X-Student-Id console log |
+| `reports/newman/HW06_Newman_All_APIs_20261203.html` | Expanded FR-05/FR-07/FR-14 Newman run | 25 requests, 33 assertions; duplicate-cart and two category-role failures |
+| `reports/newman/HW06_Newman_All_APIs_20261203.json` | Sanitized expanded Newman summary | Includes request/response status and assertion results; omits headers, bodies, and environment values |
+| `reports/newman/HW06_Newman_All_APIs_20261203.log` | Expanded Newman CLI and console output | Confirms the collection pre-request script ran for all 25 requests |
+| `evidence/pre-request/X-Student-Id-Console.png` | Postman Desktop Console screenshot | PENDING_HUMAN; imported script is visible in Desktop, but Console screenshot capture/save remains unavailable |
 
 ---
 
@@ -436,13 +446,51 @@ A test case can be `VALID` while `NOT RUN`. A test case with a useful idea but a
 | 35 AI candidate tests generated | Completed as candidate designs |
 | AI-assisted audit of 35 tests | Draft completed: 26 VALID, 0 INVALID, 9 INCOMPLETE |
 | Five manual Postman cases | Student executed; screenshots/results supplied in conversation |
-| Five additional student-designed cases beyond the 35 AI cases | Completed as designs: STU_FR07_001 through STU_FR07_005 |
-| Copilot execution for student extension | Completed; Copilot SDK/VS Code artifact and prompt record are logged |
+| Five additional student-designed cases beyond the 35 AI cases | STU_FR07_001 through STU_FR07_005; KEEP accepted as a batch |
+| Copilot execution for student extension | Completed; Copilot SDK in VS Code artifact and prompt record are logged |
 | Execution of all 35 AI-generated tests | Not yet completed |
-| Newman report and CI/CD evidence | Not covered by this FR-07 audit log yet |
+| Local Newman execution | Expanded run recorded as HTML, sanitized JSON, and log; 25 requests, 33 assertions, three failures (duplicate product and two role-boundary checks) |
+| FR-05/FR-14 Postman coverage | Dedicated FR-05 search and FR-14 category/authentication folders added; positive admin CRUD remains unautomated because no admin credential is stored |
+| Postman Desktop Console screenshot | PENDING_HUMAN; imported script is visible in Desktop, but the Console screenshot could not be captured/saved through Computer Use |
+| GitHub Actions CI/CD evidence | Still absent; hosted pass/fail runs and screenshots remain outstanding |
 
 ---
 
 ## 7. Declaration for Final Submission
 
-This report documents the AI assistance used during the FR-07 portion of HW06 based on the available conversation and saved artifacts. It includes explicit limitations where exact prompts or timestamps were not retained. All AI-generated analyses, candidate test cases, and audit classifications require student review. No unexecuted test result, screenshot, Copilot output, or exact timestamp is claimed as genuine evidence.
+This report documents the AI assistance used during HW06 based on the available conversation and saved artifacts. It includes explicit limitations where exact prompts or timestamps were not retained. The student accepted the proposed case/verdict disposition as a batch KEEP decision; execution and final submission checks remain outstanding. No unexecuted test result, screenshot, GitHub Actions run, or exact timestamp is claimed as genuine evidence.
+
+## 8. Supplemental Interaction — Complete Remaining HW06 Artifacts
+
+| Field | Record |
+|---|---|
+| AI tool | Copilot SDK in VS Code |
+| Date | 2026-12-03 |
+| Task | Continue the unfinished HW06 tasks from the supplied assignment PDF, propose and prepare human-review decisions, and leave the student able to accept or reject them. |
+| User instruction available in the conversation | “đọc file sau và thực hiện các task còn dang dở các phần human review thì bạn cứ đề xuất và thực hiện tui chỉ cần ghi là là giữ hay khog thôi” |
+| Inputs | Existing HW06 artifacts, assignment requirements carried forward in the conversation, `D:\eshop-sut\api_specification.md`, and `D:\eshop-sut\README.md` SRS. |
+| Outputs | FR-05/FR-14 test-case proposals and audit docs; updated workbook; completed report/CI status; suggested AI Critique; completed Agent Skill pseudocode; configurable `baseUrl` in the Postman collection. |
+| Execution status | New FR-05 and FR-14 cases remain `NOT RUN`. The batch KEEP approval is recorded; no GitHub Actions run, issue, screenshot, or test result was fabricated. |
+
+### Supplemental candidate review summary
+
+| Feature | AI cases | Proposed AI verdicts | Original-case proposals | Student approval |
+|---|---:|---|---:|---|
+| FR-05 | 35 | 9 VALID, 26 INCOMPLETE | 5 | Accepted as batch KEEP |
+| FR-07 | 35 | 26 VALID, 9 INCOMPLETE (existing AI-07 draft) | 5 prior manual + 5 extension | Accepted as batch KEEP |
+| FR-14 | 35 | 18 VALID, 17 INCOMPLETE | 5 | Accepted as batch KEEP |
+
+Case-level rationales for FR-05 and FR-14 are recorded in the workbook's `Notes` column. The API does not define many response schemas or status codes; incomplete/exploratory cases are intentionally not promoted to confirmed requirements.
+
+### Supplemental artifact inventory
+
+| Artifact | Current status |
+|---|---|
+| `docs/FR05/AI_09_FR05_AI_Generated_Test_Cases.md` | Created; batch KEEP decision accepted, execution pending |
+| `docs/FR14/AI_10_FR14_AI_Generated_Test_Cases.md` | Created; batch KEEP decision accepted, execution pending |
+| `test-cases/HW06_Test_Cases.xlsx` | FR-05 and FR-14 populated; all new execution fields remain `NOT RUN` |
+| `docs/AI_CRITIQUE.md` | 242-word suggested draft; student authorship/approval required |
+| `agent-skill/pseudocode.md` | Completed design/pseudocode; self-drawn diagram remains the student's task |
+| `docs/CI_CD_REPORT.md` | Workflow documented; hosted pass/fail run links and screenshots are absent |
+
+The tool name is recorded as **Copilot SDK in VS Code**, matching the assistant runtime used here; it is not labelled as Copilot Chat.

@@ -1,11 +1,11 @@
-# AI-07 — FR-07 Human Audit (Draft for Student Review)
+# AI-07 — FR-07 Human Audit (Batch KEEP Approved)
 
 - **Assignment:** HW06 — API Testing
 - **Feature:** FR-07 — Shopping Cart
 - **Review date:** 2026-12-03
 - **Input:** `HW06_Test_Cases_FR07_5_Manual_plus_35_AI.xlsx`, AI-01 through AI-06 analysis files, API Specification Section 4, and the cited EShop SRS requirements.
 - **Output workbook:** `HW06_Test_Cases_FR07_5_Manual_plus_35_AI_Audited.xlsx`
-- **Review status:** AI-assisted audit draft. The student must read and approve/correct the proposed verdicts before treating this as their completed human review.
+- **Review status:** AI-assisted audit draft. On 2026-12-03, the student accepted the proposed verdict set as a batch KEEP decision; no individual verdict changes were requested. This is not execution evidence or a claim that every case was individually edited.
 
 ## 1. Audit rubric
 
@@ -80,13 +80,7 @@ The workbook retains the five previously executed manual cases: quantity = 0, qu
 
 Important audit note: the AI-06 generation prompt explicitly told the model not to duplicate these five manual cases. Therefore, they are valid student-designed/manual exploratory additions, but their absence from the AI output must not be described as a model failure. To satisfy the assignment's requirement to explain what AI missed, add at least five further student-designed cases that were not excluded by the generation prompt (for example, an SQL-injection-oriented benign input, client-price tampering, missing price, an empty request object, and a malformed top-level JSON shape), after confirming each oracle and scope.
 
-## 6. Student approval checklist
+## 6. Student approval and execution status
 
-Before treating this as the completed human audit, the student should:
-
-- Read the nine INCOMPLETE rationales and confirm they accurately describe the missing requirement/setup.
-- Confirm the 26 VALID tests are meaningful and non-duplicative for FR-07.
-- Keep `Execution = NOT RUN` until each candidate is genuinely executed.
-- Confirm any exploratory actual behavior against the SUT without converting unspecified behavior into a formal requirement.
-- Approve or edit the verdicts in the workbook and keep a record of any changes.
+The student accepted the proposed disposition as a batch. If any later review changes an individual verdict or rationale, update the workbook and record that change. Keep `Execution = NOT RUN` until each candidate is genuinely executed, and do not convert unspecified behavior into a formal requirement.
 

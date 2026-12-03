@@ -12,4 +12,6 @@ Thumbs.db
 *.tmp
 *.bak
 
+# Local Postman credentials and environment
+postman/environments/HW06_Local.postman_environment.json
 # Keep actual assignment deliverables (reports, screenshots, exported collection) under version control.

@@ -1,0 +1,379 @@
+{
+  "generatedBy": "Newman JSON reporter; sensitive request, response, and environment data omitted",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 25,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 50,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 25,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 25,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 25,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 33,
+      "pending": 0,
+      "failed": 3
+    },
+    "testScripts": {
+      "total": 25,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 25,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "executions": [
+    {
+      "request": "FR05 - GET Products",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "GET Products - Status 200",
+          "passed": true
+        },
+        {
+          "name": "GET Products - Response is an array",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR14 - GET Categories",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "GET Categories - Status 200",
+          "passed": true
+        },
+        {
+          "name": "GET Categories - Valid JSON",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "AUTH - POST Login User",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "Login returns 200 OK",
+          "passed": true
+        },
+        {
+          "name": "Login returns JWT token",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR07 - GET Cart",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "GET Cart - Status 200",
+          "passed": true
+        },
+        {
+          "name": "GET Cart - Response is an array",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR05 - Search by an existing exact product name",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "FR05 search response is JSON",
+          "passed": true
+        },
+        {
+          "name": "FR05 search returns an array with the matching product",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR05 - Search with a keyword that has no matches",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "FR05 no-match search returns an empty array",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR14 - GET categories returns a list",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "FR14 category listing returns an array",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR14 - POST category without JWT is rejected",
+      "statusCode": 401,
+      "status": "Unauthorized",
+      "assertions": [
+        {
+          "name": "FR14 category creation without JWT returns 401",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR14 - PUT category without JWT is rejected",
+      "statusCode": 401,
+      "status": "Unauthorized",
+      "assertions": [
+        {
+          "name": "FR14 category update without JWT returns 401",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR14 - DELETE category without JWT is rejected",
+      "statusCode": 401,
+      "status": "Unauthorized",
+      "assertions": [
+        {
+          "name": "FR14 category deletion without JWT returns 401",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR14 - POST category with malformed JWT is rejected",
+      "statusCode": 403,
+      "status": "Forbidden",
+      "assertions": [
+        {
+          "name": "FR14 category creation with malformed JWT returns 403",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR14 - PUT category with malformed JWT is rejected",
+      "statusCode": 403,
+      "status": "Forbidden",
+      "assertions": [
+        {
+          "name": "FR14 category update with malformed JWT returns 403",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR14 - DELETE category with malformed JWT is rejected",
+      "statusCode": 403,
+      "status": "Forbidden",
+      "assertions": [
+        {
+          "name": "FR14 category deletion with malformed JWT returns 403",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR14 - PUT requires an admin JWT",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "FR14 category update with a regular-user JWT is forbidden",
+          "passed": false,
+          "failure": "expected response to have status code 403 but got 200"
+        }
+      ]
+    },
+    {
+      "request": "FR14 - DELETE requires an admin JWT",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "FR14 category deletion with a regular-user JWT is forbidden",
+          "passed": false,
+          "failure": "expected response to have status code 403 but got 200"
+        }
+      ]
+    },
+    {
+      "request": "FR07 - POST Add to Cart",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "POST Add to Cart - Status 200",
+          "passed": true
+        },
+        {
+          "name": "POST Add to Cart - Success message",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR07 - POST Add to Cart - Quantity Zero",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "Quantity Zero - Response is valid JSON",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR07 - POST Add to Cart - Negative Quantity",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "Negative Quantity - Response is valid JSON",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR07 - POST Add to Cart - Missing Product ID",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "Missing Product ID - Response is valid JSON",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR07 - POST Add to Cart - Missing Quantity",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "Missing Quantity - Response is valid JSON",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR07 - POST Add to Cart - No JWT",
+      "statusCode": 401,
+      "status": "Unauthorized",
+      "assertions": [
+        {
+          "name": "No JWT - Request is rejected",
+          "passed": true
+        },
+        {
+          "name": "No JWT - Response is valid JSON",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "AUTH - Login for State Transition",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "Login successful and token saved",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR07 - POST Duplicate Product - Step 1",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "Duplicate Step 1 - Successful response",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR07 - POST Duplicate Product - Step 2",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "Duplicate Step 2 - Successful response",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR07 - GET Cart - Verify Duplicate-1",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "GET Cart - Response is an array",
+          "passed": true
+        },
+        {
+          "name": "Same product appears once with quantity 3",
+          "passed": false,
+          "failure": "expected [ { id: 2, …(3) }, { id: 2, …(3) } ] to have a length of 1 but got 2"
+        }
+      ]
+    }
+  ],
+  "failedAssertions": [
+    {
+      "request": "FR14 - PUT requires an admin JWT",
+      "assertion": "FR14 category update with a regular-user JWT is forbidden",
+      "failure": "expected response to have status code 403 but got 200"
+    },
+    {
+      "request": "FR14 - DELETE requires an admin JWT",
+      "assertion": "FR14 category deletion with a regular-user JWT is forbidden",
+      "failure": "expected response to have status code 403 but got 200"
+    },
+    {
+      "request": "FR07 - GET Cart - Verify Duplicate-1",
+      "assertion": "Same product appears once with quantity 3",
+      "failure": "expected [ { id: 2, …(3) }, { id: 2, …(3) } ] to have a length of 1 but got 2"
+    }
+  ]
+}

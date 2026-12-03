@@ -1,0 +1,277 @@
+newman.cmd : (node:16332) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+At line:40 char:15
++ ...   $output = & $newmanCmd run $collection --environment $environment - ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:16332) [D...ts.F_OK instead:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+HW06 - API Testing
+
+□ 00 - Smoke Tests
+└ FR05 - GET Products
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://127.0.0.1:3301/api/products [200 OK, 1.24kB, 54ms]
+  √  GET Products - Status 200
+  √  GET Products - Response is an array
+
+└ FR14 - GET Categories
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://127.0.0.1:3301/api/categories [200 OK, 358B, 8ms]
+  √  GET Categories - Status 200
+  √  GET Categories - Valid JSON
+
+└ AUTH - POST Login User
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/login [200 OK, 635B, 65ms]
+  √  Login returns 200 OK
+  √  Login returns JWT token
+
+└ FR07 - GET Cart
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://127.0.0.1:3301/api/cart [200 OK, 267B, 10ms]
+  √  GET Cart - Status 200
+  √  GET Cart - Response is an array
+
+□ 01 - FR05 Product Search Tests
+└ FR05 - Search by an existing exact product name
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://127.0.0.1:3301/api/products?search=iPhone 15 Pro Max [200 OK, 453B, 12ms]
+  √  FR05 search response is JSON
+  √  FR05 search returns an array with the matching product
+
+└ FR05 - Search with a keyword that has no matches
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://127.0.0.1:3301/api/products?search=__HW06_NO_MATCH_23120184__ [200 OK, 267B, 8ms]
+  √  FR05 no-match search returns an empty array
+
+□ 02 - FR14 Category Tests
+└ FR14 - GET categories returns a list
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://127.0.0.1:3301/api/categories [200 OK, 358B, 7ms]
+  √  FR14 category listing returns an array
+
+└ FR14 - POST category without JWT is rejected
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/categories [401 Unauthorized, 301B, 9ms]
+  √  FR14 category creation without JWT returns 401
+
+└ FR14 - PUT category without JWT is rejected
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  PUT http://127.0.0.1:3301/api/categories/2147483647 [401 Unauthorized, 301B, 9ms]
+  √  FR14 category update without JWT returns 401
+
+└ FR14 - DELETE category without JWT is rejected
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  DELETE http://127.0.0.1:3301/api/categories/2147483647 [401 Unauthorized, 301B, 6ms]
+  √  FR14 category deletion without JWT returns 401
+
+└ FR14 - POST category with malformed JWT is rejected
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/categories [403 Forbidden, 295B, 9ms]
+  √  FR14 category creation with malformed JWT returns 403
+
+└ FR14 - PUT category with malformed JWT is rejected
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  PUT http://127.0.0.1:3301/api/categories/2147483647 [403 Forbidden, 295B, 5ms]
+  √  FR14 category update with malformed JWT returns 403
+
+└ FR14 - DELETE category with malformed JWT is rejected
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  DELETE http://127.0.0.1:3301/api/categories/2147483647 [403 Forbidden, 295B, 4ms]
+  √  FR14 category deletion with malformed JWT returns 403
+
+└ FR14 - PUT requires an admin JWT
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  PUT http://127.0.0.1:3301/api/categories/2147483647 [200 OK, 297B, 8ms]
+  1. FR14 category update with a regular-user JWT is forbidden
+
+└ FR14 - DELETE requires an admin JWT
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  DELETE http://127.0.0.1:3301/api/categories/2147483647 [200 OK, 297B, 8ms]
+  2. FR14 category deletion with a regular-user JWT is forbidden
+
+□ 03 - FR07 Positive Tests
+└ FR07 - POST Add to Cart
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/cart [200 OK, 294B, 8ms]
+  √  POST Add to Cart - Status 200
+  √  POST Add to Cart - Success message
+
+□ 04 - FR07 Validation Tests
+└ FR07 - POST Add to Cart - Quantity Zero
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/cart [200 OK, 294B, 7ms]
+  √  Quantity Zero - Response is valid JSON
+  ┌
+  │ 'Test Case: FR07 - Quantity Zero'
+  │ 'Actual Status:', 200
+  │ 'Actual Response:', '{"message":"Added to cart"}'
+  └
+
+└ FR07 - POST Add to Cart - Negative Quantity
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/cart [200 OK, 294B, 6ms]
+  √  Negative Quantity - Response is valid JSON
+  ┌
+  │ 'Test Case: FR07 - Negative Quantity'
+  │ 'Actual Status:', 200
+  │ 'Actual Response:', '{"message":"Added to cart"}'
+  └
+
+└ FR07 - POST Add to Cart - Missing Product ID
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/cart [200 OK, 294B, 9ms]
+  √  Missing Product ID - Response is valid JSON
+  ┌
+  │ 'Test Case: FR07 - Missing Product ID'
+  │ 'Actual Status:', 200
+  │ 'Actual Response:', '{"message":"Added to cart"}'
+  └
+
+└ FR07 - POST Add to Cart - Missing Quantity
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/cart [200 OK, 294B, 5ms]
+  √  Missing Quantity - Response is valid JSON
+  ┌
+  │ 'Test Case: FR07 - Missing Quantity'
+  │ 'Actual Status:', 200
+  │ 'Actual Response:', '{"message":"Added to cart"}'
+  └
+
+□ 05 - FR07 Security Tests
+└ FR07 - POST Add to Cart - No JWT
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/cart [401 Unauthorized, 301B, 4ms]
+  √  No JWT - Request is rejected
+  √  No JWT - Response is valid JSON
+  ┌
+  │ 'Security Test: Missing JWT'
+  │ 'Actual Status:', 401
+  │ 'Actual Response:', '{"error":"Unauthorized"}'
+  └
+
+□ 06 - FR07 State Transition Tests
+└ AUTH - Login for State Transition
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/login [200 OK, 635B, 7ms]
+  √  Login successful and token saved
+
+└ FR07 - POST Duplicate Product - Step 1
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/cart [200 OK, 294B, 4ms]
+  √  Duplicate Step 1 - Successful response
+  ┌
+  │ 'Duplicate Test - Step 1'
+  │ 'Response:', '{"message":"Added to cart"}'
+  └
+
+└ FR07 - POST Duplicate Product - Step 2
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/cart [200 OK, 294B, 7ms]
+  √  Duplicate Step 2 - Successful response
+  ┌
+  │ 'Duplicate Test - Step 2'
+  │ 'Response:', '{"message":"Added to cart"}'
+  └
+
+└ FR07 - GET Cart - Verify Duplicate-1
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://127.0.0.1:3301/api/cart [200 OK, 731B, 8ms]
+  √  GET Cart - Response is an array
+  3. Same product appears once with quantity 3
+  ┌
+  │ 'Product ID 2 entries:', '[{"id":2,"name":"Samsung Gal
+  │ axy S24 Ultra","price":28000000,"quantity":1},{"id":2,
+  │ "name":"Samsung Galaxy S24 Ultra","price":28000000,"qu
+  │ antity":2}]'
+  └
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               25 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               25 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │               25 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               33 │                3 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 2.2s                                      │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 2.94kB (approx)                          │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 11ms [min: 4ms, max: 65ms, s.d.: 14ms] │
+└───────────────────────────────────────────────────────────────┘
+
+[31m  # [39m[31m failure        [39m[31m detail                                                                           [39m
+[90m    [39m[90m                [39m[90m                                                                                  [39m
+ 1.  AssertionError  FR14 category update with a regular-user JWT is forbidden
+                     expected response to have status code 403 but got 200
+                     at assertion:0 in test-script
+                     inside "02 - FR14 Category Tests / FR14 - PUT requires an admin JWT"
+[90m    [39m[90m                [39m[90m                                                                                  [39m
+ 2.  AssertionError  FR14 category deletion with a regular-user JWT is forbidden
+                     expected response to have status code 403 but got 200
+                     at assertion:0 in test-script
+                     inside "02 - FR14 Category Tests / FR14 - DELETE requires an admin JWT"
+[90m    [39m[90m                [39m[90m                                                                                  [39m
+ 3.  AssertionError  Same product appears once with quantity 3
+                     expected [ { id: 2, …(3) }, { id: 2, …(3) } ] to have a length of 1 but got 2
+                     at assertion:1 in test-script
+                     inside "06 - FR07 State Transition Tests / FR07 - GET Cart - Verify Duplicate-1"

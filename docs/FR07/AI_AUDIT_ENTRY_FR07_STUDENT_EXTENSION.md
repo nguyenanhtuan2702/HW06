@@ -1,6 +1,6 @@
 # AI Audit Entry - FR-07 Student Extension
 
-- **AI tool used:** GitHub Copilot Chat / Copilot SDK in VS Code
+- **AI tool used:** Copilot SDK in VS Code
 - **Date of use:** 2026-12-03
 - **Time:** Exact interaction time not captured
 - **Feature:** FR-07 Shopping Cart
@@ -46,14 +46,14 @@ The extension run generated five designed cases:
 
 The report and workbook keep execution and evidence fields pending. The ownership-spoofing case is classified as a Mass Assignment / authorization-boundary test. Extra-field handling and exact status/response behavior are marked `NEEDS CLARIFICATION`.
 
-## Human review
+## Proposed human-review disposition
 
 - STU-001 retained.
 - STU-002 changed from SQL-oriented text to ownership spoofing because the Cart implementation stores the POST body and derives the owner from `req.user.id`; SQL-like text does not prove SEC-05 parameterization.
 - STU-003 retained.
 - STU-004 retained.
 - STU-005 retained.
-- Student approval and genuine Postman execution are still required.
+- The student selected “Giữ hết đề xuất” on 2026-12-03, accepting all five KEEP recommendations as a batch. No individual case edits were requested; genuine Postman execution remains required.
 
 ## Limitations
 
