@@ -1,9 +1,9 @@
-# AI Audit Report — HW06 API Testing (FR-07 Shopping Cart)
+# AI Audit Report — HW06 API Testing (FR-05, FR-07, FR-14)
 
-**Student ID:** 23120184  
-**Assignment:** HW06 — API Testing  
-**Feature in this audit:** FR-07 — Shopping Cart  
-**Audit coverage:** AI-assisted analysis, test design, test-case generation, human-audit support, Postman guidance, and test-case workbook preparation for FR-07.
+**Student ID:** 23120184
+**Assignment:** HW06 — API Testing
+**Features in this audit:** FR-05 — Product Listing / Search; FR-07 — Shopping Cart; FR-14 — Category Management
+**Audit coverage:** AI-assisted analysis, test design, test-case generation, human-audit support, Postman guidance, execution records, and workbook preparation for the three selected APIs. Detailed historical prompt/output records are strongest for FR-07; FR-05/FR-14 design documents added later are source-grounded consolidations and clearly label reproducible prompt templates rather than claiming they are verbatim historical prompts.
 
 > **Important record-keeping note:** This report is reconstructed from the saved conversation and the generated artifacts available at the time of preparation. Where the conversation contains only a short continuation instruction, it is recorded as such. Reproducible prompt templates are identified as templates and are not presented as verbatim prompts. Exact interaction times were not retained in the saved artifacts and are therefore marked **Not captured** rather than estimated.
 
@@ -11,11 +11,12 @@
 
 ## 1. AI Usage Declaration
 
-I used AI tools to assist with the following HW06 activities for FR-07 — Shopping Cart:
+I used AI tools to assist with the following HW06 activities for FR-05, FR-07, and FR-14:
 
 - Analyze the EShop API specification and identify documented behavior, request fields, authentication requirements, and specification gaps.
 - Apply test-design techniques: Equivalence Partitioning, Boundary Value Analysis, Security Testing, and Response Schema Validation.
 - Generate 35 candidate API test cases for FR-07.
+- Prepare consolidated design records for FR-05 and FR-14 from the API specification, SRS, workbook, and existing artifacts; their original interaction prompts were not retained verbatim.
 - Support human review of the 35 generated cases and prepare a draft audit classification.
 - Explain and guide manual Postman request setup and execution. The student executed the requests and supplied the screenshots/results; AI did not execute Postman on the student's machine.
 - Prepare and update Excel test-case workbooks using the test data and execution observations supplied in the conversation.
@@ -387,6 +388,8 @@ Recommend KEEP for STU-001, STU-003, STU-004, and STU-005, and KEEP STU-002 in i
 | `docs/FR07/AI_AUDIT_ENTRY_FR07_HUMAN_AUDIT.md` | AI-assisted human-audit entry | Created |
 | `docs/FR07/AI_08_FR07_Student_Added_Test_Cases.md` | Five student-designed FR-07 additions | Created; KEEP accepted as a batch, execution remains required |
 | `docs/FR07/AI_AUDIT_ENTRY_FR07_STUDENT_EXTENSION.md` | Copilot student-extension prompt/output audit | Created |
+| `docs/FR05/AI_01_FR05_Specification_Analysis.md` through `docs/FR05/AI_08_FR05_Student_Added_Test_Cases.md` | FR-05 design techniques, generation, audit, and student additions | Consolidated records; prompt templates are not historical transcripts |
+| `docs/FR14/AI_01_FR14_Specification_Analysis.md` through `docs/FR14/AI_08_FR14_Student_Added_Test_Cases.md` | FR-14 design techniques, generation, audit, and student additions | Consolidated records; prompt templates are not historical transcripts |
 | `test-cases/HW06_Test_Cases.xlsx` | Workbook containing manual, 35 AI, and five student-added FR-07 cases, plus FR-05/FR-14 suites | Selected Newman outcomes recorded; FR-07 manual failures retain the additional isolated-run evidence |
 | `reports/newman/FR07_Newman_Isolated_Smoke_20261203.html` | Isolated local smoke run | 4 requests, 8 assertions, no failures; not GitHub Actions evidence |
 | `reports/newman/FR07_Newman_Isolated_Full_20261203.html` | Isolated local full collection run | 14 requests, 21 assertions; duplicate-product behavior reproduced |
@@ -397,7 +400,11 @@ Recommend KEEP for STU-001, STU-003, STU-004, and STU-005, and KEEP STU-002 in i
 | `reports/newman/HW06_Newman_All_APIs_20261203.html` | Expanded FR-05/FR-07/FR-14 Newman run | 25 requests, 33 assertions; duplicate-cart and two category-role failures |
 | `reports/newman/HW06_Newman_All_APIs_20261203.json` | Sanitized expanded Newman summary | Includes request/response status and assertion results; omits headers, bodies, and environment values |
 | `reports/newman/HW06_Newman_All_APIs_20261203.log` | Expanded Newman CLI and console output | Confirms the collection pre-request script ran for all 25 requests |
+| `reports/newman/FR05_Newman_20261203.html` / `.json` / `.log` | Dedicated FR-05 folder run | 2 requests, 3 assertions, 0 failures |
+| `reports/newman/FR07_Newman_20261203.html` / `.json` / `.log` | Dedicated FR-07 run including smoke/setup requests | 14 requests, 21 assertions, 1 duplicate-product failure |
+| `reports/newman/FR14_Newman_20261203.html` / `.json` / `.log` | Dedicated FR-14 run including smoke/setup requests | 13 requests, 17 assertions, 2 regular-user role-boundary failures |
 | `evidence/pre-request/X-Student-Id-Console.png` | Postman Desktop Console screenshot | PENDING_HUMAN; imported script is visible in Desktop, but Console screenshot capture/save remains unavailable |
+| `evidence/FR-05/` and `evidence/FR-14/` | Feature-specific application screenshots | Directories created; genuine screenshots remain PENDING_HUMAN because this interface cannot save desktop captures to repository paths |
 
 ---
 
@@ -438,19 +445,24 @@ A test case can be `VALID` while `NOT RUN`. A test case with a useful idea but a
 
 | Activity | Status |
 |---|---|
+| FR-05 specification/technique records | Consolidated design documents added; source verification required; original prompts were not retained verbatim |
+| FR-14 specification/technique records | Consolidated design documents added; source verification required; original prompts were not retained verbatim |
 | FR-07 specification analysis | Completed; student verification required |
 | Equivalence Partitioning | Completed; student verification required |
 | Boundary Value Analysis | Completed; exploratory bounds must remain labelled |
 | Security Testing analysis | Completed; UI/source checks remain where applicable |
 | Response Schema Validation analysis | Completed; response schemas are partly observational |
-| 35 AI candidate tests generated | Completed as candidate designs |
-| AI-assisted audit of 35 tests | Draft completed: 26 VALID, 0 INVALID, 9 INCOMPLETE |
+| FR-05 AI candidate tests and audit | 35 candidates; 9 VALID, 26 INCOMPLETE, 0 INVALID; five additional proposals accepted as a batch |
+| FR-14 AI candidate tests and audit | 35 candidates; 18 VALID, 17 INCOMPLETE, 0 INVALID; five additional proposals accepted as a batch |
+| FR-07 AI candidate tests and audit | 35 candidates; draft audit has 26 VALID, 9 INCOMPLETE, 0 INVALID |
 | Five manual Postman cases | Student executed; screenshots/results supplied in conversation |
-| Five additional student-designed cases beyond the 35 AI cases | STU_FR07_001 through STU_FR07_005; KEEP accepted as a batch |
+| Five additional FR-07 student-designed cases beyond the 35 AI cases | STU_FR07_001 through STU_FR07_005; KEEP accepted as a batch |
 | Copilot execution for student extension | Completed; Copilot SDK in VS Code artifact and prompt record are logged |
-| Execution of all 35 AI-generated tests | Not yet completed |
+| Execution of all 35 AI-generated tests for every API | Not yet completed; workbook execution summaries identify the subset actually exercised |
 | Local Newman execution | Expanded run recorded as HTML, sanitized JSON, and log; 25 requests, 33 assertions, three failures (duplicate product and two role-boundary checks) |
+| Per-feature Newman reports | Created for FR-05, FR-07, and FR-14; reports record only the selected collection folders and required smoke/setup requests |
 | FR-05/FR-14 Postman coverage | Dedicated FR-05 search and FR-14 category/authentication folders added; positive admin CRUD remains unautomated because no admin credential is stored |
+| FR-05/FR-14 per-feature screenshots | PENDING_HUMAN; Newman HTML/logs are saved, but these are not screenshots |
 | Postman Desktop Console screenshot | PENDING_HUMAN; imported script is visible in Desktop, but the Console screenshot could not be captured/saved through Computer Use |
 | GitHub Actions CI/CD evidence | Still absent; hosted pass/fail runs and screenshots remain outstanding |
 
@@ -470,7 +482,7 @@ This report documents the AI assistance used during HW06 based on the available 
 | User instruction available in the conversation | “đọc file sau và thực hiện các task còn dang dở các phần human review thì bạn cứ đề xuất và thực hiện tui chỉ cần ghi là là giữ hay khog thôi” |
 | Inputs | Existing HW06 artifacts, assignment requirements carried forward in the conversation, `D:\eshop-sut\api_specification.md`, and `D:\eshop-sut\README.md` SRS. |
 | Outputs | FR-05/FR-14 test-case proposals and audit docs; updated workbook; completed report/CI status; suggested AI Critique; completed Agent Skill pseudocode; configurable `baseUrl` in the Postman collection. |
-| Execution status | New FR-05 and FR-14 cases remain `NOT RUN`. The batch KEEP approval is recorded; no GitHub Actions run, issue, screenshot, or test result was fabricated. |
+| Execution status | FR-05 workbook: 3 PASS / 37 NOT RUN. FR-07 workbook: 2 PASS / 5 FAIL / 38 NOT RUN. FR-14 workbook: 8 PASS / 2 FAIL / 30 NOT RUN. Per-feature reports are local Newman runs, not GitHub Actions. No unexecuted case or screenshot is claimed as executed. |
 
 ### Supplemental candidate review summary
 
@@ -486,11 +498,25 @@ Case-level rationales for FR-05 and FR-14 are recorded in the workbook's `Notes`
 
 | Artifact | Current status |
 |---|---|
-| `docs/FR05/AI_09_FR05_AI_Generated_Test_Cases.md` | Created; batch KEEP decision accepted, execution pending |
-| `docs/FR14/AI_10_FR14_AI_Generated_Test_Cases.md` | Created; batch KEEP decision accepted, execution pending |
-| `test-cases/HW06_Test_Cases.xlsx` | FR-05 and FR-14 populated; all new execution fields remain `NOT RUN` |
+| `docs/FR05/AI_01_FR05_Specification_Analysis.md` through `AI_09_FR05_AI_Generated_Test_Cases.md` | FR-05 design and case records created; three mapped workbook cases PASS, remaining cases NOT RUN |
+| `docs/FR14/AI_01_FR14_Specification_Analysis.md` through `AI_10_FR14_AI_Generated_Test_Cases.md` | FR-14 design and case records created; eight mapped cases PASS, two FAIL, remaining cases NOT RUN |
+| `reports/newman/FR05_Newman_20261203.*`, `FR07_Newman_20261203.*`, `FR14_Newman_20261203.*` | Per-feature HTML, sanitized JSON, and CLI logs generated from isolated local SUT runs |
+| `test-cases/HW06_Test_Cases.xlsx` | FR-05, FR-07, and FR-14 cases populated; execution status is mixed and summarized per sheet, not uniformly NOT RUN |
 | `docs/AI_CRITIQUE.md` | 242-word suggested draft; student authorship/approval required |
 | `agent-skill/pseudocode.md` | Completed design/pseudocode; self-drawn diagram remains the student's task |
 | `docs/CI_CD_REPORT.md` | Workflow documented; hosted pass/fail run links and screenshots are absent |
 
 The tool name is recorded as **Copilot SDK in VS Code**, matching the assistant runtime used here; it is not labelled as Copilot Chat.
+
+## 9. Supplemental Interaction — Complete Per-Feature Deliverables
+
+| Field | Record |
+|---|---|
+| AI tool | Copilot SDK in VS Code |
+| Date / time | 2026-12-03; exact interaction time not captured |
+| User prompt | “sao mà tui thấy bạn còn làm thiếu các file fr14 và fr05 vậy fr7 cũng thiếu nữa” |
+| Clarification | The user identified VS Code Explorer and selected AI test-case design documents, separate Newman HTML/JSON/log reports, per-FR screenshots, and Postman folders/requests; exact filenames were not yet checked. |
+| Inputs | Assignment PDF supplied earlier; current repository artifacts; EShop API specification and SRS; existing Postman collection and workbook |
+| AI output | Added consolidated FR-05 and FR-14 design records for analysis, partitions, boundaries, security, response schema, generation, audit, and student additions. Existing FR-07 documents were verified. Generated dedicated Newman HTML, sanitized JSON, and CLI logs for all three FRs. Updated workbook evidence links and removed stale NOT RUN notes from executed cases. |
+| Execution results | FR-05: 2 requests / 3 assertions / 0 failures. FR-07: 14 / 21 / 1 failure. FR-14: 13 / 17 / 2 failures. Runs used a temporary copy of the backend/database; the source SUT database was not changed. |
+| Limits | The collection already has folders for all three FRs; these are selected executable requests, not all 35 AI candidates. Genuine FR-05/FR-14 screenshots and the Postman Console screenshot remain PENDING_HUMAN because the available UI interface cannot save desktop captures to repository paths. GitHub Actions runs also remain pending. |
