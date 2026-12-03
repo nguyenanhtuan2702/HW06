@@ -1,0 +1,187 @@
+﻿newman.cmd : (node:8676) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+At line:35 char:15
++ ...   $output = & $newmanCmd run $collection --environment $environment - ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:8676) [DE...ts.F_OK instead:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+HW06 - API Testing
+
+□ 00 - Smoke Tests
+└ FR05 - GET Products
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://127.0.0.1:3301/api/products [200 OK, 1.24kB, 41ms]
+  √  GET Products - Status 200
+  √  GET Products - Response is an array
+
+└ FR14 - GET Categories
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://127.0.0.1:3301/api/categories [200 OK, 358B, 9ms]
+  √  GET Categories - Status 200
+  √  GET Categories - Valid JSON
+
+└ AUTH - POST Login User
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/login [200 OK, 635B, 40ms]
+  √  Login returns 200 OK
+  √  Login returns JWT token
+
+└ FR07 - GET Cart
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://127.0.0.1:3301/api/cart [200 OK, 267B, 6ms]
+  √  GET Cart - Status 200
+  √  GET Cart - Response is an array
+
+□ 01 - FR07 Positive Tests
+└ FR07 - POST Add to Cart
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/cart [200 OK, 294B, 3ms]
+  √  POST Add to Cart - Status 200
+  √  POST Add to Cart - Success message
+
+□ 02 - FR07 Validation Tests
+└ FR07 - POST Add to Cart - Quantity Zero
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/cart [200 OK, 294B, 3ms]
+  √  Quantity Zero - Response is valid JSON
+  ┌
+  │ 'Test Case: FR07 - Quantity Zero'
+  │ 'Actual Status:', 200
+  │ 'Actual Response:', '{"message":"Added to cart"}'
+  └
+
+└ FR07 - POST Add to Cart - Negative Quantity
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/cart [200 OK, 294B, 4ms]
+  √  Negative Quantity - Response is valid JSON
+  ┌
+  │ 'Test Case: FR07 - Negative Quantity'
+  │ 'Actual Status:', 200
+  │ 'Actual Response:', '{"message":"Added to cart"}'
+  └
+
+└ FR07 - POST Add to Cart - Missing Product ID
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/cart [200 OK, 294B, 9ms]
+  √  Missing Product ID - Response is valid JSON
+  ┌
+  │ 'Test Case: FR07 - Missing Product ID'
+  │ 'Actual Status:', 200
+  │ 'Actual Response:', '{"message":"Added to cart"}'
+  └
+
+└ FR07 - POST Add to Cart - Missing Quantity
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/cart [200 OK, 294B, 10ms]
+  √  Missing Quantity - Response is valid JSON
+  ┌
+  │ 'Test Case: FR07 - Missing Quantity'
+  │ 'Actual Status:', 200
+  │ 'Actual Response:', '{"message":"Added to cart"}'
+  └
+
+□ 03 - FR07 Security Tests
+└ FR07 - POST Add to Cart - No JWT
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/cart [401 Unauthorized, 301B, 7ms]
+  √  No JWT - Request is rejected
+  √  No JWT - Response is valid JSON
+  ┌
+  │ 'Security Test: Missing JWT'
+  │ 'Actual Status:', 401
+  │ 'Actual Response:', '{"error":"Unauthorized"}'
+  └
+
+□ 04 - FR07 State Transition Tests
+└ AUTH - Login for State Transition
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/login [200 OK, 635B, 8ms]
+  √  Login successful and token saved
+
+└ FR07 - POST Duplicate Product - Step 1
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/cart [200 OK, 294B, 3ms]
+  √  Duplicate Step 1 - Successful response
+  ┌
+  │ 'Duplicate Test - Step 1'
+  │ 'Response:', '{"message":"Added to cart"}'
+  └
+
+└ FR07 - POST Duplicate Product - Step 2
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/cart [200 OK, 294B, 11ms]
+  √  Duplicate Step 2 - Successful response
+  ┌
+  │ 'Duplicate Test - Step 2'
+  │ 'Response:', '{"message":"Added to cart"}'
+  └
+
+└ FR07 - GET Cart - Verify Duplicate-1
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://127.0.0.1:3301/api/cart [200 OK, 731B, 7ms]
+  √  GET Cart - Response is an array
+  1. Same product appears once with quantity 3
+  ┌
+  │ 'Product ID 2 entries:', '[{"id":2,"name":"Samsung Gal
+  │ axy S24 Ultra","price":28000000,"quantity":1},{"id":2,
+  │ "name":"Samsung Galaxy S24 Ultra","price":28000000,"qu
+  │ antity":2}]'
+  └
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               14 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               14 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │               14 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               21 │                1 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 1071ms                                    │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 2.47kB (approx)                          │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 11ms [min: 3ms, max: 41ms, s.d.: 12ms] │
+└───────────────────────────────────────────────────────────────┘
+
+[31m  # [39m[31m failure        [39m[31m detail                                                                           [39m
+[90m    [39m[90m                [39m[90m                                                                                  [39m
+ 1.  AssertionError  Same product appears once with quantity 3                                        
+                     expected [ { id: 2, …(3) }, { id: 2, …(3) } ] to have a length of 1 but got 2    
+                     at assertion:1 in test-script                                                    
+                     inside "04 - FR07 State Transition Tests / FR07 - GET Cart - Verify Duplicate-1" 
