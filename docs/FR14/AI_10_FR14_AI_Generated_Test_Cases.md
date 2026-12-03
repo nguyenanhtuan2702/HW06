@@ -21,7 +21,7 @@ The API specification lists `GET`, `POST`, `PUT`, and `DELETE /api/categories`; 
 
 ## Case-level audit
 
-The `Verdict` and `Notes` columns on every row in `FR14_Category` contain the classification and its case-specific rationale. The student accepted the proposed classifications as a batch; this does not change any oracle caveat. All 40 rows have `Execution = NOT RUN`, blank actual status/result, and `Evidence = PENDING`. No Postman/Newman result is claimed here.
+The `Verdict` and `Notes` columns on every row in `FR14_Category` contain the classification and its case-specific rationale. The student accepted the proposed classifications as a batch; this does not change any oracle caveat. The workbook currently records 8 PASS, 2 FAIL, and 30 NOT RUN cases. The dedicated FR-14 run includes four smoke/setup requests plus the nine category-folder requests (13 requests, 17 assertions, 2 failures). The two failures are the regular-user-JWT PUT and DELETE authorization checks; the remaining candidates are not represented as executed.
 
 ## Five original-case proposals
 
