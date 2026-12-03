@@ -21,7 +21,7 @@ The API specification says `GET /api/products` lists products and accepts option
 
 ## Case-level audit
 
-The `Verdict` and `Notes` columns on every row in `FR05_Product` contain the classification and its case-specific rationale. The student accepted the proposed classifications as a batch; this does not change any oracle caveat. All 40 rows have `Execution = NOT RUN`, blank actual status/result, and `Evidence = PENDING`. No Postman/Newman result is claimed here.
+The `Verdict` and `Notes` columns on every row in `FR05_Product` contain the classification and its case-specific rationale. The student accepted the proposed classifications as a batch; this does not change any oracle caveat. The workbook currently records 3 PASS and 37 NOT RUN cases. The dedicated FR-05 folder run covers two search requests (3 assertions, 0 failures); the baseline listing case was exercised in the all-APIs run. The remaining candidates are not represented as executed.
 
 ## Five original-case proposals
 
