@@ -1,0 +1,5 @@
+HW06 Git Commit Log
+
+Record the actual commit hash, date/time, and purpose for each required step. Generate the final log from Git (for example: git log --oneline --decorate --date=iso) and paste the real output below.
+
+TODO: paste actual git log output here.

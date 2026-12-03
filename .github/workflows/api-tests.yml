@@ -1,0 +1,44 @@
+name: HW06 API Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  newman:
+    # The starter workspace has no exported collection yet. This job becomes active
+    # after postman/HW06_Collection.json is added to the repository.
+    if: ${{ hashFiles('postman/HW06_Collection.json') != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Newman and HTML reporter
+        run: npm install --global newman newman-reporter-htmlextra
+
+      - name: Run API collection
+        env:
+          BASE_URL: ${{ vars.BASE_URL }}
+          STUDENT_ID: ${{ vars.STUDENT_ID }}
+        run: |
+          mkdir -p reports/newman
+          newman run postman/HW06_Collection.json \
+            --env-var "baseUrl=${BASE_URL}" \
+            --env-var "studentId=${STUDENT_ID}" \
+            --reporters cli,htmlextra \
+            --reporter-htmlextra-export reports/newman/newman-report.html
+
+      - name: Upload Newman report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-html-report
+          path: reports/newman/newman-report.html
+          if-no-files-found: warn

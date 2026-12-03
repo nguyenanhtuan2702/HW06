@@ -1,0 +1,15 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+postman/environments/local.json
+postman/environments/*-private.json
+
+# Dependencies and temporary files
+node_modules/
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+
+# Keep actual assignment deliverables (reports, screenshots, exported collection) under version control.
