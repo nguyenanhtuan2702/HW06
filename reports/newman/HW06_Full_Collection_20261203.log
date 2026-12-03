@@ -1,0 +1,1640 @@
+(node:9304) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+HW06 - API Testing
+
+□ 00 - Smoke Tests
+└ FR05 - GET Products
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products [200 OK, 1.24kB, 54ms]
+  √  GET Products - Status 200
+  √  GET Products - Response is an array
+
+└ FR14 - GET Categories
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/categories [200 OK, 358B, 9ms]
+  √  GET Categories - Status 200
+  √  GET Categories - Valid JSON
+
+└ AUTH - POST Login User
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/login [200 OK, 635B, 47ms]
+  √  Login returns 200 OK
+  √  Login returns JWT token
+
+└ AUTH - POST Login Admin
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  │ `Using "CryptoJS" is deprecated. Use "require('crypto-
+  │ js')" instead.`
+  └
+  POST http://localhost:3301/api/login [200 OK, 640B, 10ms]
+  √  Admin login returns 200 OK
+  √  Admin login returns a JWT with role admin
+
+└ FR07 - GET Cart
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/cart [200 OK, 267B, 9ms]
+  √  GET Cart - Status 200
+  √  GET Cart - Response is an array
+
+□ 01 - FR05 Product Listing & Search (workbook cases)
+└ TC_FR05_AI_001 | GET all products without a search filter
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products [200 OK, 1.24kB, 6ms]
+  √  TC_FR05_AI_001: HTTP 200
+  √  TC_FR05_AI_001: response matches product-list schema
+  √  TC_FR05_AI_001: seeded catalog is listed
+
+└ TC_FR05_AI_002 | Search by an existing exact product name
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=iPhone%2015%20Pro%20Max [200 OK, 453B, 8ms]
+  √  TC_FR05_AI_002: HTTP 200
+  √  TC_FR05_AI_002: response matches product-list schema
+  √  TC_FR05_AI_002: exact product is returned
+
+└ TC_FR05_AI_003 | Search by a distinctive substring
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=iPhone [200 OK, 453B, 8ms]
+  √  TC_FR05_AI_003: HTTP 200
+  √  TC_FR05_AI_003: response matches product-list schema
+  √  TC_FR05_AI_003: at least one product is returned
+  √  TC_FR05_AI_003: every returned name contains "iPhone" (case-insensitive)
+
+└ TC_FR05_AI_004 | Search with a keyword known not to occur
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=NO_MATCH_HW06_23120184 [200 OK, 267B, 14ms]
+  √  TC_FR05_AI_004: HTTP 200
+  √  TC_FR05_AI_004: response matches product-list schema
+  √  TC_FR05_AI_004: no product is returned
+
+└ TC_FR05_AI_005 | Search using lowercase spelling
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=iphone [200 OK, 453B, 16ms]
+  √  TC_FR05_AI_005: HTTP 200
+  √  TC_FR05_AI_005: response matches product-list schema
+  √  TC_FR05_AI_005: every returned name contains "iphone" (case-insensitive)
+
+└ TC_FR05_AI_006 | Search using uppercase spelling
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=IPHONE [200 OK, 453B, 5ms]
+  √  TC_FR05_AI_006: HTTP 200
+  √  TC_FR05_AI_006: response matches product-list schema
+  √  TC_FR05_AI_006: every returned name contains "iphone" (case-insensitive)
+
+└ TC_FR05_AI_007 | Search using mixed-case spelling
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=iPhOnE [200 OK, 453B, 6ms]
+  √  TC_FR05_AI_007: HTTP 200
+  √  TC_FR05_AI_007: response matches product-list schema
+  √  TC_FR05_AI_007: every returned name contains "iphone" (case-insensitive)
+
+└ TC_FR05_AI_008 | Search with leading whitespace
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=%20iPhone [200 OK, 267B, 7ms]
+  √  TC_FR05_AI_008: HTTP 200
+  √  TC_FR05_AI_008: response matches product-list schema
+  √  TC_FR05_AI_008: every returned name contains " iPhone" (case-insensitive)
+
+└ TC_FR05_AI_009 | Search with trailing whitespace
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=iPhone%20 [200 OK, 453B, 6ms]
+  √  TC_FR05_AI_009: HTTP 200
+  √  TC_FR05_AI_009: response matches product-list schema
+  √  TC_FR05_AI_009: every returned name contains "iPhone " (case-insensitive)
+
+└ TC_FR05_AI_010 | Search with internal whitespace
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=Galaxy%20S24 [200 OK, 480B, 7ms]
+  √  TC_FR05_AI_010: HTTP 200
+  √  TC_FR05_AI_010: response matches product-list schema
+  √  TC_FR05_AI_010: at least one product is returned
+  √  TC_FR05_AI_010: every returned name contains "Galaxy S24" (case-insensitive)
+
+└ TC_FR05_AI_011 | Search with URL-encoded accented text
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=C%C3%A0%20ph%C3%AA [200 OK, 267B, 7ms]
+  √  TC_FR05_AI_011: HTTP 200
+  √  TC_FR05_AI_011: response matches product-list schema
+  √  TC_FR05_AI_011: every returned name contains "cà phê" (case-insensitive)
+
+└ TC_FR05_AI_012 | Search with punctuation in keyword
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=Phone-15 [200 OK, 267B, 5ms]
+  √  TC_FR05_AI_012: HTTP 200
+  √  TC_FR05_AI_012: response matches product-list schema
+  √  TC_FR05_AI_012: every returned name contains "phone-15" (case-insensitive)
+
+└ TC_FR05_AI_013 | Search with a numeric keyword
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=15 [200 OK, 453B, 6ms]
+  √  TC_FR05_AI_013: HTTP 200
+  √  TC_FR05_AI_013: response matches product-list schema
+  √  TC_FR05_AI_013: every returned name contains "15" (case-insensitive)
+
+└ TC_FR05_AI_014 | Search with an empty value
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search= [200 OK, 1.24kB, 4ms]
+  √  TC_FR05_AI_014: HTTP 200
+  √  TC_FR05_AI_014: response matches product-list schema
+  √  TC_FR05_AI_014: empty keyword behaves like the full listing
+
+└ TC_FR05_AI_015 | Search with literal null text
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=null [200 OK, 267B, 5ms]
+  √  TC_FR05_AI_015: HTTP 200
+  √  TC_FR05_AI_015: response matches product-list schema
+  √  TC_FR05_AI_015: no product is returned
+
+└ TC_FR05_AI_016 | Search with an HTML-like harmless marker
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=%3Cb%3Eoffer%3C%2Fb%3E [200 OK, 267B, 5ms]
+  √  TC_FR05_AI_016: HTTP 200
+  √  TC_FR05_AI_016: response matches product-list schema
+  √  TC_FR05_AI_016: no product is returned
+  √  TC_FR05_AI_016: response is JSON, not HTML
+
+└ TC_FR05_AI_017 | Search with percent wildcard character
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=%25 [200 OK, 1.24kB, 7ms]
+  √  TC_FR05_AI_017: HTTP 200
+  √  TC_FR05_AI_017: response matches product-list schema
+  1. TC_FR05_AI_017: every returned name contains "%" (case-insensitive)
+
+└ TC_FR05_AI_018 | Search with underscore character
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=_ [200 OK, 1.24kB, 7ms]
+  √  TC_FR05_AI_018: HTTP 200
+  √  TC_FR05_AI_018: response matches product-list schema
+  2. TC_FR05_AI_018: every returned name contains "_" (case-insensitive)
+
+└ TC_FR05_AI_019 | Search with encoded ampersand
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=phone%26case [200 OK, 267B, 6ms]
+  √  TC_FR05_AI_019: HTTP 200
+  √  TC_FR05_AI_019: response matches product-list schema
+  √  TC_FR05_AI_019: no product is returned
+
+└ TC_FR05_AI_020 | Search with slash and backslash
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=%2F%5C [200 OK, 267B, 5ms]
+  √  TC_FR05_AI_020: HTTP 200
+  √  TC_FR05_AI_020: response matches product-list schema
+  √  TC_FR05_AI_020: no product is returned
+
+└ TC_FR05_AI_021 | Search with a long keyword (256 chars)
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA [200 OK, 267B, 6ms]
+  √  TC_FR05_AI_021: HTTP 200
+  √  TC_FR05_AI_021: response matches product-list schema
+  √  TC_FR05_AI_021: no product is returned
+
+└ TC_FR05_AI_022 | Search with repeated search parameters
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=phone&search=case [200 OK, 267B, 5ms]
+  √  TC_FR05_AI_022: repeated parameter does not cause a server error
+
+└ TC_FR05_AI_023 | Search with an array-style parameter
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search%5B%5D=phone [200 OK, 1.24kB, 5ms]
+  √  TC_FR05_AI_023: unsupported parameter shape does not cause a server error
+
+└ TC_FR05_AI_024 | Search with unrelated extra query parameter
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=phone&sort=price [200 OK, 453B, 6ms]
+  √  TC_FR05_AI_024: HTTP 200
+  √  TC_FR05_AI_024: response matches product-list schema
+  √  TC_FR05_AI_024: every returned name contains "phone" (case-insensitive)
+
+└ TC_FR05_AI_025 | Repeat identical search and compare IDs
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=phone [200 OK, 453B, 4ms]
+  √  TC_FR05_AI_025: HTTP 200
+  √  TC_FR05_AI_025: response matches product-list schema
+  GET http://localhost:3301/api/products?search=phone [200 OK, 453B, 4ms]
+  √  TC_FR05_AI_025: identical search returns identical IDs
+
+└ TC_FR05_AI_026 | Compare search result IDs with full listing
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=iPhone [200 OK, 453B, 6ms]
+  √  TC_FR05_AI_026: HTTP 200
+  √  TC_FR05_AI_026: response matches product-list schema
+  GET http://localhost:3301/api/products [200 OK, 1.24kB, 6ms]
+  √  TC_FR05_AI_026: every search result exists in the full listing
+
+└ TC_FR05_AI_027 | Send request with Accept: application/json
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products [200 OK, 1.24kB, 6ms]
+  √  TC_FR05_AI_027: HTTP 200
+  √  TC_FR05_AI_027: response matches product-list schema
+
+└ TC_FR05_AI_028 | Send request without an Accept header
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products [200 OK, 1.24kB, 6ms]
+  √  TC_FR05_AI_028: HTTP 200
+  √  TC_FR05_AI_028: response matches product-list schema
+
+└ TC_FR05_AI_029 | Send request with an unsupported Accept type
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products [200 OK, 1.24kB, 8ms]
+  √  TC_FR05_AI_029: unsupported Accept does not cause a server error
+
+└ TC_FR05_AI_030 | Send GET to trailing-slash path
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products/ [200 OK, 1.24kB, 5ms]
+  √  TC_FR05_AI_030: HTTP 200
+  √  TC_FR05_AI_030: response matches product-list schema
+
+└ TC_FR05_AI_031 | Send HEAD to products listing
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  HEAD http://localhost:3301/api/products [200 OK, 269B, 8ms]
+  √  TC_FR05_AI_031: HTTP 200
+  √  TC_FR05_AI_031: HEAD response has no body (RFC 9110)
+
+└ TC_FR05_AI_032 | Send POST to products listing path without a JWT
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/products [200 OK, 303B, 17ms]
+  3. TC_FR05_AI_032: access denied (401/403)
+  GET http://localhost:3301/api/products [200 OK, 1.33kB, 5ms]
+  4. TC_FR05_AI_032: no product row was created by the unauthenticated request
+  DELETE http://localhost:3301/api/products/6 [200 OK, 296B, 14ms]
+
+└ TC_FR05_AI_033 | Verify listing request does not alter product count
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products [200 OK, 1.24kB, 3ms]
+  √  TC_FR05_AI_033: HTTP 200
+  √  TC_FR05_AI_033: response matches product-list schema
+  GET http://localhost:3301/api/products [200 OK, 1.24kB, 5ms]
+  √  TC_FR05_AI_033: product count is unchanged by a read
+
+└ TC_FR05_AI_034 | Search using percent-encoded plus sign
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=phone%2Bcase [200 OK, 267B, 6ms]
+  √  TC_FR05_AI_034: HTTP 200
+  √  TC_FR05_AI_034: response matches product-list schema
+  √  TC_FR05_AI_034: no product is returned
+
+└ TC_FR05_AI_035 | Search using a Unicode emoji keyword
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=%F0%9F%9B%92 [200 OK, 267B, 5ms]
+  √  TC_FR05_AI_035: HTTP 200
+  √  TC_FR05_AI_035: response matches product-list schema
+  √  TC_FR05_AI_035: no product is returned
+
+└ STU_FR05_001 | Cross-check search result names against requested substring
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=phone [200 OK, 453B, 6ms]
+  √  STU_FR05_001: HTTP 200
+  √  STU_FR05_001: response matches product-list schema
+  √  STU_FR05_001: at least one product is returned
+  √  STU_FR05_001: every returned name contains "phone" (case-insensitive)
+
+└ STU_FR05_002 | Run a search before and after an unrelated query
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=phone [200 OK, 453B, 6ms]
+  √  STU_FR05_002: HTTP 200
+  √  STU_FR05_002: response matches product-list schema
+  GET http://localhost:3301/api/products?search=tablet [200 OK, 267B, 6ms]
+  GET http://localhost:3301/api/products?search=phone [200 OK, 453B, 6ms]
+  √  STU_FR05_002: result IDs are unchanged after an unrelated query
+
+└ STU_FR05_003 | Search with percent-encoded quote character (SEC-05)
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=%27 [500 Internal Server Error, 346B, 6ms]
+  5. STU_FR05_003: HTTP 200
+  6. STU_FR05_003: response matches product-list schema
+  7. STU_FR05_003: no database error text is disclosed
+  GET http://localhost:3301/api/products?search=zzz'%20OR%20name%20LIKE%20' [200 OK, 1.24kB, 5ms]
+  8. STU_FR05_003: boolean SQL payload does not return products whose names lack the keyword
+
+└ STU_FR05_004 | Compare encoded and literal Unicode search values
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=C%C3%A0%20ph%C3%AA [200 OK, 267B, 5ms]
+  √  STU_FR05_004: HTTP 200
+  √  STU_FR05_004: response matches product-list schema
+  GET http://localhost:3301/api/products?search=C%C3%A0%20ph%C3%AA [200 OK, 267B, 4ms]
+  √  STU_FR05_004: encoded and literal Unicode keywords return the same IDs
+
+└ STU_FR05_005 | Verify unrelated products are absent from a distinctive match
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/products?search=Keychron [200 OK, 469B, 4ms]
+  √  STU_FR05_005: HTTP 200
+  √  STU_FR05_005: response matches product-list schema
+  √  STU_FR05_005: at least one product is returned
+  √  STU_FR05_005: every returned name contains "Keychron" (case-insensitive)
+
+□ 02 - FR07 Shopping Cart (workbook cases)
+└ TC_FR07_QTY_ZERO_001 | Add to cart with quantity = 0
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 316B, 18ms]
+  POST http://localhost:3301/api/login [200 OK, 678B, 9ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 10ms]
+  √  TC_FR07_QTY_ZERO_001: request does not cause a server error
+  GET http://localhost:3301/api/cart [200 OK, 334B, 7ms]
+  9. TC_FR07_QTY_ZERO_001: quantity 0 (FR-06: positive integer >= 1) is not stored in the cart
+
+└ TC_FR07_QTY_NEG_001 | Add to cart with negative quantity (-1)
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 316B, 22ms]
+  POST http://localhost:3301/api/login [200 OK, 678B, 10ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 9ms]
+  √  TC_FR07_QTY_NEG_001: request does not cause a server error
+  GET http://localhost:3301/api/cart [200 OK, 335B, 5ms]
+ 10. TC_FR07_QTY_NEG_001: negative quantity is not stored in the cart
+
+└ TC_FR07_DUPLICATE_001 | Add the same product twice
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 316B, 16ms]
+  POST http://localhost:3301/api/login [200 OK, 676B, 5ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 3ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 3ms]
+  √  TC_FR07_DUPLICATE_001: HTTP 200
+  GET http://localhost:3301/api/cart [200 OK, 415B, 6ms]
+ 11. TC_FR07_DUPLICATE_001: product 2 appears once with quantity 3 (FR-07)
+
+└ TC_FR07_MISSING_ID_001 | Add to cart without product ID
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 316B, 18ms]
+  POST http://localhost:3301/api/login [200 OK, 678B, 6ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 4ms]
+  √  TC_FR07_MISSING_ID_001: request does not cause a server error
+  GET http://localhost:3301/api/cart [200 OK, 334B, 4ms]
+ 12. TC_FR07_MISSING_ID_001: an item without product ID is not stored in the cart
+
+└ TC_FR07_MISSING_QTY_001 | Add to cart without quantity
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 316B, 15ms]
+  POST http://localhost:3301/api/login [200 OK, 678B, 6ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 4ms]
+  √  TC_FR07_MISSING_QTY_001: request does not cause a server error
+  GET http://localhost:3301/api/cart [200 OK, 328B, 3ms]
+ 13. TC_FR07_MISSING_QTY_001: an item without quantity is not stored in the cart
+
+└ TC_FR07_AI_001 | GET empty cart returns a valid JSON array
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 316B, 16ms]
+  POST http://localhost:3301/api/login [200 OK, 678B, 5ms]
+  GET http://localhost:3301/api/cart [200 OK, 267B, 4ms]
+  √  TC_FR07_AI_001: HTTP 200
+  √  TC_FR07_AI_001: new user has an empty array cart
+
+└ TC_FR07_AI_002 | GET populated cart returns a valid JSON array
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 316B, 14ms]
+  POST http://localhost:3301/api/login [200 OK, 678B, 5ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 4ms]
+  GET http://localhost:3301/api/cart [200 OK, 334B, 4ms]
+  √  TC_FR07_AI_002: HTTP 200
+  √  TC_FR07_AI_002: cart is a non-empty array of objects
+
+└ TC_FR07_AI_003 | GET cart item fields match the cart-item schema
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 15ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 6ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 3ms]
+  GET http://localhost:3301/api/cart [200 OK, 334B, 4ms]
+  √  TC_FR07_AI_003: HTTP 200
+  √  TC_FR07_AI_003: response matches cart-item schema (spec 4.2 body)
+
+└ TC_FR07_AI_004 | POST successful add returns the observed message object
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 14ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 5ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 4ms]
+  √  TC_FR07_AI_004: HTTP 200
+  √  TC_FR07_AI_004: response is an object with a message string
+
+└ TC_FR07_AI_005 | Add an existing product with quantity = 1
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 14ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 4ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 3ms]
+  √  TC_FR07_AI_005: HTTP 200
+  GET http://localhost:3301/api/cart [200 OK, 334B, 1ms]
+  √  TC_FR07_AI_005: cart holds product 1 with quantity 1
+
+└ TC_FR07_AI_006 | Add an existing product with quantity greater than 1
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 16ms]
+  POST http://localhost:3301/api/login [200 OK, 679B, 9ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 6ms]
+  √  TC_FR07_AI_006: HTTP 200
+  GET http://localhost:3301/api/cart [200 OK, 334B, 6ms]
+  √  TC_FR07_AI_006: cart holds product 1 with quantity 5
+
+└ TC_FR07_AI_007 | Add a different existing product to a cart
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 23ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 10ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 6ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 5ms]
+  √  TC_FR07_AI_007: HTTP 200
+  GET http://localhost:3301/api/cart [200 OK, 408B, 4ms]
+  √  TC_FR07_AI_007: cart contains both product 1 and product 2
+
+└ TC_FR07_AI_008 | GET cart reflects a successful add operation
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 19ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 6ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 3ms]
+  GET http://localhost:3301/api/cart [200 OK, 334B, 4ms]
+  √  TC_FR07_AI_008: HTTP 200
+  √  TC_FR07_AI_008: added item is visible with the submitted quantity
+
+└ TC_FR07_AI_009 | GET cart without Authorization header
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 16ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 6ms]
+  GET http://localhost:3301/api/cart [401 Unauthorized, 301B, 3ms]
+  √  TC_FR07_AI_009: access denied (401/403)
+  √  TC_FR07_AI_009: no cart array is disclosed
+
+└ TC_FR07_AI_010 | GET cart with malformed Authorization scheme
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 14ms]
+  POST http://localhost:3301/api/login [200 OK, 679B, 7ms]
+  GET http://localhost:3301/api/cart [200 OK, 267B, 5ms]
+ 14. TC_FR07_AI_010: access denied (401/403)
+ 15. TC_FR07_AI_010: no cart array is disclosed
+
+└ TC_FR07_AI_011 | GET cart with invalid JWT
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 13ms]
+  POST http://localhost:3301/api/login [200 OK, 679B, 6ms]
+  GET http://localhost:3301/api/cart [403 Forbidden, 295B, 4ms]
+  √  TC_FR07_AI_011: access denied (401/403)
+  √  TC_FR07_AI_011: no cart array is disclosed
+
+└ TC_FR07_AI_012 | GET cart with expired JWT
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 14ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 5ms]
+  GET http://localhost:3301/api/cart [403 Forbidden, 295B, 4ms]
+  √  TC_FR07_AI_012: access denied (401/403)
+  √  TC_FR07_AI_012: no cart array is disclosed
+
+└ TC_FR07_AI_013 | POST add to cart with malformed Authorization scheme
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 15ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 6ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 4ms]
+ 16. TC_FR07_AI_013: access denied (401/403)
+  GET http://localhost:3301/api/cart [200 OK, 334B, 4ms]
+ 17. TC_FR07_AI_013: owner cart is unchanged
+
+└ TC_FR07_AI_014 | POST add to cart with invalid JWT
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 16ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 7ms]
+  POST http://localhost:3301/api/cart [403 Forbidden, 295B, 6ms]
+  √  TC_FR07_AI_014: access denied (401/403)
+  GET http://localhost:3301/api/cart [200 OK, 267B, 4ms]
+  √  TC_FR07_AI_014: owner cart is unchanged
+
+└ TC_FR07_AI_015 | POST add to cart with expired JWT
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 15ms]
+  POST http://localhost:3301/api/login [200 OK, 679B, 5ms]
+  POST http://localhost:3301/api/cart [403 Forbidden, 295B, 4ms]
+  √  TC_FR07_AI_015: access denied (401/403)
+  GET http://localhost:3301/api/cart [200 OK, 267B, 3ms]
+  √  TC_FR07_AI_015: owner cart is unchanged
+
+└ TC_FR07_AI_016 | GET cart returns only the authenticated user cart [2 users]
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 22ms]
+  POST http://localhost:3301/api/login [200 OK, 679B, 8ms]
+  POST http://localhost:3301/api/register [200 OK, 317B, 17ms]
+  POST http://localhost:3301/api/login [200 OK, 682B, 8ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 6ms]
+  GET http://localhost:3301/api/cart [200 OK, 267B, 3ms]
+  √  TC_FR07_AI_016: HTTP 200
+  √  TC_FR07_AI_016: User B does not see User A cart rows (IDOR)
+
+└ TC_FR07_AI_017 | POST by User B does not mutate User A cart [2 users]
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 13ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 5ms]
+  POST http://localhost:3301/api/register [200 OK, 317B, 10ms]
+  POST http://localhost:3301/api/login [200 OK, 682B, 3ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 5ms]
+  √  TC_FR07_AI_017: HTTP 200
+  GET http://localhost:3301/api/cart [200 OK, 267B, 4ms]
+  √  TC_FR07_AI_017: User A cart is still empty after User B POST
+
+└ TC_FR07_AI_018 | POST cart item with product ID = 0
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 14ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 4ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 4ms]
+  √  TC_FR07_AI_018: request does not cause a server error
+  GET http://localhost:3301/api/cart [200 OK, 334B, 3ms]
+ 18. TC_FR07_AI_018: a non-catalog product ID 0 is not stored in the cart
+
+└ TC_FR07_AI_019 | POST cart item with negative product ID
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 17ms]
+  POST http://localhost:3301/api/login [200 OK, 679B, 5ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 5ms]
+  √  TC_FR07_AI_019: request does not cause a server error
+  GET http://localhost:3301/api/cart [200 OK, 335B, 4ms]
+ 19. TC_FR07_AI_019: a negative product ID is not stored in the cart
+
+└ TC_FR07_AI_020 | POST cart item with decimal product ID
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 12ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 6ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 4ms]
+  √  TC_FR07_AI_020: request does not cause a server error
+  GET http://localhost:3301/api/cart [200 OK, 336B, 3ms]
+ 20. TC_FR07_AI_020: a decimal product ID is not stored in the cart
+
+└ TC_FR07_AI_021 | POST cart item with product ID as a numeric string
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 15ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 8ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 5ms]
+  √  TC_FR07_AI_021: HTTP 200
+  GET http://localhost:3301/api/cart [200 OK, 336B, 4ms]
+  GET http://localhost:3301/api/products [200 OK, 1.24kB, 5ms]
+ 21. TC_FR07_AI_021: every stored cart row matches the cart-item schema
+  √  TC_FR07_AI_021: every stored cart row uses catalog name and price
+
+└ TC_FR07_AI_022 | POST cart item with product ID = null
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 15ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 5ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 4ms]
+  √  TC_FR07_AI_022: request does not cause a server error
+  GET http://localhost:3301/api/cart [200 OK, 337B, 4ms]
+ 22. TC_FR07_AI_022: a null product ID is not stored in the cart
+
+└ TC_FR07_AI_023 | POST cart item with a non-existent product ID
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 16ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 7ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 5ms]
+  √  TC_FR07_AI_023: request does not cause a server error
+  GET http://localhost:3301/api/cart [200 OK, 345B, 4ms]
+ 23. TC_FR07_AI_023: a product ID that is not in the catalog is not stored in the cart
+
+└ TC_FR07_AI_024 | POST cart item with empty product name
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 21ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 11ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 8ms]
+  GET http://localhost:3301/api/cart [200 OK, 317B, 8ms]
+  GET http://localhost:3301/api/products [200 OK, 1.24kB, 26ms]
+  √  TC_FR07_AI_024: every stored cart row matches the cart-item schema
+ 24. TC_FR07_AI_024: every stored cart row uses catalog name and price
+
+└ TC_FR07_AI_025 | POST cart item with product name = null
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 17ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 25ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 13ms]
+  GET http://localhost:3301/api/cart [200 OK, 319B, 5ms]
+  GET http://localhost:3301/api/products [200 OK, 1.24kB, 6ms]
+ 25. TC_FR07_AI_025: every stored cart row matches the cart-item schema
+ 26. TC_FR07_AI_025: every stored cart row uses catalog name and price
+
+└ TC_FR07_AI_026 | POST cart item with non-string product name
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 11ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 3ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 5ms]
+  GET http://localhost:3301/api/cart [200 OK, 320B, 3ms]
+  GET http://localhost:3301/api/products [200 OK, 1.24kB, 2ms]
+ 27. TC_FR07_AI_026: every stored cart row matches the cart-item schema
+ 28. TC_FR07_AI_026: every stored cart row uses catalog name and price
+
+└ TC_FR07_AI_027 | POST markup-like product name (API part of SEC-04)
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 14ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 5ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 5ms]
+  √  TC_FR07_AI_027: HTTP 200
+  GET http://localhost:3301/api/cart [200 OK, 335B, 3ms]
+  √  TC_FR07_AI_027: GET /api/cart is served as JSON so the marker is data, not HTML
+
+└ TC_FR07_AI_028 | POST cart item with price = 0
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 15ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 5ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 4ms]
+  GET http://localhost:3301/api/cart [200 OK, 327B, 3ms]
+  GET http://localhost:3301/api/products [200 OK, 1.24kB, 6ms]
+  √  TC_FR07_AI_028: every stored cart row matches the cart-item schema
+ 29. TC_FR07_AI_028: every stored cart row uses catalog name and price
+
+└ TC_FR07_AI_029 | POST cart item with negative price
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 18ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 6ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 3ms]
+  GET http://localhost:3301/api/cart [200 OK, 328B, 5ms]
+  GET http://localhost:3301/api/products [200 OK, 1.24kB, 4ms]
+  √  TC_FR07_AI_029: every stored cart row matches the cart-item schema
+ 30. TC_FR07_AI_029: every stored cart row uses catalog name and price
+
+└ TC_FR07_AI_030 | POST cart item with price as a numeric string
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 16ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 6ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 4ms]
+  GET http://localhost:3301/api/cart [200 OK, 336B, 5ms]
+  GET http://localhost:3301/api/products [200 OK, 1.24kB, 5ms]
+ 31. TC_FR07_AI_030: every stored cart row matches the cart-item schema
+ 32. TC_FR07_AI_030: every stored cart row uses catalog name and price
+
+└ TC_FR07_AI_031 | POST cart item with price = null
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 14ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 7ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 5ms]
+  GET http://localhost:3301/api/cart [200 OK, 330B, 5ms]
+  GET http://localhost:3301/api/products [200 OK, 1.24kB, 4ms]
+ 33. TC_FR07_AI_031: every stored cart row matches the cart-item schema
+ 34. TC_FR07_AI_031: every stored cart row uses catalog name and price
+
+└ TC_FR07_AI_032 | POST cart item with decimal quantity = 1.5
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 21ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 8ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 6ms]
+  √  TC_FR07_AI_032: request does not cause a server error
+  GET http://localhost:3301/api/cart [200 OK, 336B, 5ms]
+ 35. TC_FR07_AI_032: a fractional quantity is not stored in the cart
+
+└ TC_FR07_AI_033 | POST cart item with quantity as a numeric string
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 16ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 4ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 4ms]
+  √  TC_FR07_AI_033: request does not cause a server error
+  GET http://localhost:3301/api/cart [200 OK, 336B, 1ms]
+ 36. TC_FR07_AI_033: stored rows (if any) keep quantity as an integer
+
+└ TC_FR07_AI_034 | POST cart item with quantity = null
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 14ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 7ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 8ms]
+  √  TC_FR07_AI_034: request does not cause a server error
+  GET http://localhost:3301/api/cart [200 OK, 337B, 4ms]
+ 37. TC_FR07_AI_034: a null quantity is not stored in the cart
+
+└ TC_FR07_AI_035 | POST cart item with a very large positive quantity
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 15ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 5ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 3ms]
+  √  TC_FR07_AI_035: HTTP 200
+  GET http://localhost:3301/api/cart [200 OK, 338B, 3ms]
+  √  TC_FR07_AI_035: quantity 10000 is stored as an integer (no maximum is specified)
+
+└ STU_FR07_001 | Reject or normalize a positive price that differs from catalog
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 15ms]
+  POST http://localhost:3301/api/login [200 OK, 679B, 6ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 5ms]
+  GET http://localhost:3301/api/cart [200 OK, 327B, 3ms]
+  GET http://localhost:3301/api/products [200 OK, 1.24kB, 4ms]
+  √  STU_FR07_001: every stored cart row matches the cart-item schema
+ 38. STU_FR07_001: every stored cart row uses catalog name and price
+
+└ STU_FR07_002 | Client-supplied User ID / ownership spoofing [2 users]
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 14ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 6ms]
+  POST http://localhost:3301/api/register [200 OK, 317B, 12ms]
+  POST http://localhost:3301/api/login [200 OK, 682B, 5ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 3ms]
+  √  STU_FR07_002: HTTP 200
+  GET http://localhost:3301/api/cart [200 OK, 267B, 4ms]
+  √  STU_FR07_002: User B cart is not changed by a userId field in User A body
+
+└ STU_FR07_003 | Repeated same-ID POST with conflicting metadata
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 12ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 7ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 4ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 3ms]
+  √  STU_FR07_003: HTTP 200
+  GET http://localhost:3301/api/cart [200 OK, 393B, 3ms]
+ 39. STU_FR07_003: one row for product 1, quantity 3, catalog name and price
+
+└ STU_FR07_004 | Cart consistency after logout and re-login
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 14ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 5ms]
+  POST http://localhost:3301/api/register [200 OK, 317B, 13ms]
+  POST http://localhost:3301/api/login [200 OK, 687B, 5ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 4ms]
+  POST http://localhost:3301/api/login [200 OK, 687B, 6ms]
+  GET http://localhost:3301/api/cart [200 OK, 334B, 3ms]
+  √  STU_FR07_004: HTTP 200
+  √  STU_FR07_004: the same user sees the item after re-login
+
+└ STU_FR07_005 | POST cart item with omitted price
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/register [200 OK, 317B, 24ms]
+  POST http://localhost:3301/api/login [200 OK, 681B, 10ms]
+  POST http://localhost:3301/api/cart [200 OK, 294B, 7ms]
+  GET http://localhost:3301/api/cart [200 OK, 317B, 6ms]
+  GET http://localhost:3301/api/products [200 OK, 1.24kB, 7ms]
+ 40. STU_FR07_005: every stored cart row matches the cart-item schema
+ 41. STU_FR07_005: every stored cart row uses catalog name and price
+
+□ 03 - FR14 Category Management (workbook cases)
+└ TC_FR14_AI_001 | List categories using GET
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/categories [200 OK, 358B, 5ms]
+  √  TC_FR14_AI_001: HTTP 200
+  √  TC_FR14_AI_001: response matches category-list schema
+
+└ TC_FR14_AI_002 | Verify category listing includes a known seeded category
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/categories [200 OK, 358B, 5ms]
+  √  TC_FR14_AI_002: HTTP 200
+  √  TC_FR14_AI_002: response matches category-list schema
+  √  TC_FR14_AI_002: seeded category "Laptop" is listed
+
+└ TC_FR14_AI_003 | Repeat category listing and compare IDs
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/categories [200 OK, 358B, 6ms]
+  √  TC_FR14_AI_003: HTTP 200
+  √  TC_FR14_AI_003: response matches category-list schema
+  GET http://localhost:3301/api/categories [200 OK, 358B, 4ms]
+  √  TC_FR14_AI_003: IDs are identical across two reads
+
+└ TC_FR14_AI_004 | Create category with admin JWT and a unique name
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 304B, 17ms]
+  √  TC_FR14_AI_004: HTTP 200
+  √  TC_FR14_AI_004: response returns the new category id
+  GET http://localhost:3301/api/categories [200 OK, 391B, 8ms]
+  √  TC_FR14_AI_004: created category is listed
+
+└ TC_FR14_AI_005 | Create category without Authorization header
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [401 Unauthorized, 301B, 5ms]
+  √  TC_FR14_AI_005: access denied (401/403)
+
+└ TC_FR14_AI_006 | Create category with malformed JWT
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [403 Forbidden, 295B, 5ms]
+  √  TC_FR14_AI_006: access denied (401/403)
+
+└ TC_FR14_AI_007 | Create category with valid non-admin JWT
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 304B, 15ms]
+ 42. TC_FR14_AI_007: access denied (401/403)
+
+└ TC_FR14_AI_008 | Create category with missing name
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 304B, 17ms]
+ 43. TC_FR14_AI_008: invalid required name is rejected with 4xx
+
+└ TC_FR14_AI_009 | Create category with empty name
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 304B, 18ms]
+ 44. TC_FR14_AI_009: invalid required name is rejected with 4xx
+
+└ TC_FR14_AI_010 | Create category with null name
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 304B, 16ms]
+ 45. TC_FR14_AI_010: invalid required name is rejected with 4xx
+
+└ TC_FR14_AI_011 | Create category with whitespace-only name
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 304B, 18ms]
+ 46. TC_FR14_AI_011: invalid required name is rejected with 4xx
+
+└ TC_FR14_AI_012 | Create category with numeric name
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 305B, 14ms]
+  √  TC_FR14_AI_012: numeric name does not cause a server error
+  GET http://localhost:3301/api/categories [200 OK, 530B, 4ms]
+  √  TC_FR14_AI_012: the created category (if any) is listed with a string name
+
+└ TC_FR14_AI_013 | Create category with duplicate existing name
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 305B, 12ms]
+  POST http://localhost:3301/api/categories [200 OK, 305B, 11ms]
+  √  TC_FR14_AI_013: duplicate name does not cause a server error (uniqueness not required by FR-14)
+
+└ TC_FR14_AI_014 | Create category with accented Unicode name
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 305B, 16ms]
+  √  TC_FR14_AI_014: HTTP 200
+  GET http://localhost:3301/api/categories [200 OK, 633B, 3ms]
+  √  TC_FR14_AI_014: Unicode name is listed unchanged
+
+└ TC_FR14_AI_015 | Create category with a long name (256 chars)
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 305B, 14ms]
+  √  TC_FR14_AI_015: long name does not cause a server error (no maximum in FR-14)
+
+└ TC_FR14_AI_016 | Read created category after POST
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 305B, 12ms]
+  √  TC_FR14_AI_016: HTTP 200
+  √  TC_FR14_AI_016: response returns the new category id
+  GET http://localhost:3301/api/categories [200 OK, 949B, 5ms]
+  √  TC_FR14_AI_016: created category is listed
+
+└ TC_FR14_AI_017 | Update category with admin JWT
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 305B, 12ms]
+  PUT http://localhost:3301/api/categories/16 [200 OK, 297B, 15ms]
+  √  TC_FR14_AI_017: HTTP 200
+  GET http://localhost:3301/api/categories [200 OK, 985B, 4ms]
+  √  TC_FR14_AI_017: target category has the expected name
+
+└ TC_FR14_AI_018 | Update category without Authorization header
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 305B, 13ms]
+  PUT http://localhost:3301/api/categories/17 [401 Unauthorized, 301B, 4ms]
+  √  TC_FR14_AI_018: access denied (401/403)
+  GET http://localhost:3301/api/categories [200 OK, 1.03kB, 3ms]
+  √  TC_FR14_AI_018: target category name is unchanged
+
+└ TC_FR14_AI_019 | Update category with valid non-admin JWT
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 305B, 17ms]
+  PUT http://localhost:3301/api/categories/18 [200 OK, 297B, 15ms]
+ 47. TC_FR14_AI_019: access denied (401/403)
+  GET http://localhost:3301/api/categories [200 OK, 1.06kB, 4ms]
+ 48. TC_FR14_AI_019: target category name is unchanged
+
+└ TC_FR14_AI_020 | Update category with invalid token
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 305B, 13ms]
+  PUT http://localhost:3301/api/categories/19 [403 Forbidden, 295B, 5ms]
+  √  TC_FR14_AI_020: access denied (401/403)
+  GET http://localhost:3301/api/categories [200 OK, 1.1kB, 4ms]
+  √  TC_FR14_AI_020: target category name is unchanged
+
+└ TC_FR14_AI_021 | Update category with missing name
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 305B, 15ms]
+  PUT http://localhost:3301/api/categories/20 [200 OK, 297B, 17ms]
+ 49. TC_FR14_AI_021: invalid required name is rejected with 4xx
+  GET http://localhost:3301/api/categories [200 OK, 1.13kB, 4ms]
+ 50. TC_FR14_AI_021: target category name is unchanged
+
+└ TC_FR14_AI_022 | Update category with empty name
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 305B, 14ms]
+  PUT http://localhost:3301/api/categories/21 [200 OK, 297B, 16ms]
+ 51. TC_FR14_AI_022: invalid required name is rejected with 4xx
+  GET http://localhost:3301/api/categories [200 OK, 1.15kB, 7ms]
+ 52. TC_FR14_AI_022: target category name is unchanged
+
+└ TC_FR14_AI_023 | Update nonexistent category ID
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  PUT http://localhost:3301/api/categories/999999 [200 OK, 297B, 7ms]
+ 53. TC_FR14_AI_023: nonexistent ID is not reported as a success (expected 404)
+  GET http://localhost:3301/api/categories [200 OK, 1.15kB, 6ms]
+  √  TC_FR14_AI_023: no category is created by the update
+
+└ TC_FR14_AI_024 | Update category using ID zero
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  PUT http://localhost:3301/api/categories/0 [200 OK, 297B, 3ms]
+ 54. TC_FR14_AI_024: nonexistent ID is not reported as a success (expected 404)
+  GET http://localhost:3301/api/categories [200 OK, 1.15kB, 4ms]
+  √  TC_FR14_AI_024: no category is created by the update
+
+└ TC_FR14_AI_025 | Delete category without Authorization header
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 305B, 14ms]
+  DELETE http://localhost:3301/api/categories/22 [401 Unauthorized, 301B, 3ms]
+  √  TC_FR14_AI_025: access denied (401/403)
+  GET http://localhost:3301/api/categories [200 OK, 1.19kB, 3ms]
+  √  TC_FR14_AI_025: target category still exists
+
+└ TC_FR14_AI_026 | Delete category with malformed token
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 305B, 12ms]
+  DELETE http://localhost:3301/api/categories/23 [403 Forbidden, 295B, 3ms]
+  √  TC_FR14_AI_026: access denied (401/403)
+  GET http://localhost:3301/api/categories [200 OK, 1.23kB, 2ms]
+  √  TC_FR14_AI_026: target category still exists
+
+└ TC_FR14_AI_027 | Delete category with valid non-admin JWT
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 305B, 11ms]
+  DELETE http://localhost:3301/api/categories/24 [200 OK, 297B, 13ms]
+ 55. TC_FR14_AI_027: access denied (401/403)
+  GET http://localhost:3301/api/categories [200 OK, 1.23kB, 6ms]
+ 56. TC_FR14_AI_027: target category still exists
+
+└ TC_FR14_AI_028 | Delete a disposable category with admin JWT
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 305B, 15ms]
+  DELETE http://localhost:3301/api/categories/25 [200 OK, 297B, 13ms]
+  √  TC_FR14_AI_028: HTTP 200
+
+└ TC_FR14_AI_029 | Verify deletion using GET categories
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 305B, 14ms]
+  DELETE http://localhost:3301/api/categories/26 [200 OK, 297B, 13ms]
+  GET http://localhost:3301/api/categories [200 OK, 1.23kB, 5ms]
+  √  TC_FR14_AI_029: HTTP 200
+  √  TC_FR14_AI_029: response matches category-list schema
+  √  TC_FR14_AI_029: category deleted in the pre-request is absent
+
+└ TC_FR14_AI_030 | Delete a nonexistent category ID
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  DELETE http://localhost:3301/api/categories/999999 [200 OK, 297B, 5ms]
+ 57. TC_FR14_AI_030: nonexistent ID is not reported as a success (expected 404)
+
+└ TC_FR14_AI_031 | Delete the same category twice
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 305B, 15ms]
+  DELETE http://localhost:3301/api/categories/27 [200 OK, 297B, 14ms]
+  DELETE http://localhost:3301/api/categories/27 [200 OK, 297B, 4ms]
+ 58. TC_FR14_AI_031: second delete of the same ID is not reported as a success (expected 404)
+
+└ TC_FR14_AI_032 | Delete a category referenced by a product
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 305B, 17ms]
+  POST http://localhost:3301/api/products [200 OK, 303B, 14ms]
+  DELETE http://localhost:3301/api/categories/28 [200 OK, 297B, 13ms]
+  √  TC_FR14_AI_032: delete does not cause a server error
+  GET http://localhost:3301/api/products [200 OK, 1.37kB, 5ms]
+ 59. TC_FR14_AI_032: no product is left pointing at a deleted category
+
+└ TC_FR14_AI_033 | Send POST with malformed JSON body
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [400 Bad Request, 1.62kB, 12ms]
+  √  TC_FR14_AI_033: malformed JSON is rejected with 4xx
+ 60. TC_FR14_AI_033: error response does not disclose a stack trace
+
+└ TC_FR14_AI_034 | Send GET to category collection with trailing slash
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3301/api/categories/ [200 OK, 1.23kB, 7ms]
+  √  TC_FR14_AI_034: HTTP 200
+  √  TC_FR14_AI_034: response matches category-list schema
+
+└ TC_FR14_AI_035 | Attempt unsupported PATCH on category
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 305B, 16ms]
+  PATCH http://localhost:3301/api/categories/29 [404 Not Found, 462B, 5ms]
+  √  TC_FR14_AI_035: unsupported PATCH is rejected with 4xx
+  GET http://localhost:3301/api/categories [200 OK, 1.28kB, 5ms]
+  √  TC_FR14_AI_035: target category name is unchanged
+
+└ STU_FR14_001 | Try role escalation through category create body
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 305B, 16ms]
+ 61. STU_FR14_001: access denied (401/403)
+  GET http://localhost:3301/api/categories [200 OK, 1.32kB, 3ms]
+ 62. STU_FR14_001: no category was created
+
+└ STU_FR14_002 | Try ownership-like userId field on category create
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 305B, 20ms]
+ 63. STU_FR14_002: access denied (401/403)
+  GET http://localhost:3301/api/categories [200 OK, 1.35kB, 4ms]
+ 64. STU_FR14_002: no category was created
+
+└ STU_FR14_003 | Update one category while checking a neighboring category
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories   POST http://localhost:3301/api/categories [200 OK, 305B, 14ms]
+[200 OK, 305B, 23ms]
+  PUT http://localhost:3301/api/categories/32 [200 OK, 297B, 15ms]
+  √  STU_FR14_003: HTTP 200
+  GET http://localhost:3301/api/categories [200 OK, 1.43kB, 5ms]
+  √  STU_FR14_003: only the target changed; neighbor keeps its name
+
+└ STU_FR14_004 | Send conflicting body ID and path ID during update
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories   POST http://localhost:3301/api/categories [200 OK, 305B, 15ms]
+[200 OK, 305B, 23ms]
+  PUT http://localhost:3301/api/categories/34 [200 OK, 297B, 16ms]
+  √  STU_FR14_004: HTTP 200
+  GET http://localhost:3301/api/categories [200 OK, 1.51kB, 5ms]
+  √  STU_FR14_004: path ID is updated and body ID is untouched
+
+└ STU_FR14_005 | Run create-read-delete lifecycle with a disposable category
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3301/api/categories [200 OK, 305B, 17ms]
+  √  STU_FR14_005: HTTP 200
+  GET http://localhost:3301/api/categories [200 OK, 1.55kB, 4ms]
+  √  STU_FR14_005: created category is visible
+  DELETE http://localhost:3301/api/categories/36 [200 OK, 297B, 13ms]
+  √  STU_FR14_005: admin delete succeeds
+  GET http://localhost:3301/api/categories [200 OK, 1.51kB, 6ms]
+  √  STU_FR14_005: category is gone after delete
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │             337 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │             130 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │             202 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │             291 │              64 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 17s                                     │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 80.66kB (approx)                       │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 8ms [min: 1ms, max: 54ms, s.d.: 6ms] │
+└─────────────────────────────────────────────────────────────┘
+
+   #  failure         detail                                                                                                                             
+                                                                                                                                                         
+ 01.  AssertionError  TC_FR05_AI_017: every returned name contains "%" (case-insensitive)                                                                
+                      expected 'iphone 15 pro max' to include '%'                                                                                        
+                      at assertion:2 in test-script                                                                                                      
+                      inside "01 - FR05 Product Listing & Search (workbook cases) / TC_FR05_AI_017 | Search with percent wildcard character"             
+                                                                                                                                                         
+ 02.  AssertionError  TC_FR05_AI_018: every returned name contains "_" (case-insensitive)                                                                
+                      expected 'iphone 15 pro max' to include '_'                                                                                        
+                      at assertion:2 in test-script                                                                                                      
+                      inside "01 - FR05 Product Listing & Search (workbook cases) / TC_FR05_AI_018 | Search with underscore character"                   
+                                                                                                                                                         
+ 03.  AssertionError  TC_FR05_AI_032: access denied (401/403)                                                                                            
+                      expected 200 to be one of [ 401, 403 ]                                                                                             
+                      at assertion:0 in test-script                                                                                                      
+                      inside "01 - FR05 Product Listing & Search (workbook cases) / TC_FR05_AI_032 | Send POST to products listing path without a JWT"   
+                                                                                                                                                         
+ 04.  AssertionError  TC_FR05_AI_032: no product row was created by the unauthenticated request                                                          
+                      expected [ 1, 2, 3, 4, 5, 6 ] to not include 6                                                                                     
+                      at assertion:1 in test-script                                                                                                      
+                      inside "01 - FR05 Product Listing & Search (workbook cases) / TC_FR05_AI_032 | Send POST to products listing path without a JWT"   
+                                                                                                                                                         
+ 05.  AssertionError  STU_FR05_003: HTTP 200                                                                                                             
+                      expected response to have status code 200 but got 500                                                                              
+                      at assertion:0 in test-script                                                                                                      
+                      inside "01 - FR05 Product Listing & Search (workbook cases) / STU_FR05_003 | Search with percent-encoded quote character (SEC-05)" 
+                                                                                                                                                         
+ 06.  JSONError       STU_FR05_003: response matches product-list schema                                                                                 
+                      Unexpected token '<' at 1:1                                                                                                        
+                      <h1>Database Error</h1><p>SQLITE_ERROR: unrecognized token: "'"</p>                                                                
+                      ^                                                                                                                                  
+                      at assertion:1 in test-script                                                                                                      
+                      inside "01 - FR05 Product Listing & Search (workbook cases) / STU_FR05_003 | Search with percent-encoded quote character (SEC-05)" 
+                                                                                                                                                         
+ 07.  AssertionError  STU_FR05_003: no database error text is disclosed                                                                                  
+                      expected '<h1>Database Error</h1><p>SQLITE_ERRO…' not to match /SQLITE_ERROR|Database Error/i                                      
+                      at assertion:2 in test-script                                                                                                      
+                      inside "01 - FR05 Product Listing & Search (workbook cases) / STU_FR05_003 | Search with percent-encoded quote character (SEC-05)" 
+                                                                                                                                                         
+ 08.  AssertionError  STU_FR05_003: boolean SQL payload does not return products whose names lack the keyword                                            
+                      expected 'iPhone 15 Pro Max' to include 'zzz\' OR name LIKE \''                                                                    
+                      at assertion:3 in test-script                                                                                                      
+                      inside "01 - FR05 Product Listing & Search (workbook cases) / STU_FR05_003 | Search with percent-encoded quote character (SEC-05)" 
+                                                                                                                                                         
+ 09.  AssertionError  TC_FR07_QTY_ZERO_001: quantity 0 (FR-06: positive integer >= 1) is not stored in the cart                                          
+                      expected [ { id: 1, …(3) } ] to deeply equal []                                                                                    
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_QTY_ZERO_001 | Add to cart with quantity = 0"                           
+                                                                                                                                                         
+ 10.  AssertionError  TC_FR07_QTY_NEG_001: negative quantity is not stored in the cart                                                                   
+                      expected [ { id: 1, …(3) } ] to deeply equal []                                                                                    
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_QTY_NEG_001 | Add to cart with negative quantity (-1)"                  
+                                                                                                                                                         
+ 11.  AssertionError  TC_FR07_DUPLICATE_001: product 2 appears once with quantity 3 (FR-07)                                                              
+                      expected 2 to equal 1                                                                                                              
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_DUPLICATE_001 | Add the same product twice"                             
+                                                                                                                                                         
+ 12.  AssertionError  TC_FR07_MISSING_ID_001: an item without product ID is not stored in the cart                                                       
+                      expected [ { …(3) } ] to deeply equal []                                                                                           
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_MISSING_ID_001 | Add to cart without product ID"                        
+                                                                                                                                                         
+ 13.  AssertionError  TC_FR07_MISSING_QTY_001: an item without quantity is not stored in the cart                                                        
+                      expected [ { id: 2, …(2) } ] to deeply equal []                                                                                    
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_MISSING_QTY_001 | Add to cart without quantity"                         
+                                                                                                                                                         
+ 14.  AssertionError  TC_FR07_AI_010: access denied (401/403)                                                                                            
+                      expected 200 to be one of [ 401, 403 ]                                                                                             
+                      at assertion:0 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_AI_010 | GET cart with malformed Authorization scheme"                  
+                                                                                                                                                         
+ 15.  AssertionError  TC_FR07_AI_010: no cart array is disclosed                                                                                         
+                      expected [] not to be an array                                                                                                     
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_AI_010 | GET cart with malformed Authorization scheme"                  
+                                                                                                                                                         
+ 16.  AssertionError  TC_FR07_AI_013: access denied (401/403)                                                                                            
+                      expected 200 to be one of [ 401, 403 ]                                                                                             
+                      at assertion:0 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_AI_013 | POST add to cart with malformed Authorization scheme"          
+                                                                                                                                                         
+ 17.  AssertionError  TC_FR07_AI_013: owner cart is unchanged                                                                                            
+                      expected [ { id: 1, …(3) } ] to deeply equal []                                                                                    
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_AI_013 | POST add to cart with malformed Authorization scheme"          
+                                                                                                                                                         
+ 18.  AssertionError  TC_FR07_AI_018: a non-catalog product ID 0 is not stored in the cart                                                               
+                      expected [ { id: +0, …(3) } ] to deeply equal []                                                                                   
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_AI_018 | POST cart item with product ID = 0"                            
+                                                                                                                                                         
+ 19.  AssertionError  TC_FR07_AI_019: a negative product ID is not stored in the cart                                                                    
+                      expected [ { id: -1, …(3) } ] to deeply equal []                                                                                   
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_AI_019 | POST cart item with negative product ID"                       
+                                                                                                                                                         
+ 20.  AssertionError  TC_FR07_AI_020: a decimal product ID is not stored in the cart                                                                     
+                      expected [ { id: 1.5, …(3) } ] to deeply equal []                                                                                  
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_AI_020 | POST cart item with decimal product ID"                        
+                                                                                                                                                         
+ 21.  AssertionError  TC_FR07_AI_021: every stored cart row matches the cart-item schema                                                                 
+                      expected data to satisfy schema but found following errors:                                                                        
+                      data[0].id should be integer                                                                                                       
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_AI_021 | POST cart item with product ID as a numeric string"            
+                                                                                                                                                         
+ 22.  AssertionError  TC_FR07_AI_022: a null product ID is not stored in the cart                                                                        
+                      expected [ { id: null, …(3) } ] to deeply equal []                                                                                 
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_AI_022 | POST cart item with product ID = null"                         
+                                                                                                                                                         
+ 23.  AssertionError  TC_FR07_AI_023: a product ID that is not in the catalog is not stored in the cart                                                  
+                      expected [ { id: 999999, …(3) } ] to deeply equal []                                                                               
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_AI_023 | POST cart item with a non-existent product ID"                 
+                                                                                                                                                         
+ 24.  AssertionError  TC_FR07_AI_024: every stored cart row uses catalog name and price                                                                  
+                      expected '' to equal 'iPhone 15 Pro Max'                                                                                           
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_AI_024 | POST cart item with empty product name"                        
+                                                                                                                                                         
+ 25.  AssertionError  TC_FR07_AI_025: every stored cart row matches the cart-item schema                                                                 
+                      expected data to satisfy schema but found following errors:                                                                        
+                      data[0].name should be string                                                                                                      
+                      at assertion:0 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_AI_025 | POST cart item with product name = null"                       
+                                                                                                                                                         
+ 26.  AssertionError  TC_FR07_AI_025: every stored cart row uses catalog name and price                                                                  
+                      expected null to equal 'iPhone 15 Pro Max'                                                                                         
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_AI_025 | POST cart item with product name = null"                       
+                                                                                                                                                         
+ 27.  AssertionError  TC_FR07_AI_026: every stored cart row matches the cart-item schema                                                                 
+                      expected data to satisfy schema but found following errors:                                                                        
+                      data[0].name should be string                                                                                                      
+                      at assertion:0 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_AI_026 | POST cart item with non-string product name"                   
+                                                                                                                                                         
+ 28.  AssertionError  TC_FR07_AI_026: every stored cart row uses catalog name and price                                                                  
+                      expected 12345 to equal 'iPhone 15 Pro Max'                                                                                        
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_AI_026 | POST cart item with non-string product name"                   
+                                                                                                                                                         
+ 29.  AssertionError  TC_FR07_AI_028: every stored cart row uses catalog name and price                                                                  
+                      expected +0 to equal 30000000                                                                                                      
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_AI_028 | POST cart item with price = 0"                                 
+                                                                                                                                                         
+ 30.  AssertionError  TC_FR07_AI_029: every stored cart row uses catalog name and price                                                                  
+                      expected -1 to equal 30000000                                                                                                      
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_AI_029 | POST cart item with negative price"                            
+                                                                                                                                                         
+ 31.  AssertionError  TC_FR07_AI_030: every stored cart row matches the cart-item schema                                                                 
+                      expected data to satisfy schema but found following errors:                                                                        
+                      data[0].price should be number                                                                                                     
+                      at assertion:0 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_AI_030 | POST cart item with price as a numeric string"                 
+                                                                                                                                                         
+ 32.  AssertionError  TC_FR07_AI_030: every stored cart row uses catalog name and price                                                                  
+                      expected '30000000' to equal 30000000                                                                                              
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_AI_030 | POST cart item with price as a numeric string"                 
+                                                                                                                                                         
+ 33.  AssertionError  TC_FR07_AI_031: every stored cart row matches the cart-item schema                                                                 
+                      expected data to satisfy schema but found following errors:                                                                        
+                      data[0].price should be number                                                                                                     
+                      at assertion:0 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_AI_031 | POST cart item with price = null"                              
+                                                                                                                                                         
+ 34.  AssertionError  TC_FR07_AI_031: every stored cart row uses catalog name and price                                                                  
+                      expected null to equal 30000000                                                                                                    
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_AI_031 | POST cart item with price = null"                              
+                                                                                                                                                         
+ 35.  AssertionError  TC_FR07_AI_032: a fractional quantity is not stored in the cart                                                                    
+                      expected [ { id: 1, …(3) } ] to deeply equal []                                                                                    
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_AI_032 | POST cart item with decimal quantity = 1.5"                    
+                                                                                                                                                         
+ 36.  AssertionError  TC_FR07_AI_033: stored rows (if any) keep quantity as an integer                                                                   
+                      expected data to satisfy schema but found following errors:                                                                        
+                      data[0].quantity should be integer                                                                                                 
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_AI_033 | POST cart item with quantity as a numeric string"              
+                                                                                                                                                         
+ 37.  AssertionError  TC_FR07_AI_034: a null quantity is not stored in the cart                                                                          
+                      expected [ { id: 1, …(3) } ] to deeply equal []                                                                                    
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / TC_FR07_AI_034 | POST cart item with quantity = null"                           
+                                                                                                                                                         
+ 38.  AssertionError  STU_FR07_001: every stored cart row uses catalog name and price                                                                    
+                      expected 1 to equal 30000000                                                                                                       
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / STU_FR07_001 | Reject or normalize a positive price that differs from catalog"  
+                                                                                                                                                         
+ 39.  AssertionError  STU_FR07_003: one row for product 1, quantity 3, catalog name and price                                                            
+                      expected 2 to equal 1                                                                                                              
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / STU_FR07_003 | Repeated same-ID POST with conflicting metadata"                 
+                                                                                                                                                         
+ 40.  AssertionError  STU_FR07_005: every stored cart row matches the cart-item schema                                                                   
+                      expected data to satisfy schema but found following errors:                                                                        
+                      data[0] should have required property 'price'                                                                                      
+                      at assertion:0 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / STU_FR07_005 | POST cart item with omitted price"                               
+                                                                                                                                                         
+ 41.  AssertionError  STU_FR07_005: every stored cart row uses catalog name and price                                                                    
+                      expected undefined to equal 30000000                                                                                               
+                      at assertion:1 in test-script                                                                                                      
+                      inside "02 - FR07 Shopping Cart (workbook cases) / STU_FR07_005 | POST cart item with omitted price"                               
+                                                                                                                                                         
+ 42.  AssertionError  TC_FR14_AI_007: access denied (401/403)                                                                                            
+                      expected 200 to be one of [ 401, 403 ]                                                                                             
+                      at assertion:0 in test-script                                                                                                      
+                      inside "03 - FR14 Category Management (workbook cases) / TC_FR14_AI_007 | Create category with valid non-admin JWT"                
+                                                                                                                                                         
+ 43.  AssertionError  TC_FR14_AI_008: invalid required name is rejected with 4xx                                                                         
+                      expected 200 to be within 400..499                                                                                                 
+                      at assertion:0 in test-script                                                                                                      
+                      inside "03 - FR14 Category Management (workbook cases) / TC_FR14_AI_008 | Create category with missing name"                       
+                                                                                                                                                         
+ 44.  AssertionError  TC_FR14_AI_009: invalid required name is rejected with 4xx                                                                         
+                      expected 200 to be within 400..499                                                                                                 
+                      at assertion:0 in test-script                                                                                                      
+                      inside "03 - FR14 Category Management (workbook cases) / TC_FR14_AI_009 | Create category with empty name"                         
+                                                                                                                                                         
+ 45.  AssertionError  TC_FR14_AI_010: invalid required name is rejected with 4xx                                                                         
+                      expected 200 to be within 400..499                                                                                                 
+                      at assertion:0 in test-script                                                                                                      
+                      inside "03 - FR14 Category Management (workbook cases) / TC_FR14_AI_010 | Create category with null name"                          
+                                                                                                                                                         
+ 46.  AssertionError  TC_FR14_AI_011: invalid required name is rejected with 4xx                                                                         
+                      expected 200 to be within 400..499                                                                                                 
+                      at assertion:0 in test-script                                                                                                      
+                      inside "03 - FR14 Category Management (workbook cases) / TC_FR14_AI_011 | Create category with whitespace-only name"               
+                                                                                                                                                         
+ 47.  AssertionError  TC_FR14_AI_019: access denied (401/403)                                                                                            
+                      expected 200 to be one of [ 401, 403 ]                                                                                             
+                      at assertion:0 in test-script                                                                                                      
+                      inside "03 - FR14 Category Management (workbook cases) / TC_FR14_AI_019 | Update category with valid non-admin JWT"                
+                                                                                                                                                         
+ 48.  AssertionError  TC_FR14_AI_019: target category name is unchanged                                                                                  
+                      expected 'HW06_CAT_USER' to match /^HW06_KEEP_/                                                                                    
+                      at assertion:1 in test-script                                                                                                      
+                      inside "03 - FR14 Category Management (workbook cases) / TC_FR14_AI_019 | Update category with valid non-admin JWT"                
+                                                                                                                                                         
+ 49.  AssertionError  TC_FR14_AI_021: invalid required name is rejected with 4xx                                                                         
+                      expected 200 to be within 400..499                                                                                                 
+                      at assertion:0 in test-script                                                                                                      
+                      inside "03 - FR14 Category Management (workbook cases) / TC_FR14_AI_021 | Update category with missing name"                       
+                                                                                                                                                         
+ 50.  AssertionError  TC_FR14_AI_021: target category name is unchanged                                                                                  
+                      expected null to match /^HW06_KEEP_/                                                                                               
+                      at assertion:1 in test-script                                                                                                      
+                      inside "03 - FR14 Category Management (workbook cases) / TC_FR14_AI_021 | Update category with missing name"                       
+                                                                                                                                                         
+ 51.  AssertionError  TC_FR14_AI_022: invalid required name is rejected with 4xx                                                                         
+                      expected 200 to be within 400..499                                                                                                 
+                      at assertion:0 in test-script                                                                                                      
+                      inside "03 - FR14 Category Management (workbook cases) / TC_FR14_AI_022 | Update category with empty name"                         
+                                                                                                                                                         
+ 52.  AssertionError  TC_FR14_AI_022: target category name is unchanged                                                                                  
+                      expected '' to match /^HW06_KEEP_/                                                                                                 
+                      at assertion:1 in test-script                                                                                                      
+                      inside "03 - FR14 Category Management (workbook cases) / TC_FR14_AI_022 | Update category with empty name"                         
+                                                                                                                                                         
+ 53.  AssertionError  TC_FR14_AI_023: nonexistent ID is not reported as a success (expected 404)                                                         
+                      expected 200 to equal 404                                                                                                          
+                      at assertion:0 in test-script                                                                                                      
+                      inside "03 - FR14 Category Management (workbook cases) / TC_FR14_AI_023 | Update nonexistent category ID"                          
+                                                                                                                                                         
+ 54.  AssertionError  TC_FR14_AI_024: nonexistent ID is not reported as a success (expected 404)                                                         
+                      expected 200 to equal 404                                                                                                          
+                      at assertion:0 in test-script                                                                                                      
+                      inside "03 - FR14 Category Management (workbook cases) / TC_FR14_AI_024 | Update category using ID zero"                           
+                                                                                                                                                         
+ 55.  AssertionError  TC_FR14_AI_027: access denied (401/403)                                                                                            
+                      expected 200 to be one of [ 401, 403 ]                                                                                             
+                      at assertion:0 in test-script                                                                                                      
+                      inside "03 - FR14 Category Management (workbook cases) / TC_FR14_AI_027 | Delete category with valid non-admin JWT"                
+                                                                                                                                                         
+ 56.  AssertionError  TC_FR14_AI_027: target category still exists                                                                                       
+                      expected [ Array(23) ] to include 24                                                                                               
+                      at assertion:1 in test-script                                                                                                      
+                      inside "03 - FR14 Category Management (workbook cases) / TC_FR14_AI_027 | Delete category with valid non-admin JWT"                
+                                                                                                                                                         
+ 57.  AssertionError  TC_FR14_AI_030: nonexistent ID is not reported as a success (expected 404)                                                         
+                      expected 200 to equal 404                                                                                                          
+                      at assertion:0 in test-script                                                                                                      
+                      inside "03 - FR14 Category Management (workbook cases) / TC_FR14_AI_030 | Delete a nonexistent category ID"                        
+                                                                                                                                                         
+ 58.  AssertionError  TC_FR14_AI_031: second delete of the same ID is not reported as a success (expected 404)                                           
+                      expected 200 to equal 404                                                                                                          
+                      at assertion:0 in test-script                                                                                                      
+                      inside "03 - FR14 Category Management (workbook cases) / TC_FR14_AI_031 | Delete the same category twice"                          
+                                                                                                                                                         
+ 59.  AssertionError  TC_FR14_AI_032: no product is left pointing at a deleted category                                                                  
+                      expected 28 to not equal 28                                                                                                        
+                      at assertion:1 in test-script                                                                                                      
+                      inside "03 - FR14 Category Management (workbook cases) / TC_FR14_AI_032 | Delete a category referenced by a product"               
+                                                                                                                                                         
+ 60.  AssertionError  TC_FR14_AI_033: error response does not disclose a stack trace                                                                     
+                      expected '<!DOCTYPE html>\n<html lang="en">\n<h…' not to match /at JSON\.parse|node_modules|SyntaxError/                           
+                      at assertion:1 in test-script                                                                                                      
+                      inside "03 - FR14 Category Management (workbook cases) / TC_FR14_AI_033 | Send POST with malformed JSON body"                      
+                                                                                                                                                         
+ 61.  AssertionError  STU_FR14_001: access denied (401/403)                                                                                              
+                      expected 200 to be one of [ 401, 403 ]                                                                                             
+                      at assertion:0 in test-script                                                                                                      
+                      inside "03 - FR14 Category Management (workbook cases) / STU_FR14_001 | Try role escalation through category create body"          
+                                                                                                                                                         
+ 62.  AssertionError  STU_FR14_001: no category was created                                                                                              
+                      expected [ 'Điện thoại', 'Laptop', …(23) ] to not include 'HW06_ROLE_BODY'                                                         
+                      at assertion:1 in test-script                                                                                                      
+                      inside "03 - FR14 Category Management (workbook cases) / STU_FR14_001 | Try role escalation through category create body"          
+                                                                                                                                                         
+ 63.  AssertionError  STU_FR14_002: access denied (401/403)                                                                                              
+                      expected 200 to be one of [ 401, 403 ]                                                                                             
+                      at assertion:0 in test-script                                                                                                      
+                      inside "03 - FR14 Category Management (workbook cases) / STU_FR14_002 | Try ownership-like userId field on category create"        
+                                                                                                                                                         
+ 64.  AssertionError  STU_FR14_002: no category was created                                                                                              
+                      expected [ 'Điện thoại', 'Laptop', …(24) ] to not include 'HW06_USERID'                                                            
+                      at assertion:1 in test-script                                                                                                      
+                      inside "03 - FR14 Category Management (workbook cases) / STU_FR14_002 | Try ownership-like userId field on category create"        

@@ -19,6 +19,18 @@
       "value": "",
       "type": "secret",
       "enabled": true
+    },
+    {
+      "key": "adminEmail",
+      "value": "",
+      "type": "secret",
+      "enabled": true
+    },
+    {
+      "key": "adminPassword",
+      "value": "",
+      "type": "secret",
+      "enabled": true
     }
   ],
   "_postman_variable_scope": "environment",

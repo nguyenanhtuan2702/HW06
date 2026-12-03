@@ -1,18 +1,36 @@
 # Postman Assets
 
-The current Postman collection is `HW06_Collection.json`. Its request URLs use the `baseUrl` variable so the same collection can target a local or hosted SUT.
+`HW06_Collection.json` is the collection used for every current Newman run and for CI.
 
-1. Select the local environment or create a private environment from `environments/local.template.json`.
-2. Set `baseUrl`, `studentId`, and a valid `token` locally; do not commit credentials.
-3. The collection-level pre-request script reads `studentId`, sets `X-Student-Id`, and logs its value. Confirm the script is present in the Postman Desktop collection and verify the header in the Postman Console before capturing `evidence/pre-request/X-Student-Id-Console.png`.
-4. Use a valid Bearer JWT only for authenticated requests. Do not include passwords or JWT values in screenshots or reports.
-5. Keep assertions limited to documented requirements or explicitly labelled observations.
-6. Run Newman only against an intended test SUT; record the actual command, result, and generated report.
+| Folder | Content |
+|---|---|
+| `00 - Smoke Tests` | Product and category listing, regular-user login (sets `token`), admin login (sets `adminToken`; also builds an already-expired JWT in `expiredToken`), cart read |
+| `01 - FR05 Product Listing & Search (workbook cases)` | 40 requests, one per FR-05 workbook case |
+| `02 - FR07 Shopping Cart (workbook cases)` | 45 requests, one per FR-07 workbook case; the folder pre-request registers a fresh user per case so every cart starts empty |
+| `03 - FR14 Category Management (workbook cases)` | 40 requests, one per FR-14 workbook case; write cases create their own disposable categories |
 
-The collection contains separate FR-05 product-search, FR-14 category/authentication, and FR-07 test folders. The FR-05 folder currently has two search requests; its baseline listing request is in `00 - Smoke Tests`. The FR-14 folder has nine category requests and depends on the earlier smoke-login request for regular-user-JWT checks. FR-07 has positive, validation, security, and state-transition folders. These are selected executable requests, not all 35 AI candidates per API. Positive FR-14 admin CRUD requests are not included because the collection must not store admin credentials.
+Request names start with the workbook Test Case ID. Run the whole collection in order: folders `02` and `03` need the tokens set by folder `00`.
 
-The updated collection was imported into Postman Desktop as `HW06 - API Testing Copy`, preserving the existing collection. The FR-05, FR-14, and FR-07 folders and collection-level script are present in that copy. Dedicated local Newman reports are saved under `reports/newman/FR05_Newman_20261203.*`, `FR07_Newman_20261203.*`, and `FR14_Newman_20261203.*`. These reports do not replace genuine Desktop screenshots. The X-Student-Id Console screenshot remains pending because this interface can observe the Postman window but cannot save a screenshot to the repository evidence path.
+## Environment
 
-The GitHub Actions workflow reads `BASE_URL` and `STUDENT_ID` repository variables. A GitHub-hosted runner cannot reach a developer's `localhost`; configure a reachable test SUT before running CI.
+Create a private environment from `environments/local.template.json` (the `.gitignore` excludes `HW06_Local.postman_environment.json` and `local.json`) and set:
 
-Do not commit a real token or password. The `.gitignore` excludes private local environment files.
+| Variable | Value |
+|---|---|
+| `baseUrl` | SUT URL, e.g. `http://localhost:3000` |
+| `studentId` | `23120184` (required; the collection script fails without it) |
+| `adminEmail`, `adminPassword` | The SUT's seeded admin account (see `eshop-sut/backend/database.js`). Never commit them. |
+
+The collection-level pre-request script sets and logs `X-Student-Id` on every request. Requests sent from scripts with `pm.sendRequest` add the same header. Verify it in the Postman Console before capturing `evidence/pre-request/X-Student-Id-Console.png`, and do not show passwords or JWTs in screenshots.
+
+The collection variable `sutJwtDemoKey` holds the demo signing key published in `eshop-sut/backend/server.js`. It is used only to build an expired JWT for TC_FR07_AI_012/015.
+
+## Running with Newman
+
+```
+newman run postman/HW06_Collection.json -e postman/environments/HW06_Local.postman_environment.json --reporters cli,htmlextra --reporter-htmlextra-skipSensitiveData
+```
+
+The cases write data (categories, carts, one test product), so run them against a disposable SUT instance. The EShop backend reseeds its database on every start.
+
+The GitHub Actions workflow reads `BASE_URL` and `STUDENT_ID` (repository variables) and `ADMIN_EMAIL` and `ADMIN_PASSWORD` (repository secrets). A GitHub-hosted runner cannot reach a developer's `localhost`.

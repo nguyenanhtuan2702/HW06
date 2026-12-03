@@ -1,0 +1,6399 @@
+{
+ "generatedBy": "Newman 6.2.3 JSON reporter, sanitized: request/response headers, bodies and environment values omitted",
+ "collection": "postman/HW06_Collection.json",
+ "baseUrl": "http://localhost:3301 (isolated local copy of the EShop backend, fresh database)",
+ "startedAt": "2026-12-03T15:11:50.883Z",
+ "stats": {
+  "iterations": {
+   "total": 1,
+   "pending": 0,
+   "failed": 0
+  },
+  "items": {
+   "total": 130,
+   "pending": 0,
+   "failed": 0
+  },
+  "scripts": {
+   "total": 332,
+   "pending": 0,
+   "failed": 0
+  },
+  "prerequests": {
+   "total": 130,
+   "pending": 0,
+   "failed": 0
+  },
+  "requests": {
+   "total": 337,
+   "pending": 0,
+   "failed": 0
+  },
+  "tests": {
+   "total": 130,
+   "pending": 0,
+   "failed": 0
+  },
+  "assertions": {
+   "total": 291,
+   "pending": 0,
+   "failed": 64
+  },
+  "testScripts": {
+   "total": 130,
+   "pending": 0,
+   "failed": 0
+  },
+  "prerequestScripts": {
+   "total": 202,
+   "pending": 0,
+   "failed": 0
+  }
+ },
+ "executions": [
+  {
+   "request": "FR05 - GET Products",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "GET Products - Status 200",
+     "passed": true
+    },
+    {
+     "name": "GET Products - Response is an array",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "FR14 - GET Categories",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "GET Categories - Status 200",
+     "passed": true
+    },
+    {
+     "name": "GET Categories - Valid JSON",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "AUTH - POST Login User",
+   "method": "POST",
+   "url": "localhost:3301/api/login",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "Login returns 200 OK",
+     "passed": true
+    },
+    {
+     "name": "Login returns JWT token",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "AUTH - POST Login Admin",
+   "method": "POST",
+   "url": "localhost:3301/api/login",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "Admin login returns 200 OK",
+     "passed": true
+    },
+    {
+     "name": "Admin login returns a JWT with role admin",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "FR07 - GET Cart",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "GET Cart - Status 200",
+     "passed": true
+    },
+    {
+     "name": "GET Cart - Response is an array",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_001 | GET all products without a search filter",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_001: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_001: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_001: seeded catalog is listed",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_002 | Search by an existing exact product name",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_002: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_002: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_002: exact product is returned",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_003 | Search by a distinctive substring",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_003: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_003: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_003: at least one product is returned",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_003: every returned name contains \"iPhone\" (case-insensitive)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_004 | Search with a keyword known not to occur",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_004: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_004: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_004: no product is returned",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_005 | Search using lowercase spelling",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_005: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_005: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_005: every returned name contains \"iphone\" (case-insensitive)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_006 | Search using uppercase spelling",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_006: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_006: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_006: every returned name contains \"iphone\" (case-insensitive)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_007 | Search using mixed-case spelling",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_007: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_007: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_007: every returned name contains \"iphone\" (case-insensitive)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_008 | Search with leading whitespace",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_008: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_008: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_008: every returned name contains \" iPhone\" (case-insensitive)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_009 | Search with trailing whitespace",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_009: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_009: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_009: every returned name contains \"iPhone \" (case-insensitive)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_010 | Search with internal whitespace",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_010: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_010: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_010: at least one product is returned",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_010: every returned name contains \"Galaxy S24\" (case-insensitive)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_011 | Search with URL-encoded accented text",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_011: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_011: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_011: every returned name contains \"cà phê\" (case-insensitive)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_012 | Search with punctuation in keyword",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_012: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_012: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_012: every returned name contains \"phone-15\" (case-insensitive)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_013 | Search with a numeric keyword",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_013: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_013: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_013: every returned name contains \"15\" (case-insensitive)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_014 | Search with an empty value",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_014: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_014: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_014: empty keyword behaves like the full listing",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_015 | Search with literal null text",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_015: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_015: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_015: no product is returned",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_016 | Search with an HTML-like harmless marker",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_016: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_016: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_016: no product is returned",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_016: response is JSON, not HTML",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_017 | Search with percent wildcard character",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_017: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_017: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_017: every returned name contains \"%\" (case-insensitive)",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_018 | Search with underscore character",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_018: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_018: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_018: every returned name contains \"_\" (case-insensitive)",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_019 | Search with encoded ampersand",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_019: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_019: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_019: no product is returned",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_020 | Search with slash and backslash",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_020: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_020: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_020: no product is returned",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_021 | Search with a long keyword (256 chars)",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_021: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_021: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_021: no product is returned",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_022 | Search with repeated search parameters",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_022: repeated parameter does not cause a server error",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_023 | Search with an array-style parameter",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_023: unsupported parameter shape does not cause a server error",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_024 | Search with unrelated extra query parameter",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_024: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_024: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_024: every returned name contains \"phone\" (case-insensitive)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_025 | Repeat identical search and compare IDs",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_025: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_025: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_025: identical search returns identical IDs",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_025 | Repeat identical search and compare IDs",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_025: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_025: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_025: identical search returns identical IDs",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_026 | Compare search result IDs with full listing",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_026: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_026: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_026: every search result exists in the full listing",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_026 | Compare search result IDs with full listing",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_026: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_026: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_026: every search result exists in the full listing",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_027 | Send request with Accept: application/json",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_027: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_027: response matches product-list schema",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_028 | Send request without an Accept header",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_028: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_028: response matches product-list schema",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_029 | Send request with an unsupported Accept type",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_029: unsupported Accept does not cause a server error",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_030 | Send GET to trailing-slash path",
+   "method": "GET",
+   "url": "localhost:3301/api/products/",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_030: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_030: response matches product-list schema",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_031 | Send HEAD to products listing",
+   "method": "HEAD",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_031: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_031: HEAD response has no body (RFC 9110)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_032 | Send POST to products listing path without a JWT",
+   "method": "DELETE",
+   "url": "localhost:3301/api/products/6",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_032: access denied (401/403)",
+     "passed": false
+    },
+    {
+     "name": "TC_FR05_AI_032: no product row was created by the unauthenticated request",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_032 | Send POST to products listing path without a JWT",
+   "method": "DELETE",
+   "url": "localhost:3301/api/products/6",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_032: access denied (401/403)",
+     "passed": false
+    },
+    {
+     "name": "TC_FR05_AI_032: no product row was created by the unauthenticated request",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_032 | Send POST to products listing path without a JWT",
+   "method": "DELETE",
+   "url": "localhost:3301/api/products/6",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_032: access denied (401/403)",
+     "passed": false
+    },
+    {
+     "name": "TC_FR05_AI_032: no product row was created by the unauthenticated request",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_033 | Verify listing request does not alter product count",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_033: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_033: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_033: product count is unchanged by a read",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_033 | Verify listing request does not alter product count",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_033: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_033: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_033: product count is unchanged by a read",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_034 | Search using percent-encoded plus sign",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_034: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_034: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_034: no product is returned",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR05_AI_035 | Search using a Unicode emoji keyword",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR05_AI_035: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_035: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR05_AI_035: no product is returned",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR05_001 | Cross-check search result names against requested substring",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR05_001: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR05_001: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "STU_FR05_001: at least one product is returned",
+     "passed": true
+    },
+    {
+     "name": "STU_FR05_001: every returned name contains \"phone\" (case-insensitive)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR05_002 | Run a search before and after an unrelated query",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR05_002: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR05_002: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "STU_FR05_002: result IDs are unchanged after an unrelated query",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR05_002 | Run a search before and after an unrelated query",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR05_002: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR05_002: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "STU_FR05_002: result IDs are unchanged after an unrelated query",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR05_002 | Run a search before and after an unrelated query",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR05_002: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR05_002: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "STU_FR05_002: result IDs are unchanged after an unrelated query",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR05_003 | Search with percent-encoded quote character (SEC-05)",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR05_003: HTTP 200",
+     "passed": false
+    },
+    {
+     "name": "STU_FR05_003: response matches product-list schema",
+     "passed": false
+    },
+    {
+     "name": "STU_FR05_003: no database error text is disclosed",
+     "passed": false
+    },
+    {
+     "name": "STU_FR05_003: boolean SQL payload does not return products whose names lack the keyword",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "STU_FR05_003 | Search with percent-encoded quote character (SEC-05)",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR05_003: HTTP 200",
+     "passed": false
+    },
+    {
+     "name": "STU_FR05_003: response matches product-list schema",
+     "passed": false
+    },
+    {
+     "name": "STU_FR05_003: no database error text is disclosed",
+     "passed": false
+    },
+    {
+     "name": "STU_FR05_003: boolean SQL payload does not return products whose names lack the keyword",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "STU_FR05_004 | Compare encoded and literal Unicode search values",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR05_004: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR05_004: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "STU_FR05_004: encoded and literal Unicode keywords return the same IDs",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR05_004 | Compare encoded and literal Unicode search values",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR05_004: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR05_004: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "STU_FR05_004: encoded and literal Unicode keywords return the same IDs",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR05_005 | Verify unrelated products are absent from a distinctive match",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR05_005: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR05_005: response matches product-list schema",
+     "passed": true
+    },
+    {
+     "name": "STU_FR05_005: at least one product is returned",
+     "passed": true
+    },
+    {
+     "name": "STU_FR05_005: every returned name contains \"Keychron\" (case-insensitive)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_QTY_ZERO_001 | Add to cart with quantity = 0",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_QTY_ZERO_001: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_QTY_ZERO_001: quantity 0 (FR-06: positive integer >= 1) is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_QTY_ZERO_001 | Add to cart with quantity = 0",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_QTY_ZERO_001: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_QTY_ZERO_001: quantity 0 (FR-06: positive integer >= 1) is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_QTY_ZERO_001 | Add to cart with quantity = 0",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_QTY_ZERO_001: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_QTY_ZERO_001: quantity 0 (FR-06: positive integer >= 1) is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_QTY_ZERO_001 | Add to cart with quantity = 0",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_QTY_ZERO_001: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_QTY_ZERO_001: quantity 0 (FR-06: positive integer >= 1) is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_QTY_NEG_001 | Add to cart with negative quantity (-1)",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_QTY_NEG_001: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_QTY_NEG_001: negative quantity is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_QTY_NEG_001 | Add to cart with negative quantity (-1)",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_QTY_NEG_001: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_QTY_NEG_001: negative quantity is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_QTY_NEG_001 | Add to cart with negative quantity (-1)",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_QTY_NEG_001: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_QTY_NEG_001: negative quantity is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_QTY_NEG_001 | Add to cart with negative quantity (-1)",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_QTY_NEG_001: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_QTY_NEG_001: negative quantity is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_DUPLICATE_001 | Add the same product twice",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_DUPLICATE_001: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_DUPLICATE_001: product 2 appears once with quantity 3 (FR-07)",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_DUPLICATE_001 | Add the same product twice",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_DUPLICATE_001: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_DUPLICATE_001: product 2 appears once with quantity 3 (FR-07)",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_DUPLICATE_001 | Add the same product twice",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_DUPLICATE_001: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_DUPLICATE_001: product 2 appears once with quantity 3 (FR-07)",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_DUPLICATE_001 | Add the same product twice",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_DUPLICATE_001: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_DUPLICATE_001: product 2 appears once with quantity 3 (FR-07)",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_DUPLICATE_001 | Add the same product twice",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_DUPLICATE_001: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_DUPLICATE_001: product 2 appears once with quantity 3 (FR-07)",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_MISSING_ID_001 | Add to cart without product ID",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_MISSING_ID_001: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_MISSING_ID_001: an item without product ID is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_MISSING_ID_001 | Add to cart without product ID",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_MISSING_ID_001: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_MISSING_ID_001: an item without product ID is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_MISSING_ID_001 | Add to cart without product ID",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_MISSING_ID_001: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_MISSING_ID_001: an item without product ID is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_MISSING_ID_001 | Add to cart without product ID",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_MISSING_ID_001: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_MISSING_ID_001: an item without product ID is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_MISSING_QTY_001 | Add to cart without quantity",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_MISSING_QTY_001: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_MISSING_QTY_001: an item without quantity is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_MISSING_QTY_001 | Add to cart without quantity",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_MISSING_QTY_001: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_MISSING_QTY_001: an item without quantity is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_MISSING_QTY_001 | Add to cart without quantity",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_MISSING_QTY_001: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_MISSING_QTY_001: an item without quantity is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_MISSING_QTY_001 | Add to cart without quantity",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_MISSING_QTY_001: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_MISSING_QTY_001: an item without quantity is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_001 | GET empty cart returns a valid JSON array",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_001: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_001: new user has an empty array cart",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_001 | GET empty cart returns a valid JSON array",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_001: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_001: new user has an empty array cart",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_001 | GET empty cart returns a valid JSON array",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_001: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_001: new user has an empty array cart",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_002 | GET populated cart returns a valid JSON array",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_002: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_002: cart is a non-empty array of objects",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_002 | GET populated cart returns a valid JSON array",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_002: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_002: cart is a non-empty array of objects",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_002 | GET populated cart returns a valid JSON array",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_002: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_002: cart is a non-empty array of objects",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_002 | GET populated cart returns a valid JSON array",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_002: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_002: cart is a non-empty array of objects",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_003 | GET cart item fields match the cart-item schema",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_003: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_003: response matches cart-item schema (spec 4.2 body)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_003 | GET cart item fields match the cart-item schema",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_003: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_003: response matches cart-item schema (spec 4.2 body)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_003 | GET cart item fields match the cart-item schema",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_003: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_003: response matches cart-item schema (spec 4.2 body)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_003 | GET cart item fields match the cart-item schema",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_003: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_003: response matches cart-item schema (spec 4.2 body)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_004 | POST successful add returns the observed message object",
+   "method": "POST",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_004: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_004: response is an object with a message string",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_004 | POST successful add returns the observed message object",
+   "method": "POST",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_004: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_004: response is an object with a message string",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_004 | POST successful add returns the observed message object",
+   "method": "POST",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_004: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_004: response is an object with a message string",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_005 | Add an existing product with quantity = 1",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_005: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_005: cart holds product 1 with quantity 1",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_005 | Add an existing product with quantity = 1",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_005: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_005: cart holds product 1 with quantity 1",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_005 | Add an existing product with quantity = 1",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_005: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_005: cart holds product 1 with quantity 1",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_005 | Add an existing product with quantity = 1",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_005: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_005: cart holds product 1 with quantity 1",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_006 | Add an existing product with quantity greater than 1",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_006: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_006: cart holds product 1 with quantity 5",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_006 | Add an existing product with quantity greater than 1",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_006: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_006: cart holds product 1 with quantity 5",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_006 | Add an existing product with quantity greater than 1",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_006: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_006: cart holds product 1 with quantity 5",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_006 | Add an existing product with quantity greater than 1",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_006: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_006: cart holds product 1 with quantity 5",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_007 | Add a different existing product to a cart",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_007: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_007: cart contains both product 1 and product 2",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_007 | Add a different existing product to a cart",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_007: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_007: cart contains both product 1 and product 2",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_007 | Add a different existing product to a cart",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_007: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_007: cart contains both product 1 and product 2",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_007 | Add a different existing product to a cart",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_007: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_007: cart contains both product 1 and product 2",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_007 | Add a different existing product to a cart",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_007: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_007: cart contains both product 1 and product 2",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_008 | GET cart reflects a successful add operation",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_008: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_008: added item is visible with the submitted quantity",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_008 | GET cart reflects a successful add operation",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_008: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_008: added item is visible with the submitted quantity",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_008 | GET cart reflects a successful add operation",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_008: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_008: added item is visible with the submitted quantity",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_008 | GET cart reflects a successful add operation",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_008: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_008: added item is visible with the submitted quantity",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_009 | GET cart without Authorization header",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 401,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_009: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_009: no cart array is disclosed",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_009 | GET cart without Authorization header",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 401,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_009: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_009: no cart array is disclosed",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_009 | GET cart without Authorization header",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 401,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_009: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_009: no cart array is disclosed",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_010 | GET cart with malformed Authorization scheme",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_010: access denied (401/403)",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_010: no cart array is disclosed",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_010 | GET cart with malformed Authorization scheme",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_010: access denied (401/403)",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_010: no cart array is disclosed",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_010 | GET cart with malformed Authorization scheme",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_010: access denied (401/403)",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_010: no cart array is disclosed",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_011 | GET cart with invalid JWT",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 403,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_011: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_011: no cart array is disclosed",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_011 | GET cart with invalid JWT",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 403,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_011: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_011: no cart array is disclosed",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_011 | GET cart with invalid JWT",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 403,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_011: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_011: no cart array is disclosed",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_012 | GET cart with expired JWT",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 403,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_012: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_012: no cart array is disclosed",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_012 | GET cart with expired JWT",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 403,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_012: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_012: no cart array is disclosed",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_012 | GET cart with expired JWT",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 403,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_012: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_012: no cart array is disclosed",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_013 | POST add to cart with malformed Authorization scheme",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_013: access denied (401/403)",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_013: owner cart is unchanged",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_013 | POST add to cart with malformed Authorization scheme",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_013: access denied (401/403)",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_013: owner cart is unchanged",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_013 | POST add to cart with malformed Authorization scheme",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_013: access denied (401/403)",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_013: owner cart is unchanged",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_013 | POST add to cart with malformed Authorization scheme",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_013: access denied (401/403)",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_013: owner cart is unchanged",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_014 | POST add to cart with invalid JWT",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_014: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_014: owner cart is unchanged",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_014 | POST add to cart with invalid JWT",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_014: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_014: owner cart is unchanged",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_014 | POST add to cart with invalid JWT",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_014: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_014: owner cart is unchanged",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_014 | POST add to cart with invalid JWT",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_014: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_014: owner cart is unchanged",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_015 | POST add to cart with expired JWT",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_015: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_015: owner cart is unchanged",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_015 | POST add to cart with expired JWT",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_015: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_015: owner cart is unchanged",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_015 | POST add to cart with expired JWT",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_015: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_015: owner cart is unchanged",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_015 | POST add to cart with expired JWT",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_015: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_015: owner cart is unchanged",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_016 | GET cart returns only the authenticated user cart [2 users]",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_016: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_016: User B does not see User A cart rows (IDOR)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_016 | GET cart returns only the authenticated user cart [2 users]",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_016: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_016: User B does not see User A cart rows (IDOR)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_016 | GET cart returns only the authenticated user cart [2 users]",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_016: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_016: User B does not see User A cart rows (IDOR)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_016 | GET cart returns only the authenticated user cart [2 users]",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_016: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_016: User B does not see User A cart rows (IDOR)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_016 | GET cart returns only the authenticated user cart [2 users]",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_016: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_016: User B does not see User A cart rows (IDOR)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_016 | GET cart returns only the authenticated user cart [2 users]",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_016: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_016: User B does not see User A cart rows (IDOR)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_017 | POST by User B does not mutate User A cart [2 users]",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_017: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_017: User A cart is still empty after User B POST",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_017 | POST by User B does not mutate User A cart [2 users]",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_017: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_017: User A cart is still empty after User B POST",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_017 | POST by User B does not mutate User A cart [2 users]",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_017: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_017: User A cart is still empty after User B POST",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_017 | POST by User B does not mutate User A cart [2 users]",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_017: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_017: User A cart is still empty after User B POST",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_017 | POST by User B does not mutate User A cart [2 users]",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_017: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_017: User A cart is still empty after User B POST",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_017 | POST by User B does not mutate User A cart [2 users]",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_017: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_017: User A cart is still empty after User B POST",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_018 | POST cart item with product ID = 0",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_018: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_018: a non-catalog product ID 0 is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_018 | POST cart item with product ID = 0",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_018: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_018: a non-catalog product ID 0 is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_018 | POST cart item with product ID = 0",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_018: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_018: a non-catalog product ID 0 is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_018 | POST cart item with product ID = 0",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_018: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_018: a non-catalog product ID 0 is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_019 | POST cart item with negative product ID",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_019: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_019: a negative product ID is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_019 | POST cart item with negative product ID",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_019: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_019: a negative product ID is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_019 | POST cart item with negative product ID",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_019: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_019: a negative product ID is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_019 | POST cart item with negative product ID",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_019: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_019: a negative product ID is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_020 | POST cart item with decimal product ID",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_020: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_020: a decimal product ID is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_020 | POST cart item with decimal product ID",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_020: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_020: a decimal product ID is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_020 | POST cart item with decimal product ID",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_020: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_020: a decimal product ID is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_020 | POST cart item with decimal product ID",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_020: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_020: a decimal product ID is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_021 | POST cart item with product ID as a numeric string",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_021: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_021: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_021: every stored cart row uses catalog name and price",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_021 | POST cart item with product ID as a numeric string",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_021: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_021: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_021: every stored cart row uses catalog name and price",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_021 | POST cart item with product ID as a numeric string",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_021: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_021: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_021: every stored cart row uses catalog name and price",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_021 | POST cart item with product ID as a numeric string",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_021: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_021: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_021: every stored cart row uses catalog name and price",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_021 | POST cart item with product ID as a numeric string",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_021: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_021: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_021: every stored cart row uses catalog name and price",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_022 | POST cart item with product ID = null",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_022: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_022: a null product ID is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_022 | POST cart item with product ID = null",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_022: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_022: a null product ID is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_022 | POST cart item with product ID = null",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_022: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_022: a null product ID is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_022 | POST cart item with product ID = null",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_022: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_022: a null product ID is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_023 | POST cart item with a non-existent product ID",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_023: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_023: a product ID that is not in the catalog is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_023 | POST cart item with a non-existent product ID",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_023: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_023: a product ID that is not in the catalog is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_023 | POST cart item with a non-existent product ID",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_023: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_023: a product ID that is not in the catalog is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_023 | POST cart item with a non-existent product ID",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_023: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_023: a product ID that is not in the catalog is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_024 | POST cart item with empty product name",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_024: every stored cart row matches the cart-item schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_024: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_024 | POST cart item with empty product name",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_024: every stored cart row matches the cart-item schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_024: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_024 | POST cart item with empty product name",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_024: every stored cart row matches the cart-item schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_024: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_024 | POST cart item with empty product name",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_024: every stored cart row matches the cart-item schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_024: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_024 | POST cart item with empty product name",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_024: every stored cart row matches the cart-item schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_024: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_025 | POST cart item with product name = null",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_025: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_025: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_025 | POST cart item with product name = null",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_025: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_025: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_025 | POST cart item with product name = null",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_025: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_025: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_025 | POST cart item with product name = null",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_025: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_025: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_025 | POST cart item with product name = null",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_025: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_025: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_026 | POST cart item with non-string product name",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_026: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_026: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_026 | POST cart item with non-string product name",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_026: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_026: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_026 | POST cart item with non-string product name",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_026: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_026: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_026 | POST cart item with non-string product name",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_026: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_026: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_026 | POST cart item with non-string product name",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_026: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_026: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_027 | POST markup-like product name (API part of SEC-04)",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_027: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_027: GET /api/cart is served as JSON so the marker is data, not HTML",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_027 | POST markup-like product name (API part of SEC-04)",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_027: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_027: GET /api/cart is served as JSON so the marker is data, not HTML",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_027 | POST markup-like product name (API part of SEC-04)",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_027: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_027: GET /api/cart is served as JSON so the marker is data, not HTML",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_027 | POST markup-like product name (API part of SEC-04)",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_027: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_027: GET /api/cart is served as JSON so the marker is data, not HTML",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_028 | POST cart item with price = 0",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_028: every stored cart row matches the cart-item schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_028: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_028 | POST cart item with price = 0",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_028: every stored cart row matches the cart-item schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_028: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_028 | POST cart item with price = 0",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_028: every stored cart row matches the cart-item schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_028: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_028 | POST cart item with price = 0",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_028: every stored cart row matches the cart-item schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_028: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_028 | POST cart item with price = 0",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_028: every stored cart row matches the cart-item schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_028: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_029 | POST cart item with negative price",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_029: every stored cart row matches the cart-item schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_029: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_029 | POST cart item with negative price",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_029: every stored cart row matches the cart-item schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_029: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_029 | POST cart item with negative price",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_029: every stored cart row matches the cart-item schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_029: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_029 | POST cart item with negative price",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_029: every stored cart row matches the cart-item schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_029: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_029 | POST cart item with negative price",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_029: every stored cart row matches the cart-item schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_029: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_030 | POST cart item with price as a numeric string",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_030: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_030: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_030 | POST cart item with price as a numeric string",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_030: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_030: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_030 | POST cart item with price as a numeric string",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_030: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_030: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_030 | POST cart item with price as a numeric string",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_030: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_030: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_030 | POST cart item with price as a numeric string",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_030: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_030: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_031 | POST cart item with price = null",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_031: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_031: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_031 | POST cart item with price = null",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_031: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_031: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_031 | POST cart item with price = null",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_031: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_031: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_031 | POST cart item with price = null",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_031: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_031: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_031 | POST cart item with price = null",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_031: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "TC_FR07_AI_031: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_032 | POST cart item with decimal quantity = 1.5",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_032: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_032: a fractional quantity is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_032 | POST cart item with decimal quantity = 1.5",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_032: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_032: a fractional quantity is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_032 | POST cart item with decimal quantity = 1.5",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_032: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_032: a fractional quantity is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_032 | POST cart item with decimal quantity = 1.5",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_032: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_032: a fractional quantity is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_033 | POST cart item with quantity as a numeric string",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_033: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_033: stored rows (if any) keep quantity as an integer",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_033 | POST cart item with quantity as a numeric string",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_033: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_033: stored rows (if any) keep quantity as an integer",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_033 | POST cart item with quantity as a numeric string",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_033: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_033: stored rows (if any) keep quantity as an integer",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_033 | POST cart item with quantity as a numeric string",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_033: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_033: stored rows (if any) keep quantity as an integer",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_034 | POST cart item with quantity = null",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_034: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_034: a null quantity is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_034 | POST cart item with quantity = null",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_034: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_034: a null quantity is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_034 | POST cart item with quantity = null",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_034: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_034: a null quantity is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_034 | POST cart item with quantity = null",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_034: request does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_034: a null quantity is not stored in the cart",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_035 | POST cart item with a very large positive quantity",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_035: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_035: quantity 10000 is stored as an integer (no maximum is specified)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_035 | POST cart item with a very large positive quantity",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_035: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_035: quantity 10000 is stored as an integer (no maximum is specified)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_035 | POST cart item with a very large positive quantity",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_035: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_035: quantity 10000 is stored as an integer (no maximum is specified)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR07_AI_035 | POST cart item with a very large positive quantity",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR07_AI_035: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR07_AI_035: quantity 10000 is stored as an integer (no maximum is specified)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_001 | Reject or normalize a positive price that differs from catalog",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_001: every stored cart row matches the cart-item schema",
+     "passed": true
+    },
+    {
+     "name": "STU_FR07_001: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_001 | Reject or normalize a positive price that differs from catalog",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_001: every stored cart row matches the cart-item schema",
+     "passed": true
+    },
+    {
+     "name": "STU_FR07_001: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_001 | Reject or normalize a positive price that differs from catalog",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_001: every stored cart row matches the cart-item schema",
+     "passed": true
+    },
+    {
+     "name": "STU_FR07_001: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_001 | Reject or normalize a positive price that differs from catalog",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_001: every stored cart row matches the cart-item schema",
+     "passed": true
+    },
+    {
+     "name": "STU_FR07_001: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_001 | Reject or normalize a positive price that differs from catalog",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_001: every stored cart row matches the cart-item schema",
+     "passed": true
+    },
+    {
+     "name": "STU_FR07_001: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_002 | Client-supplied User ID / ownership spoofing [2 users]",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_002: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR07_002: User B cart is not changed by a userId field in User A body",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_002 | Client-supplied User ID / ownership spoofing [2 users]",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_002: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR07_002: User B cart is not changed by a userId field in User A body",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_002 | Client-supplied User ID / ownership spoofing [2 users]",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_002: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR07_002: User B cart is not changed by a userId field in User A body",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_002 | Client-supplied User ID / ownership spoofing [2 users]",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_002: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR07_002: User B cart is not changed by a userId field in User A body",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_002 | Client-supplied User ID / ownership spoofing [2 users]",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_002: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR07_002: User B cart is not changed by a userId field in User A body",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_002 | Client-supplied User ID / ownership spoofing [2 users]",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_002: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR07_002: User B cart is not changed by a userId field in User A body",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_003 | Repeated same-ID POST with conflicting metadata",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_003: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR07_003: one row for product 1, quantity 3, catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_003 | Repeated same-ID POST with conflicting metadata",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_003: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR07_003: one row for product 1, quantity 3, catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_003 | Repeated same-ID POST with conflicting metadata",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_003: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR07_003: one row for product 1, quantity 3, catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_003 | Repeated same-ID POST with conflicting metadata",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_003: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR07_003: one row for product 1, quantity 3, catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_003 | Repeated same-ID POST with conflicting metadata",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_003: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR07_003: one row for product 1, quantity 3, catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_004 | Cart consistency after logout and re-login",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_004: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR07_004: the same user sees the item after re-login",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_004 | Cart consistency after logout and re-login",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_004: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR07_004: the same user sees the item after re-login",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_004 | Cart consistency after logout and re-login",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_004: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR07_004: the same user sees the item after re-login",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_004 | Cart consistency after logout and re-login",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_004: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR07_004: the same user sees the item after re-login",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_004 | Cart consistency after logout and re-login",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_004: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR07_004: the same user sees the item after re-login",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_004 | Cart consistency after logout and re-login",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_004: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR07_004: the same user sees the item after re-login",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_004 | Cart consistency after logout and re-login",
+   "method": "GET",
+   "url": "localhost:3301/api/cart",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_004: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR07_004: the same user sees the item after re-login",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_005 | POST cart item with omitted price",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_005: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "STU_FR07_005: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_005 | POST cart item with omitted price",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_005: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "STU_FR07_005: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_005 | POST cart item with omitted price",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_005: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "STU_FR07_005: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_005 | POST cart item with omitted price",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_005: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "STU_FR07_005: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "STU_FR07_005 | POST cart item with omitted price",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR07_005: every stored cart row matches the cart-item schema",
+     "passed": false
+    },
+    {
+     "name": "STU_FR07_005: every stored cart row uses catalog name and price",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_001 | List categories using GET",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_001: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_001: response matches category-list schema",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_002 | Verify category listing includes a known seeded category",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_002: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_002: response matches category-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_002: seeded category \"Laptop\" is listed",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_003 | Repeat category listing and compare IDs",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_003: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_003: response matches category-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_003: IDs are identical across two reads",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_003 | Repeat category listing and compare IDs",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_003: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_003: response matches category-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_003: IDs are identical across two reads",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_004 | Create category with admin JWT and a unique name",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_004: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_004: response returns the new category id",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_004: created category is listed",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_004 | Create category with admin JWT and a unique name",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_004: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_004: response returns the new category id",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_004: created category is listed",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_005 | Create category without Authorization header",
+   "method": "POST",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 401,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_005: access denied (401/403)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_006 | Create category with malformed JWT",
+   "method": "POST",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 403,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_006: access denied (401/403)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_007 | Create category with valid non-admin JWT",
+   "method": "POST",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_007: access denied (401/403)",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_008 | Create category with missing name",
+   "method": "POST",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_008: invalid required name is rejected with 4xx",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_009 | Create category with empty name",
+   "method": "POST",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_009: invalid required name is rejected with 4xx",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_010 | Create category with null name",
+   "method": "POST",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_010: invalid required name is rejected with 4xx",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_011 | Create category with whitespace-only name",
+   "method": "POST",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_011: invalid required name is rejected with 4xx",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_012 | Create category with numeric name",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_012: numeric name does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_012: the created category (if any) is listed with a string name",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_012 | Create category with numeric name",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_012: numeric name does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_012: the created category (if any) is listed with a string name",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_013 | Create category with duplicate existing name",
+   "method": "POST",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_013: duplicate name does not cause a server error (uniqueness not required by FR-14)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_013 | Create category with duplicate existing name",
+   "method": "POST",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_013: duplicate name does not cause a server error (uniqueness not required by FR-14)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_014 | Create category with accented Unicode name",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_014: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_014: Unicode name is listed unchanged",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_014 | Create category with accented Unicode name",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_014: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_014: Unicode name is listed unchanged",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_015 | Create category with a long name (256 chars)",
+   "method": "POST",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_015: long name does not cause a server error (no maximum in FR-14)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_016 | Read created category after POST",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_016: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_016: response returns the new category id",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_016: created category is listed",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_016 | Read created category after POST",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_016: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_016: response returns the new category id",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_016: created category is listed",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_017 | Update category with admin JWT",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_017: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_017: target category has the expected name",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_017 | Update category with admin JWT",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_017: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_017: target category has the expected name",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_017 | Update category with admin JWT",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_017: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_017: target category has the expected name",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_018 | Update category without Authorization header",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_018: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_018: target category name is unchanged",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_018 | Update category without Authorization header",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_018: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_018: target category name is unchanged",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_018 | Update category without Authorization header",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_018: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_018: target category name is unchanged",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_019 | Update category with valid non-admin JWT",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_019: access denied (401/403)",
+     "passed": false
+    },
+    {
+     "name": "TC_FR14_AI_019: target category name is unchanged",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_019 | Update category with valid non-admin JWT",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_019: access denied (401/403)",
+     "passed": false
+    },
+    {
+     "name": "TC_FR14_AI_019: target category name is unchanged",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_019 | Update category with valid non-admin JWT",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_019: access denied (401/403)",
+     "passed": false
+    },
+    {
+     "name": "TC_FR14_AI_019: target category name is unchanged",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_020 | Update category with invalid token",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_020: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_020: target category name is unchanged",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_020 | Update category with invalid token",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_020: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_020: target category name is unchanged",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_020 | Update category with invalid token",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_020: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_020: target category name is unchanged",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_021 | Update category with missing name",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_021: invalid required name is rejected with 4xx",
+     "passed": false
+    },
+    {
+     "name": "TC_FR14_AI_021: target category name is unchanged",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_021 | Update category with missing name",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_021: invalid required name is rejected with 4xx",
+     "passed": false
+    },
+    {
+     "name": "TC_FR14_AI_021: target category name is unchanged",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_021 | Update category with missing name",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_021: invalid required name is rejected with 4xx",
+     "passed": false
+    },
+    {
+     "name": "TC_FR14_AI_021: target category name is unchanged",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_022 | Update category with empty name",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_022: invalid required name is rejected with 4xx",
+     "passed": false
+    },
+    {
+     "name": "TC_FR14_AI_022: target category name is unchanged",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_022 | Update category with empty name",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_022: invalid required name is rejected with 4xx",
+     "passed": false
+    },
+    {
+     "name": "TC_FR14_AI_022: target category name is unchanged",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_022 | Update category with empty name",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_022: invalid required name is rejected with 4xx",
+     "passed": false
+    },
+    {
+     "name": "TC_FR14_AI_022: target category name is unchanged",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_023 | Update nonexistent category ID",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_023: nonexistent ID is not reported as a success (expected 404)",
+     "passed": false
+    },
+    {
+     "name": "TC_FR14_AI_023: no category is created by the update",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_023 | Update nonexistent category ID",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_023: nonexistent ID is not reported as a success (expected 404)",
+     "passed": false
+    },
+    {
+     "name": "TC_FR14_AI_023: no category is created by the update",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_024 | Update category using ID zero",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_024: nonexistent ID is not reported as a success (expected 404)",
+     "passed": false
+    },
+    {
+     "name": "TC_FR14_AI_024: no category is created by the update",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_024 | Update category using ID zero",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_024: nonexistent ID is not reported as a success (expected 404)",
+     "passed": false
+    },
+    {
+     "name": "TC_FR14_AI_024: no category is created by the update",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_025 | Delete category without Authorization header",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_025: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_025: target category still exists",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_025 | Delete category without Authorization header",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_025: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_025: target category still exists",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_025 | Delete category without Authorization header",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_025: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_025: target category still exists",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_026 | Delete category with malformed token",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_026: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_026: target category still exists",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_026 | Delete category with malformed token",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_026: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_026: target category still exists",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_026 | Delete category with malformed token",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_026: access denied (401/403)",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_026: target category still exists",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_027 | Delete category with valid non-admin JWT",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_027: access denied (401/403)",
+     "passed": false
+    },
+    {
+     "name": "TC_FR14_AI_027: target category still exists",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_027 | Delete category with valid non-admin JWT",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_027: access denied (401/403)",
+     "passed": false
+    },
+    {
+     "name": "TC_FR14_AI_027: target category still exists",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_027 | Delete category with valid non-admin JWT",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_027: access denied (401/403)",
+     "passed": false
+    },
+    {
+     "name": "TC_FR14_AI_027: target category still exists",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_028 | Delete a disposable category with admin JWT",
+   "method": "DELETE",
+   "url": "localhost:3301/api/categories/25",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_028: HTTP 200",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_028 | Delete a disposable category with admin JWT",
+   "method": "DELETE",
+   "url": "localhost:3301/api/categories/25",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_028: HTTP 200",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_029 | Verify deletion using GET categories",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_029: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_029: response matches category-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_029: category deleted in the pre-request is absent",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_029 | Verify deletion using GET categories",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_029: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_029: response matches category-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_029: category deleted in the pre-request is absent",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_029 | Verify deletion using GET categories",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_029: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_029: response matches category-list schema",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_029: category deleted in the pre-request is absent",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_030 | Delete a nonexistent category ID",
+   "method": "DELETE",
+   "url": "localhost:3301/api/categories/999999",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_030: nonexistent ID is not reported as a success (expected 404)",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_031 | Delete the same category twice",
+   "method": "DELETE",
+   "url": "localhost:3301/api/categories/27",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_031: second delete of the same ID is not reported as a success (expected 404)",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_031 | Delete the same category twice",
+   "method": "DELETE",
+   "url": "localhost:3301/api/categories/27",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_031: second delete of the same ID is not reported as a success (expected 404)",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_031 | Delete the same category twice",
+   "method": "DELETE",
+   "url": "localhost:3301/api/categories/27",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_031: second delete of the same ID is not reported as a success (expected 404)",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_032 | Delete a category referenced by a product",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_032: delete does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_032: no product is left pointing at a deleted category",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_032 | Delete a category referenced by a product",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_032: delete does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_032: no product is left pointing at a deleted category",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_032 | Delete a category referenced by a product",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_032: delete does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_032: no product is left pointing at a deleted category",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_032 | Delete a category referenced by a product",
+   "method": "GET",
+   "url": "localhost:3301/api/products",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_032: delete does not cause a server error",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_032: no product is left pointing at a deleted category",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_033 | Send POST with malformed JSON body",
+   "method": "POST",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 400,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_033: malformed JSON is rejected with 4xx",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_033: error response does not disclose a stack trace",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_034 | Send GET to category collection with trailing slash",
+   "method": "GET",
+   "url": "localhost:3301/api/categories/",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_034: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_034: response matches category-list schema",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_035 | Attempt unsupported PATCH on category",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_035: unsupported PATCH is rejected with 4xx",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_035: target category name is unchanged",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_035 | Attempt unsupported PATCH on category",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_035: unsupported PATCH is rejected with 4xx",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_035: target category name is unchanged",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "TC_FR14_AI_035 | Attempt unsupported PATCH on category",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "TC_FR14_AI_035: unsupported PATCH is rejected with 4xx",
+     "passed": true
+    },
+    {
+     "name": "TC_FR14_AI_035: target category name is unchanged",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR14_001 | Try role escalation through category create body",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR14_001: access denied (401/403)",
+     "passed": false
+    },
+    {
+     "name": "STU_FR14_001: no category was created",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "STU_FR14_001 | Try role escalation through category create body",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR14_001: access denied (401/403)",
+     "passed": false
+    },
+    {
+     "name": "STU_FR14_001: no category was created",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "STU_FR14_002 | Try ownership-like userId field on category create",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR14_002: access denied (401/403)",
+     "passed": false
+    },
+    {
+     "name": "STU_FR14_002: no category was created",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "STU_FR14_002 | Try ownership-like userId field on category create",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR14_002: access denied (401/403)",
+     "passed": false
+    },
+    {
+     "name": "STU_FR14_002: no category was created",
+     "passed": false
+    }
+   ]
+  },
+  {
+   "request": "STU_FR14_003 | Update one category while checking a neighboring category",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR14_003: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR14_003: only the target changed; neighbor keeps its name",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR14_003 | Update one category while checking a neighboring category",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR14_003: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR14_003: only the target changed; neighbor keeps its name",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR14_003 | Update one category while checking a neighboring category",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR14_003: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR14_003: only the target changed; neighbor keeps its name",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR14_003 | Update one category while checking a neighboring category",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR14_003: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR14_003: only the target changed; neighbor keeps its name",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR14_004 | Send conflicting body ID and path ID during update",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR14_004: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR14_004: path ID is updated and body ID is untouched",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR14_004 | Send conflicting body ID and path ID during update",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR14_004: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR14_004: path ID is updated and body ID is untouched",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR14_004 | Send conflicting body ID and path ID during update",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR14_004: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR14_004: path ID is updated and body ID is untouched",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR14_004 | Send conflicting body ID and path ID during update",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR14_004: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR14_004: path ID is updated and body ID is untouched",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR14_005 | Run create-read-delete lifecycle with a disposable category",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR14_005: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR14_005: created category is visible",
+     "passed": true
+    },
+    {
+     "name": "STU_FR14_005: admin delete succeeds",
+     "passed": true
+    },
+    {
+     "name": "STU_FR14_005: category is gone after delete",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR14_005 | Run create-read-delete lifecycle with a disposable category",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR14_005: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR14_005: created category is visible",
+     "passed": true
+    },
+    {
+     "name": "STU_FR14_005: admin delete succeeds",
+     "passed": true
+    },
+    {
+     "name": "STU_FR14_005: category is gone after delete",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR14_005 | Run create-read-delete lifecycle with a disposable category",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR14_005: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR14_005: created category is visible",
+     "passed": true
+    },
+    {
+     "name": "STU_FR14_005: admin delete succeeds",
+     "passed": true
+    },
+    {
+     "name": "STU_FR14_005: category is gone after delete",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "request": "STU_FR14_005 | Run create-read-delete lifecycle with a disposable category",
+   "method": "GET",
+   "url": "localhost:3301/api/categories",
+   "statusCode": 200,
+   "assertions": [
+    {
+     "name": "STU_FR14_005: HTTP 200",
+     "passed": true
+    },
+    {
+     "name": "STU_FR14_005: created category is visible",
+     "passed": true
+    },
+    {
+     "name": "STU_FR14_005: admin delete succeeds",
+     "passed": true
+    },
+    {
+     "name": "STU_FR14_005: category is gone after delete",
+     "passed": true
+    }
+   ]
+  }
+ ],
+ "cases": {
+  "TC_FR05_AI_001": {
+   "statusCode": 200,
+   "assertions": 3,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_002": {
+   "statusCode": 200,
+   "assertions": 3,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_003": {
+   "statusCode": 200,
+   "assertions": 4,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_004": {
+   "statusCode": 200,
+   "assertions": 3,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_005": {
+   "statusCode": 200,
+   "assertions": 3,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_006": {
+   "statusCode": 200,
+   "assertions": 3,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_007": {
+   "statusCode": 200,
+   "assertions": 3,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_008": {
+   "statusCode": 200,
+   "assertions": 3,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_009": {
+   "statusCode": 200,
+   "assertions": 3,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_010": {
+   "statusCode": 200,
+   "assertions": 4,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_011": {
+   "statusCode": 200,
+   "assertions": 3,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_012": {
+   "statusCode": 200,
+   "assertions": 3,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_013": {
+   "statusCode": 200,
+   "assertions": 3,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_014": {
+   "statusCode": 200,
+   "assertions": 3,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_015": {
+   "statusCode": 200,
+   "assertions": 3,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_016": {
+   "statusCode": 200,
+   "assertions": 4,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_017": {
+   "statusCode": 200,
+   "assertions": 3,
+   "failed": 1,
+   "result": "FAIL"
+  },
+  "TC_FR05_AI_018": {
+   "statusCode": 200,
+   "assertions": 3,
+   "failed": 1,
+   "result": "FAIL"
+  },
+  "TC_FR05_AI_019": {
+   "statusCode": 200,
+   "assertions": 3,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_020": {
+   "statusCode": 200,
+   "assertions": 3,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_021": {
+   "statusCode": 200,
+   "assertions": 3,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_022": {
+   "statusCode": 200,
+   "assertions": 1,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_023": {
+   "statusCode": 200,
+   "assertions": 1,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_024": {
+   "statusCode": 200,
+   "assertions": 3,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_025": {
+   "statusCode": 200,
+   "assertions": 6,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_026": {
+   "statusCode": 200,
+   "assertions": 6,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_027": {
+   "statusCode": 200,
+   "assertions": 2,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_028": {
+   "statusCode": 200,
+   "assertions": 2,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_029": {
+   "statusCode": 200,
+   "assertions": 1,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_030": {
+   "statusCode": 200,
+   "assertions": 2,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_031": {
+   "statusCode": 200,
+   "assertions": 2,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_032": {
+   "statusCode": 200,
+   "assertions": 6,
+   "failed": 6,
+   "result": "FAIL"
+  },
+  "TC_FR05_AI_033": {
+   "statusCode": 200,
+   "assertions": 6,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_034": {
+   "statusCode": 200,
+   "assertions": 3,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR05_AI_035": {
+   "statusCode": 200,
+   "assertions": 3,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "STU_FR05_001": {
+   "statusCode": 200,
+   "assertions": 4,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "STU_FR05_002": {
+   "statusCode": 200,
+   "assertions": 9,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "STU_FR05_003": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 8,
+   "result": "FAIL"
+  },
+  "STU_FR05_004": {
+   "statusCode": 200,
+   "assertions": 6,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "STU_FR05_005": {
+   "statusCode": 200,
+   "assertions": 4,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR07_QTY_ZERO_001": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 4,
+   "result": "FAIL"
+  },
+  "TC_FR07_QTY_NEG_001": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 4,
+   "result": "FAIL"
+  },
+  "TC_FR07_DUPLICATE_001": {
+   "statusCode": 200,
+   "assertions": 10,
+   "failed": 5,
+   "result": "FAIL"
+  },
+  "TC_FR07_MISSING_ID_001": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 4,
+   "result": "FAIL"
+  },
+  "TC_FR07_MISSING_QTY_001": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 4,
+   "result": "FAIL"
+  },
+  "TC_FR07_AI_001": {
+   "statusCode": 200,
+   "assertions": 6,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR07_AI_002": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR07_AI_003": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR07_AI_004": {
+   "statusCode": 200,
+   "assertions": 6,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR07_AI_005": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR07_AI_006": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR07_AI_007": {
+   "statusCode": 200,
+   "assertions": 10,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR07_AI_008": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR07_AI_009": {
+   "statusCode": 401,
+   "assertions": 6,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR07_AI_010": {
+   "statusCode": 200,
+   "assertions": 6,
+   "failed": 6,
+   "result": "FAIL"
+  },
+  "TC_FR07_AI_011": {
+   "statusCode": 403,
+   "assertions": 6,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR07_AI_012": {
+   "statusCode": 403,
+   "assertions": 6,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR07_AI_013": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 8,
+   "result": "FAIL"
+  },
+  "TC_FR07_AI_014": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR07_AI_015": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR07_AI_016": {
+   "statusCode": 200,
+   "assertions": 12,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR07_AI_017": {
+   "statusCode": 200,
+   "assertions": 12,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR07_AI_018": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 4,
+   "result": "FAIL"
+  },
+  "TC_FR07_AI_019": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 4,
+   "result": "FAIL"
+  },
+  "TC_FR07_AI_020": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 4,
+   "result": "FAIL"
+  },
+  "TC_FR07_AI_021": {
+   "statusCode": 200,
+   "assertions": 15,
+   "failed": 5,
+   "result": "FAIL"
+  },
+  "TC_FR07_AI_022": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 4,
+   "result": "FAIL"
+  },
+  "TC_FR07_AI_023": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 4,
+   "result": "FAIL"
+  },
+  "TC_FR07_AI_024": {
+   "statusCode": 200,
+   "assertions": 10,
+   "failed": 5,
+   "result": "FAIL"
+  },
+  "TC_FR07_AI_025": {
+   "statusCode": 200,
+   "assertions": 10,
+   "failed": 10,
+   "result": "FAIL"
+  },
+  "TC_FR07_AI_026": {
+   "statusCode": 200,
+   "assertions": 10,
+   "failed": 10,
+   "result": "FAIL"
+  },
+  "TC_FR07_AI_027": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR07_AI_028": {
+   "statusCode": 200,
+   "assertions": 10,
+   "failed": 5,
+   "result": "FAIL"
+  },
+  "TC_FR07_AI_029": {
+   "statusCode": 200,
+   "assertions": 10,
+   "failed": 5,
+   "result": "FAIL"
+  },
+  "TC_FR07_AI_030": {
+   "statusCode": 200,
+   "assertions": 10,
+   "failed": 10,
+   "result": "FAIL"
+  },
+  "TC_FR07_AI_031": {
+   "statusCode": 200,
+   "assertions": 10,
+   "failed": 10,
+   "result": "FAIL"
+  },
+  "TC_FR07_AI_032": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 4,
+   "result": "FAIL"
+  },
+  "TC_FR07_AI_033": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 4,
+   "result": "FAIL"
+  },
+  "TC_FR07_AI_034": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 4,
+   "result": "FAIL"
+  },
+  "TC_FR07_AI_035": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "STU_FR07_001": {
+   "statusCode": 200,
+   "assertions": 10,
+   "failed": 5,
+   "result": "FAIL"
+  },
+  "STU_FR07_002": {
+   "statusCode": 200,
+   "assertions": 12,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "STU_FR07_003": {
+   "statusCode": 200,
+   "assertions": 10,
+   "failed": 5,
+   "result": "FAIL"
+  },
+  "STU_FR07_004": {
+   "statusCode": 200,
+   "assertions": 14,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "STU_FR07_005": {
+   "statusCode": 200,
+   "assertions": 10,
+   "failed": 10,
+   "result": "FAIL"
+  },
+  "TC_FR14_AI_001": {
+   "statusCode": 200,
+   "assertions": 2,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR14_AI_002": {
+   "statusCode": 200,
+   "assertions": 3,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR14_AI_003": {
+   "statusCode": 200,
+   "assertions": 6,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR14_AI_004": {
+   "statusCode": 200,
+   "assertions": 6,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR14_AI_005": {
+   "statusCode": 401,
+   "assertions": 1,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR14_AI_006": {
+   "statusCode": 403,
+   "assertions": 1,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR14_AI_007": {
+   "statusCode": 200,
+   "assertions": 1,
+   "failed": 1,
+   "result": "FAIL"
+  },
+  "TC_FR14_AI_008": {
+   "statusCode": 200,
+   "assertions": 1,
+   "failed": 1,
+   "result": "FAIL"
+  },
+  "TC_FR14_AI_009": {
+   "statusCode": 200,
+   "assertions": 1,
+   "failed": 1,
+   "result": "FAIL"
+  },
+  "TC_FR14_AI_010": {
+   "statusCode": 200,
+   "assertions": 1,
+   "failed": 1,
+   "result": "FAIL"
+  },
+  "TC_FR14_AI_011": {
+   "statusCode": 200,
+   "assertions": 1,
+   "failed": 1,
+   "result": "FAIL"
+  },
+  "TC_FR14_AI_012": {
+   "statusCode": 200,
+   "assertions": 4,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR14_AI_013": {
+   "statusCode": 200,
+   "assertions": 2,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR14_AI_014": {
+   "statusCode": 200,
+   "assertions": 4,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR14_AI_015": {
+   "statusCode": 200,
+   "assertions": 1,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR14_AI_016": {
+   "statusCode": 200,
+   "assertions": 6,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR14_AI_017": {
+   "statusCode": 200,
+   "assertions": 6,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR14_AI_018": {
+   "statusCode": 200,
+   "assertions": 6,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR14_AI_019": {
+   "statusCode": 200,
+   "assertions": 6,
+   "failed": 6,
+   "result": "FAIL"
+  },
+  "TC_FR14_AI_020": {
+   "statusCode": 200,
+   "assertions": 6,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR14_AI_021": {
+   "statusCode": 200,
+   "assertions": 6,
+   "failed": 6,
+   "result": "FAIL"
+  },
+  "TC_FR14_AI_022": {
+   "statusCode": 200,
+   "assertions": 6,
+   "failed": 6,
+   "result": "FAIL"
+  },
+  "TC_FR14_AI_023": {
+   "statusCode": 200,
+   "assertions": 4,
+   "failed": 2,
+   "result": "FAIL"
+  },
+  "TC_FR14_AI_024": {
+   "statusCode": 200,
+   "assertions": 4,
+   "failed": 2,
+   "result": "FAIL"
+  },
+  "TC_FR14_AI_025": {
+   "statusCode": 200,
+   "assertions": 6,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR14_AI_026": {
+   "statusCode": 200,
+   "assertions": 6,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR14_AI_027": {
+   "statusCode": 200,
+   "assertions": 6,
+   "failed": 6,
+   "result": "FAIL"
+  },
+  "TC_FR14_AI_028": {
+   "statusCode": 200,
+   "assertions": 2,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR14_AI_029": {
+   "statusCode": 200,
+   "assertions": 9,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR14_AI_030": {
+   "statusCode": 200,
+   "assertions": 1,
+   "failed": 1,
+   "result": "FAIL"
+  },
+  "TC_FR14_AI_031": {
+   "statusCode": 200,
+   "assertions": 3,
+   "failed": 3,
+   "result": "FAIL"
+  },
+  "TC_FR14_AI_032": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 4,
+   "result": "FAIL"
+  },
+  "TC_FR14_AI_033": {
+   "statusCode": 400,
+   "assertions": 2,
+   "failed": 1,
+   "result": "FAIL"
+  },
+  "TC_FR14_AI_034": {
+   "statusCode": 200,
+   "assertions": 2,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "TC_FR14_AI_035": {
+   "statusCode": 200,
+   "assertions": 6,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "STU_FR14_001": {
+   "statusCode": 200,
+   "assertions": 4,
+   "failed": 4,
+   "result": "FAIL"
+  },
+  "STU_FR14_002": {
+   "statusCode": 200,
+   "assertions": 4,
+   "failed": 4,
+   "result": "FAIL"
+  },
+  "STU_FR14_003": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "STU_FR14_004": {
+   "statusCode": 200,
+   "assertions": 8,
+   "failed": 0,
+   "result": "PASS"
+  },
+  "STU_FR14_005": {
+   "statusCode": 200,
+   "assertions": 16,
+   "failed": 0,
+   "result": "PASS"
+  }
+ }
+}

@@ -32,16 +32,8 @@ The workflow runs Newman with CLI and HTML-extra reporters, supplies `baseUrl` a
 
 ## 4. Notes
 
-The expanded collection was run against a fresh isolated local SUT with Newman. `reports/newman/HW06_Newman_All_APIs_20261203.html` records 25 requests and 33 assertions, with three failures:
-
-- FR-07 duplicate-product assertion: GET returned two rows for product ID 2 instead of one row with quantity 3.
-- FR-14 category PUT with a regular-user JWT returned 200 instead of 403.
-- FR-14 category DELETE with a regular-user JWT returned 200 instead of 403.
-
-The role probes used a non-existent category ID, so no seeded category was changed or deleted. The collection-level pre-request script ran for all 25 requests and logged `X-Student-Id: 23120184`. `HW06_Newman_All_APIs_20261203.json` is a sanitized summary derived from Newman’s JSON reporter output; `HW06_Newman_All_APIs_20261203.log` preserves the CLI output. HTML omits sensitive request/response data, and the JSON summary omits headers, bodies, and environment values. These are local Newman artifacts, not GitHub Actions runs.
-
-The updated Postman Desktop collection was imported as `HW06 - API Testing Copy`, preserving the existing collection; the FR-05 and FR-14 folders and the collection-level pre-request script are visible in the copy. The Desktop Console screenshot `evidence/pre-request/X-Student-Id-Console.png` remains **PENDING_HUMAN** because the available Computer Use interface could not capture/save the Console view after a request ran. Positive FR-14 admin-only CRUD tests are not included because no admin credential is stored in the collection; do not add one to source-controlled files.
-
-No CI run, sample commit, or screenshot has been invented. The passing and failing GitHub Actions demonstrations remain incomplete until the workflow is run against the intended SUT and its genuine run links/screenshots are added.
-
-Separate local Newman artifacts are available for each selected feature: FR-05 (2 requests, 3 assertions, 0 failures), FR-07 (14 requests, 21 assertions, 1 failure), and FR-14 (13 requests, 17 assertions, 2 failures). These per-feature runs used an isolated local SUT and are not GitHub Actions evidence; the required hosted passing and failing demonstrations remain pending.
+- Inputs now also include repository **secrets** `ADMIN_EMAIL` and `ADMIN_PASSWORD` (the SUT's seeded admin account), passed to Newman as `adminEmail`/`adminPassword`. They are needed by the admin login in `00 - Smoke Tests` and by the FR-14 admin cases. Do not put them in repository variables or in the collection.
+- Every workflow run so far (for example the run for commit `691a2da`) stopped at *Validate required configuration* because `BASE_URL` and `STUDENT_ID` are not set; Newman has never run on GitHub Actions.
+- The current collection has one request per workbook case. Its latest local run (`reports/newman/HW06_Full_Collection_20261203.*`, isolated SUT at `http://localhost:3301`) has 47 failing cases caused by 12 genuine SUT bugs (`docs/BUG_REPORTS.md`). A run of the full collection therefore cannot be all-passing while the SUT is unchanged. For the required **all-passing** sample commit, the workflow must run a subset that the current SUT passes (for example `--folder` on a regression folder of passing cases); the **one-failing** sample commit then changes a single assertion or adds one known-failing case. This choice is still open.
+- The workflow does not start the SUT. A GitHub-hosted runner cannot reach `localhost` on the developer's machine. One option is to check out `ttbhanh/eshop-sut` in the job, start `backend/server.js` on the runner, and set `baseUrl=http://localhost:3000`; this keeps the Newman hostname at `localhost`, which the assignment accepts.
+- Local Newman reports are not GitHub Actions evidence. No CI run, sample commit, or screenshot has been invented.

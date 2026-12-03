@@ -7,7 +7,7 @@
 - Course / class: **Student to complete**
 - Public GitHub repository: **Student to add after publication**
 - SUT repository: https://github.com/ttbhanh/eshop-sut
-- Execution environment: Windows; local SUT base URL `http://localhost:3000`; local Node.js v24.15.0 and Newman v6.2.3. Postman export metadata reports v12.39.4.
+- Execution environment: Windows; SUT base URL `http://localhost:3000` (spec default) for Postman Desktop, and `http://localhost:3301` for the isolated Newman runs (a copy of the EShop backend with a fresh seeded database, so the developer's own SUT data is never modified); local Node.js v24.15.0 and Newman v6.2.3. Postman export metadata reports v12.39.4.
 
 ## 2. API Selection
 
@@ -26,7 +26,7 @@
 - Parameters and domains: Optional `search` keyword; query encoding, case, whitespace, empty results, extra/repeated parameters, and content negotiation are marked exploratory unless clarified.
 - AI generation steps/prompts: see `AI_AUDIT.md`
 - Generated candidate count: 35; five original proposals. See `docs/FR05/AI_09_FR05_AI_Generated_Test_Cases.md`.
-- Student-approved batch verdicts: 9 VALID, 26 INCOMPLETE, 0 INVALID. Execution outcomes are recorded in the workbook; cases without a clear oracle are `BLOCKED`.
+- Student-approved batch verdicts: 9 VALID, 26 INCOMPLETE, 0 INVALID. The INCOMPLETE cases were corrected during the audit by giving each one an explicit, requirement-based oracle (Section 4); execution outcomes are in the workbook.
 
 ### 3.2 FR-07 — Shopping Cart
 - Specification references: API Specification §§4.1–4.2; SRS FR-02, FR-07, and FR-08; relevant security requirements.
@@ -41,48 +41,95 @@
 - Authorization requirements: category mutations require a valid JWT and admin role under SRS FR-12; exact HTTP status/error body is unspecified.
 - AI generation steps/prompts: see `AI_AUDIT.md`
 - Generated candidate count: 35; five original proposals. PUT is listed by the API specification but omitted from SRS FR-14; cases that rely on update behavior are marked incomplete pending clarification.
-- Student-approved batch verdicts: 18 VALID, 17 INCOMPLETE, 0 INVALID. Execution outcomes are recorded in the workbook; cases without a clear oracle are `BLOCKED`.
+- Student-approved batch verdicts: 18 VALID, 17 INCOMPLETE, 0 INVALID. The INCOMPLETE cases were corrected during the audit by giving each one an explicit oracle (Section 4); execution outcomes are in the workbook.
 
 ## 4. Human Audit
 
 For every AI-generated case, the workbook records a `VALID`, `INVALID`, or `INCOMPLETE` classification and rationale. The student accepted the proposed verdict sets as a batch on 2026-12-03; no individual verdict changes were requested. This review approval is separate from execution.
 
+**Correction of INCOMPLETE cases (2026-12-03).** The assignment requires invalid or incomplete cases to be corrected, not only labelled. Every INCOMPLETE case (and every case previously recorded as `BLOCKED` for lack of an oracle) now has an explicit expected result, written in the workbook column *Expected Response / Schema* as "Automated oracle (Newman)" and implemented as assertions in the collection. The original design note is kept beneath it. The oracles were derived as follows:
+
+| Gap in the AI case | Oracle used | Source |
+|---|---|---|
+| Response shape "not specified" | JSON Schema: product `{id, name, price, description, imageUrl, category_id}`, category `{id, name}`, cart item `{id, name, price, quantity}` | API spec §3.3 body, §3.4, §4.2 body |
+| Search matching "needs confirmation" | Every returned product name contains the keyword (case-insensitive); special characters are literal text | SRS FR-05 ("tìm theo tên"), SEC-05 |
+| Cart field validation "not specified" | Either a 4xx response or the invalid value is not stored; stored rows must reference a catalog product with catalog name and price | SRS FR-06, FR-07, FR-08, FR-15 |
+| Cart ownership "needs clarification" | User B never sees or changes User A's cart rows (IDOR) | SEC-02, assignment §6 (IDOR) |
+| Category not-found behavior "not specified" | 404 for a nonexistent ID; no success message | RFC 9110 |
+| Category name rules | 4xx for missing, empty, null or whitespace-only name | SRS FR-14 |
+| Unsupported method / protocol checks | HEAD: 200 with empty body; PATCH: 4xx and no change; repeated/odd parameters: no 5xx | RFC 9110, API spec method list |
+
+The student should review this table before submission; it is the main human-audit decision added in this revision.
+
 ## 5. Original Test Cases
 
-The student accepted all 15 new original-case KEEP recommendations as a batch: five each for FR-05 and FR-14, plus five FR-07 extensions. FR-07 also retains five earlier manually originated cases. Their execution outcomes are recorded in the workbook; cases without a sufficiently clear oracle are marked `BLOCKED`.
+The student accepted all 15 new original-case KEEP recommendations as a batch: five each for FR-05 and FR-14, plus five FR-07 extensions. FR-07 also retains five earlier manually originated cases. Their execution outcomes are recorded in the workbook. Two of them found high-severity bugs that the AI suites missed: STU_FR05_003 (SQL injection, BUG-01) and STU_FR07_001 (client-controlled price, BUG-04).
 
 ## 6. Test Execution
 
 - Tool and version: Postman export metadata v12.39.4; local Newman v6.2.3; local Node.js v24.15.0.
-- Postman collection path: `postman/HW06_Collection.json`
-- Environment: `postman/environments/HW06_Local.postman_environment.json` (local URL and student ID; token blank).
-- The collection-level pre-request script reads `studentId`, upserts `X-Student-Id`, and logs its value. Newman executed it for all 25 requests; the saved run log confirms `23120184`. The updated collection was imported into Postman Desktop as `HW06 - API Testing Copy` to preserve the existing collection; the FR-05 and FR-14 folders are visible in the copy. Capturing a genuine Postman Console screenshot showing an executed request remains **PENDING_HUMAN** at `evidence/pre-request/X-Student-Id-Console.png`.
-- The FR-07 evidence folder contains existing screenshots. FR-05 and FR-14 evidence folders are present but contain no screenshots yet; local HTML/log reports are not screenshots. The available Computer Use interface can inspect the desktop but cannot save a genuine capture to the repository evidence path, so those images remain **PENDING_HUMAN**.
-- The collection has dedicated folders for FR-05 product search and FR-14 category listing/authentication checks, in addition to the FR-07 suite. The FR-14 regular-user authorization checks depend on the user JWT set by the earlier smoke-login request; run the full collection in order.
-- Newman command used by CI: see `.github/workflows/api-tests.yml`. Earlier all-API collection artifacts: `reports/newman/HW06_Newman_All_APIs_20261203.html`, sanitized JSON `reports/newman/HW06_Newman_All_APIs_20261203.json`, and CLI/console log `reports/newman/HW06_Newman_All_APIs_20261203.log`.
-- The earlier all-API collection run against an isolated SUT: 25 requests, 33 assertions, 3 failed. The failures are the two FR-14 regular-user role checks and the FR-07 duplicate-product merge check. These reports are historical and are superseded for workbook execution status by the full workbook run below. They are local artifacts, not GitHub Actions evidence.
-- Dedicated local runs are also available: FR-05 search folder — 2 requests / 3 assertions / 0 failures; FR-07 folders plus smoke/setup — 14 requests / 21 assertions / 1 duplicate-product failure; FR-14 folder plus smoke/setup — 13 requests / 17 assertions / 2 regular-user role-boundary failures. Each has HTML, sanitized JSON, and CLI log files under `reports/newman/FR05_Newman_20261203.*`, `FR07_Newman_20261203.*`, and `FR14_Newman_20261203.*`. The FR-05 dedicated folder run does not include the baseline listing smoke request; that case is represented in the all-APIs run.
-- The collection does not store admin credentials. The separate workbook run used a temporary collection/environment and isolated SUT copy; no credentials or tokens were committed or included in the sanitized report.
-- The latest full workbook run is recorded in `reports/newman/HW06_Workbook_All_Test_Cases_20261203.html`, sanitized JSON, and CLI log. It attempted the 105 cases previously marked `NOT RUN`: 139 requests, 104 assertions, 11 failed assertions. The run used an isolated SUT copy and did not modify the source SUT database. The sanitized JSON contains request names, status codes, assertion outcomes, and aggregate statistics, but no headers, bodies, or environment values. The saved reports are local execution evidence, not GitHub Actions evidence.
-- Earlier `FR07_Newman_Isolated_*`, `FR07_Smoke_Report.html`, `FR07_State_Transition_Report.html`, and `HW06_Newman_Full_20261203.*` are historical runs, superseded by the later all-API and full-workbook reports.
-- The full workbook run includes sequence/setup requests that are not separate workbook cases. Workbook execution status preserves earlier recorded results and adds the run outcomes; it is not a one-to-one count of Newman assertions.
+- Postman collection: `postman/HW06_Collection.json`. Folder `00 - Smoke Tests` logs in the regular user and the admin; folders `01`–`03` contain **one request per workbook test case** (40 FR-05, 45 FR-07, 40 FR-14). Each request name starts with its Test Case ID, so every workbook row maps to exactly one request in the report.
+- Environment: `postman/environments/HW06_Local.postman_environment.json` (private, git-ignored) holds `baseUrl`, `studentId`, `adminEmail`, `adminPassword`; the committed template `local.template.json` has the same keys with empty credentials. Admin credentials are never stored in the collection.
+- The collection-level pre-request script reads `studentId`, upserts `X-Student-Id`, and logs its value; helper requests sent from scripts (`pm.sendRequest`) add the same header. Capturing a genuine Postman Console screenshot remains **PENDING_HUMAN** at `evidence/pre-request/X-Student-Id-Console.png`.
+- Test isolation: each FR-07 case registers a fresh user in the folder pre-request, so its cart starts empty; FR-14 write cases create their own disposable categories. The run uses an isolated backend copy with a fresh database at `http://localhost:3301`.
+- Current run: `reports/newman/HW06_Full_Collection_20261203.html` (htmlextra, sensitive data skipped), sanitized JSON `HW06_Full_Collection_20261203.json` (request names, URLs without credentials, status codes, assertion results, and per-case PASS/FAIL), and CLI log `HW06_Full_Collection_20261203.log`. Command:
 
-| API | Defined | Executed | Passed | Failed | Blocked | Not run |
-|---|---:|---:|---:|---:|---:|---:|
-| FR-05 | 40 | 40 | 33 | 0 | 7 | 0 |
-| FR-07 | 45 | 45 | 12 | 5 | 28 | 0 |
-| FR-14 | 40 | 40 | 23 | 10 | 7 | 0 |
-| **Total** | **125** | **125** | **68** | **15** | **42** | **0** |
+  ```
+  newman run postman/HW06_Collection.json -e postman/environments/HW06_Local.postman_environment.json --env-var baseUrl=http://localhost:3301 --reporters cli,json,htmlextra --reporter-htmlextra-skipSensitiveData --reporter-htmlextra-logs
+  ```
 
-`BLOCKED` means the case was attempted, but the available specification/SRS does not provide a sufficiently clear oracle to assign PASS or FAIL. The 15 workbook `FAIL` outcomes include earlier recorded failures as well as findings from the latest run; they are not the same metric as the 11 failed assertions in its Newman report.
+- Result: 130 collection requests (5 smoke + 125 cases; Newman's request counter shows 337 because it also counts helper requests sent from scripts), 291 assertions, 64 failed assertions, across 47 failing cases. All request URLs use host `localhost:3301`.
+- Older reports in `reports/newman/` (`HW06_Newman_All_APIs_*`, `FR05/FR07/FR14_Newman_*`, `FR07_*`, `HW06_Newman_Full_*`) are historical runs of earlier, smaller versions of the collection and are kept for traceability only. The earlier `HW06_Workbook_All_Test_Cases_20261203.*` run was removed because its temporary collection was never committed, so it could not be reproduced from this repository.
+- The FR-07 evidence folder contains existing screenshots. FR-05 and FR-14 screenshot folders are still empty (**PENDING_HUMAN**); HTML/log reports are not screenshots.
+
+| API | Defined | Executed | Passed | Failed | Blocked | Not run | Bugs |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| FR-05 | 40 | 40 | 36 | 4 | 0 | 0 | 2 |
+| FR-07 | 45 | 45 | 19 | 26 | 0 | 0 | 5 |
+| FR-14 | 40 | 40 | 23 | 17 | 0 | 0 | 5 |
+| **Total** | **125** | **125** | **78** | **47** | **0** | **0** | **12** |
+
+Each workbook status is taken from that case's own request in the current run: PASS when all of its assertions passed, FAIL otherwise. `BLOCKED` is no longer used: in ISTQB terms it means a test could not be executed, and every case was executed.
 
 ## 7. Bugs Found
 
-The duplicate-product behavior is reproduced by both the saved manual evidence and the isolated Newman run: adding product ID 2 twice returned two cart rows (quantities 1 and 2) rather than one row with quantity 3, contrary to SRS FR-07. Newman also accepted regular-user JWTs on FR-14 category PUT and DELETE requests (HTTP 200 rather than the expected 403 under SRS FR-12). Both role probes targeted a non-existent category ID to avoid modifying seeded data. The other four manual failures concern quantity zero/negative and missing fields; their API-level oracles need clarification before reporting as confirmed defects. No GitHub Issue URL is currently recorded, and no new issue was created.
+Full reports with steps, expected/actual results, requirement references, and evidence pointers are in `docs/BUG_REPORTS.md`.
+
+| Bug | Title | Severity | Cases |
+|---|---|---|---|
+| BUG-01 | SQL injection in product search (SEC-05) | High | STU_FR05_003, TC_FR05_AI_017, TC_FR05_AI_018 |
+| BUG-02 | `POST /api/products` creates a product without a JWT | High | TC_FR05_AI_032 |
+| BUG-03 | Same product added twice creates a second cart row (FR-07) | Medium | TC_FR07_DUPLICATE_001, STU_FR07_003 |
+| BUG-04 | Cart stores client-supplied price | High | TC_FR07_AI_028–031, STU_FR07_001, STU_FR07_003, STU_FR07_005 |
+| BUG-05 | Cart stores invalid / non-catalog product IDs and names | Medium | TC_FR07_MISSING_ID_001, TC_FR07_AI_018–026 |
+| BUG-06 | Cart stores invalid quantities (FR-06) | Medium | TC_FR07_QTY_ZERO_001, TC_FR07_QTY_NEG_001, TC_FR07_MISSING_QTY_001, TC_FR07_AI_032–034 |
+| BUG-07 | `Authorization: Token <jwt>` accepted | Low | TC_FR07_AI_010, TC_FR07_AI_013 |
+| BUG-08 | Regular user can create/update/delete categories (FR-12, SEC-03) | High | TC_FR14_AI_007, 019, 027, STU_FR14_001, STU_FR14_002 |
+| BUG-09 | Missing/empty/null/blank category name accepted (FR-14) | Medium | TC_FR14_AI_008–011, 021, 022 |
+| BUG-10 | PUT/DELETE on nonexistent category reports success | Low | TC_FR14_AI_023, 024, 030, 031 |
+| BUG-11 | Category delete leaves products with a dangling `category_id` | Medium | TC_FR14_AI_032 |
+| BUG-12 | Malformed JSON returns a stack trace | Low | TC_FR14_AI_033 |
+
+Bugs the AI missed: BUG-01 and BUG-04 were found by student-added cases; BUG-02 and BUG-07 were hidden because the AI cases only "recorded" the response, or were marked PASS without checking what was accepted. GitHub Issues have **not** been created yet; each issue, its URL and its screenshot must be added from the real Issues page.
 
 ## 8. Postman Features Used
 
-The exported collection configures request folders for FR-05, FR-07, and FR-14, an environment with `baseUrl`/`studentId`/`token`, Bearer authentication, a collection-level script that sets `X-Student-Id`, request bodies, and Postman test scripts. Newman execution confirms the script log, and the imported Desktop collection visibly contains the script. The genuine Desktop Console screenshot remains **PENDING_HUMAN**. No monitor, mock server, or data-file execution is evidenced.
+| Feature | Where it is used |
+|---|---|
+| Collection and folders | `HW06_Collection.json`: smoke folder plus one folder per API |
+| Environments and variables | `baseUrl`, `studentId`, `token`, `adminToken`, `adminEmail`, `adminPassword`, `expiredToken`; private environment file is git-ignored |
+| Collection variable | `sutJwtDemoKey` (the SUT's published demo signing key) used to build an expired JWT |
+| Collection-level pre-request script | Adds and logs `X-Student-Id` on every request |
+| Folder-level pre-request script | FR-07 folder registers a fresh user (and a second user for `[2 users]` cases) before each case |
+| Request-level pre-request scripts | Seed cart rows, create disposable categories/products, build the expired JWT with `CryptoJS` |
+| `pm.sendRequest` | Follow-up reads (GET cart, GET categories, GET products) to verify state after a write |
+| Test scripts and assertions | `pm.test` / `pm.expect` on status codes, bodies and state |
+| JSON Schema validation | `pm.response.to.have.jsonSchema` for product, category and cart-item lists |
+| Authorization helpers | Bearer token, `noauth`, and raw `Authorization` header cases |
+| Dynamic data | Unique e-mails and names from `Date.now()` / random numbers |
+| Newman CLI + htmlextra reporter | Local runs and the GitHub Actions workflow |
+
+Newman execution confirms the script log, and the imported Desktop collection contains the script. The genuine Desktop Console screenshot remains **PENDING_HUMAN**. Not used yet: monitors, mock servers, and data-file (CSV/JSON) runs in the Collection Runner.
 
 ## 9. CI/CD Integration
 
@@ -99,7 +146,7 @@ See `CI_CD_REPORT.md` and `evidence/ci/`.
 
 ## 11. Limitations and Lessons Learned
 
-Key lessons proposed for review: separate requirements from examples and implementation observations; do not claim a security property from an unrelated input probe; use NEEDS CLARIFICATION when the oracle is absent; keep verdicts separate from execution outcomes; and never fabricate runs, screenshots, issues, or AI interactions. All 125 workbook cases now have execution statuses, including 42 `BLOCKED` cases. The self-drawn diagram and GitHub CI runs remain outstanding.
+Key lessons proposed for review: separate requirements from examples and implementation observations; do not claim a security property from an unrelated input probe; use NEEDS CLARIFICATION when the oracle is absent; keep verdicts separate from execution outcomes; and never fabricate runs, screenshots, issues, or AI interactions. A further lesson: an exploratory "record the response" oracle hides real defects. Three of the high-severity bugs (BUG-01, BUG-02, BUG-04) were first recorded as BLOCKED or exploratory, and only surfaced once each case was given an explicit, requirement-based expected result. All 125 cases are now executed with PASS/FAIL results. The self-drawn diagram and GitHub CI runs remain outstanding.
 
 ## 12. References
 
@@ -109,8 +156,8 @@ Key lessons proposed for review: separate requirements from examples and impleme
 ## 13. Remaining student actions
 
 1. Fill in student name, course/class, repository URL, and group-duplication check.
-2. Execute the unrun tests and update actual results/evidence only from genuine runs.
-3. Confirm and report genuine defects through GitHub Issues with real evidence.
-4. Configure a reachable `BASE_URL` and `STUDENT_ID` GitHub Actions variable, then capture one passing and one failing Actions run.
+2. Review the corrected oracles in Section 4 and the 12 bug reports in `docs/BUG_REPORTS.md`.
+3. Create the GitHub Issues for BUG-01 to BUG-12, attach a screenshot to each, and record the issue URLs.
+4. Configure the GitHub Actions variables/secrets (`BASE_URL`, `STUDENT_ID`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`), then capture one passing and one failing Actions run.
 5. Draw/export the required Agent Skill diagram personally; review/personalize the suggested AI Critique draft.
 6. Refresh the commit log and prepare the final submission ZIP/PDF.

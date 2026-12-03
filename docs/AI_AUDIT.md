@@ -21,6 +21,7 @@ I used AI tools to assist with the following HW06 activities for FR-05, FR-07, a
 - Explain and guide manual Postman request setup and execution. The student executed the requests and supplied the screenshots/results; AI did not execute Postman on the student's machine.
 - Prepare and update Excel test-case workbooks using the test data and execution observations supplied in the conversation.
 - Prepare and execute an FR-07 student-extension task to identify five genuinely additional student-designed test cases, then review and document the resulting artifacts.
+- Review the repository against the assignment, verify an earlier execution claim, correct INCOMPLETE oracles, rebuild the Postman collection with one request per workbook case, re-run Newman, and draft bug reports (Claude Code, Section 11).
 
 The student remains responsible for reviewing the original requirements, approving or correcting AI-generated content, executing the tests, capturing genuine evidence, and making the final submission decisions.
 
@@ -30,6 +31,7 @@ The student remains responsible for reviewing the original requirements, approvi
 |---|---|---|
 | ChatGPT (OpenAI) | Used | Requirements analysis, test-design analysis, test-case generation, audit-draft assistance, Postman guidance, and workbook/report preparation |
 | Copilot SDK in VS Code | Used | Reviewed the FR-07 suite and implementation, identified coverage gaps, generated five student-added test designs, updated the workbook, and prepared audit/report files |
+| Claude Code (Claude Opus 5.5, Claude desktop app) | Used | Gap review against the assignment PDF, verification of the earlier full-run claim, oracle correction, collection rebuild, Newman re-run, workbook/report/bug-report updates (Section 11) |
 
 ---
 
@@ -457,12 +459,13 @@ A test case can be `VALID` while `NOT RUN`. A test case with a useful idea but a
 | FR-07 AI candidate tests and audit | 35 candidates; draft audit has 26 VALID, 9 INCOMPLETE, 0 INVALID |
 | Five manual Postman cases | Student executed; screenshots/results supplied in conversation |
 | Five additional FR-07 student-designed cases beyond the 35 AI cases | STU_FR07_001 through STU_FR07_005; KEEP accepted as a batch; later execution results are in the workbook |
-| Copilot execution for student extension | Cases were attempted in the full workbook run; outcomes include PASS and BLOCKED as recorded in the workbook |
-| Execution status for the workbook | All 125 cases have a status: 68 PASS, 15 FAIL, 42 BLOCKED, 0 NOT RUN. The 105 previously unrun cases were attempted in the full run |
-| Latest full workbook Newman run | 139 requests, 104 assertions, 11 failed assertions; HTML, sanitized JSON, and CLI log are saved under `reports/newman/HW06_Workbook_All_Test_Cases_20261203.*` |
+| Student-extension execution | All STU cases run in the full collection run (Section 11): STU_FR05_003, STU_FR07_001/003/005, STU_FR14_001/002 FAIL; the rest PASS |
+| Execution status for the workbook | All 125 cases executed from the committed collection: 78 PASS, 47 FAIL, 0 BLOCKED, 0 NOT RUN (Section 11) |
+| Latest full Newman run | `reports/newman/HW06_Full_Collection_20261203.*`: 130 collection requests, 291 assertions, 64 failed; supersedes the Section 10 run |
+| Bug reports | 12 bugs in `docs/BUG_REPORTS.md`; GitHub Issues not yet created |
 | Earlier expanded all-API Newman run | Historical report: 25 requests, 33 assertions, three failures (duplicate product and two role-boundary checks); superseded for workbook coverage by the full workbook run |
 | Per-feature Newman reports | FR-05, FR-07, and FR-14 reports record selected collection folders and smoke/setup requests; full workbook run is a separate report |
-| FR-05/FR-14 Postman coverage | Dedicated FR-05 search and FR-14 category/authentication folders added. The checked-in collection does not store admin credentials; the workbook run used a temporary isolated setup |
+| Postman coverage | One request per workbook case in folders `01`–`03` of the committed collection; admin credentials come from the private environment only |
 | FR-05/FR-14 per-feature screenshots | PENDING_HUMAN; Newman HTML/logs are saved, but these are not screenshots |
 | Postman Desktop Console screenshot | PENDING_HUMAN; imported script is visible in Desktop, but the Console screenshot could not be captured/saved through Computer Use |
 | GitHub Actions CI/CD evidence | Still absent; hosted pass/fail runs and screenshots remain outstanding |
@@ -535,3 +538,30 @@ The tool name is recorded as **Copilot SDK in VS Code**, matching the assistant 
 | Final workbook status | FR-05: 33 PASS / 0 FAIL / 7 BLOCKED; FR-07: 12 PASS / 5 FAIL / 28 BLOCKED; FR-14: 23 PASS / 10 FAIL / 7 BLOCKED. Total: 68 PASS / 15 FAIL / 42 BLOCKED / 0 NOT RUN. |
 | Interpretation | The 11 failed Newman assertions and 15 workbook `FAIL` statuses are different measures: workbook totals also retain earlier recorded results. The 42 `BLOCKED` cases were attempted but lack a clear oracle in the available requirements. |
 | Remaining evidence | Genuine FR-05/FR-14 screenshots, the Postman Desktop Console screenshot, and GitHub Actions evidence remain PENDING_HUMAN. Local Newman reports are not CI evidence. |
+| Status after review | **Superseded.** A later check (Section 11) found that the temporary collection used for this run was never committed, so the run could not be reproduced from the repository, and that several `BLOCKED` cases hid real defects (for example the HTTP 500 SQL error in STU_FR05_003). The `HW06_Workbook_All_Test_Cases_20261203.*` reports were removed; Git history keeps them. |
+
+## 11. Supplemental Interactions — Gap Review, Verification, and Re-execution (Claude Code)
+
+| Field | Record |
+|---|---|
+| AI tool | Claude Code, model Claude Opus 5.5, in the Claude desktop app (Code tab) |
+| Date / time | 2026-12-03; exact times not captured |
+
+### 11.1 Interaction log
+
+| # | Student prompt (verbatim) | AI output |
+|---|---|---|
+| 1 | “đọc dùm tôi pj và đợi lệnh tiếp theo” | Read-only summary of the repository: selected APIs, artifacts, execution counts, missing items; flagged the stray committed file whose name is `_20261203.json` followed by a space and a backtick. |
+| 2 | “đọc file bài tập sau và bạn xem tui còn thiếu những gì” (with the assignment PDF) | Gap list against the PDF: no passing/failing GitHub Actions runs (all runs stopped at the `BASE_URL` check), no GitHub Issues, no self-drawn diagram, no Console screenshot, no README self-assessment/test summary, no PDFs; weaker items: few executed cases, no schema assertions, INCOMPLETE cases not corrected, few Postman features, AI-audit prompts/times incomplete. |
+| 3 | “bạn có thể chụp ảnh evidence được ko” | Explained which screenshots could be captured from real runs and recommended that the student capture the X-Student-Id Console screenshot personally; the diagram must be self-drawn. No screenshot was taken. |
+| 4 | “kiểm tra dùm tôi” (with a pasted summary of the Section 10 run) | Verified the counts against the workbook and reports (they matched; host `localhost:3301`; no secrets). Found: the executed collection was not in the repository; STU_FR05_003 returned HTTP 500 `SQLITE_ERROR` (SEC-05) but was `BLOCKED`; TC_FR05_AI_032 created a product without a JWT but was `BLOCKED`; `BLOCKED` was used for executed cases; report §7 omitted these bugs; the log was UTF-16. Confirmed the causes in `eshop-sut/backend/server.js`. |
+| 5 | “Sửa hết đi” | Rebuilt the collection, corrected oracles, re-ran Newman, updated workbook and documents (11.2). |
+
+### 11.2 Work performed in interaction 5
+
+- **Oracle correction (audit).** Every INCOMPLETE / previously `BLOCKED` case received an explicit expected result derived from the API spec, SRS, SEC requirements or RFC 9110 (table in `docs/report.md` §4). The original AI design note is kept in the workbook below the new oracle. These oracle choices are AI-proposed and need the student's review.
+- **Collection rebuild.** `postman/HW06_Collection.json` keeps `00 - Smoke Tests` (plus a new admin login that reads `adminEmail`/`adminPassword` from the private environment) and replaces the old folders with `01`–`03`: one request per workbook case (40/45/40), with JSON Schema checks, follow-up state checks via `pm.sendRequest`, a fresh user per FR-07 case, and disposable categories per FR-14 write case. The collection was generated with a helper script kept outside the repository; the committed JSON is self-contained.
+- **Execution.** Newman 6.2.3 against an isolated copy of the EShop backend with a fresh database at `http://localhost:3301`: 130 collection requests, 291 assertions, 64 failed; 125 cases → 78 PASS / 47 FAIL. Reports: `reports/newman/HW06_Full_Collection_20261203.html` (sensitive data skipped), sanitized `.json`, UTF-8 `.log`. A scan found no password, JWT or signing key in the reports.
+- **Workbook.** Expected Status, Expected Response (oracle), Actual Status, Actual Result, Execution, Evidence and Notes updated for all 125 cases from the run; Summary sheet bug counts filled (2/5/5) and the stray `160` cell cleared.
+- **Bugs.** `docs/BUG_REPORTS.md` with 12 bugs (BUG-01 … BUG-12), each confirmed in the run and in the SUT source; report §6–§8 and §11 updated.
+- **Not done by AI:** GitHub Issues, screenshots, GitHub Actions runs, the self-drawn diagram, and the final AI Critique wording remain the student's tasks.

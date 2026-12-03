@@ -16,14 +16,37 @@ This repository contains the HW06 API-testing deliverables in progress. It is **
 
 **Important:** Confirm that no other member of your group selected the same three APIs. The assignment requires one feature from each of Pools A, B, and C. Do not assume endpoint paths, response fields, status codes, or undocumented business rules; derive them from the SUT specification and actual behavior.
 
+## Test summary
+
+Source: `reports/newman/HW06_Full_Collection_20261203.html` (Newman 6.2.3, isolated local SUT at `http://localhost:3301`) and `test-cases/HW06_Test_Cases.xlsx`.
+
+| API | AI-generated | Student-added | Total | Executed | Passed | Failed | Bugs |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| FR-05 `GET /api/products` | 35 | 5 | 40 | 40 | 36 | 4 | 2 |
+| FR-07 `GET/POST /api/cart` | 35 | 10 | 45 | 45 | 19 | 26 | 5 |
+| FR-14 `/api/categories` | 35 | 5 | 40 | 40 | 23 | 17 | 5 |
+| **Total (3 APIs)** | **105** | **20** | **125** | **125** | **78** | **47** | **12** |
+
+FR-07 student-added cases: 5 earlier manual cases plus 5 extension cases. Bug details: `docs/BUG_REPORTS.md` (GitHub Issues still to be created).
+
+## Self-assessment
+
+| No. | Criteria | Grade | Self-assessed grade |
+|---|---|---:|---:|
+| 1 | API 1 (FR-05) — full pipeline (generate + audit + extend + execute + bugs) | 30 | _student to fill_ |
+| 2 | API 2 (FR-07) — full pipeline | 30 | _student to fill_ |
+| 3 | API 3 (FR-14) — full pipeline | 30 | _student to fill_ |
+| 4 | Agent Skills (AI-driven test generator) | 10 | _student to fill_ |
+| | **Total** | **100** | _student to fill_ |
+
 ## Suggested workflow
 
 1. Confirm that no other group selected the same three APIs.
 2. The workbook contains at least 35 AI candidate cases and five original-case proposals per API; FR-07 has five additional extension cases.
 3. Proposed case verdicts and rationales are recorded in the workbook; the student accepted them as a batch KEEP decision on 2026-12-03.
-4. Execute the approved cases with Postman/Newman and keep every actual result/evidence genuine.
-5. Confirm reproducible bugs against requirements before creating GitHub Issues.
-6. Configure a reachable `BASE_URL` and run the GitHub Actions pass/fail demonstrations.
+4. Done: all 125 cases are executed from the committed collection (78 PASS / 47 FAIL); review the corrected oracles in `docs/report.md` §4.
+5. Create GitHub Issues for BUG-01 … BUG-12 (`docs/BUG_REPORTS.md`) with a screenshot each.
+6. Configure `BASE_URL`, `STUDENT_ID`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` and run the GitHub Actions pass/fail demonstrations.
 7. Draw the Agent Skill diagram yourself; the supplied pseudocode is a design aid only.
 8. Complete the student identity/repository fields, review the AI Critique draft, update commit/run links, and prepare the final submission ZIP.
 

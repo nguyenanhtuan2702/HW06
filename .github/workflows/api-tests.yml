@@ -32,11 +32,13 @@ jobs:
         env:
           BASE_URL: ${{ vars.BASE_URL }}
           STUDENT_ID: ${{ vars.STUDENT_ID }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
         run: |
           mkdir -p reports/newman
           newman run postman/HW06_Collection.json \
             --env-var "baseUrl=${BASE_URL}" \
-            --env-var "studentId=${STUDENT_ID}" \
+            --env-var "studentId=${STUDENT_ID}"             --env-var "adminEmail=${ADMIN_EMAIL}"             --env-var "adminPassword=${ADMIN_PASSWORD}" \
             --reporters cli,htmlextra \
             --reporter-htmlextra-export reports/newman/newman-report.html \
             --reporter-htmlextra-skipSensitiveData \
