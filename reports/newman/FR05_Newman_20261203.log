@@ -1,0 +1,41 @@
+(node:7912) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+HW06 - API Testing
+
+□ 01 - FR05 Product Search Tests
+└ FR05 - Search by an existing exact product name
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://127.0.0.1:3301/api/products?search=iPhone 15 Pro Max [200 OK, 453B, 21ms]
+  √  FR05 search response is JSON
+  √  FR05 search returns an array with the matching product
+
+└ FR05 - Search with a keyword that has no matches
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://127.0.0.1:3301/api/products?search=__HW06_NO_MATCH_23120184__ [200 OK, 267B, 9ms]
+  √  FR05 no-match search returns an empty array
+
+┌─────────────────────────┬──────────────────┬─────────────────┐
+│                         │         executed │          failed │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              iterations │                1 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│                requests │                2 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│            test-scripts │                2 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│      prerequest-scripts │                2 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              assertions │                3 │               0 │
+├─────────────────────────┴──────────────────┴─────────────────┤
+│ total run duration: 213ms                                    │
+├──────────────────────────────────────────────────────────────┤
+│ total data received: 187B (approx)                           │
+├──────────────────────────────────────────────────────────────┤
+│ average response time: 15ms [min: 9ms, max: 21ms, s.d.: 6ms] │
+└──────────────────────────────────────────────────────────────┘

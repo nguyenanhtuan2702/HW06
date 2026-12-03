@@ -1,0 +1,134 @@
+(node:24348) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+HW06 - API Testing
+
+□ 00 - Smoke Tests
+└ FR05 - GET Products
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://127.0.0.1:3301/api/products [200 OK, 1.24kB, 30ms]
+  √  GET Products - Status 200
+  √  GET Products - Response is an array
+
+└ FR14 - GET Categories
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://127.0.0.1:3301/api/categories [200 OK, 358B, 7ms]
+  √  GET Categories - Status 200
+  √  GET Categories - Valid JSON
+
+└ AUTH - POST Login User
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/login [200 OK, 635B, 52ms]
+  √  Login returns 200 OK
+  √  Login returns JWT token
+
+└ FR07 - GET Cart
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://127.0.0.1:3301/api/cart [200 OK, 267B, 9ms]
+  √  GET Cart - Status 200
+  √  GET Cart - Response is an array
+
+□ 02 - FR14 Category Tests
+└ FR14 - GET categories returns a list
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://127.0.0.1:3301/api/categories [200 OK, 358B, 5ms]
+  √  FR14 category listing returns an array
+
+└ FR14 - POST category without JWT is rejected
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/categories [401 Unauthorized, 301B, 8ms]
+  √  FR14 category creation without JWT returns 401
+
+└ FR14 - PUT category without JWT is rejected
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  PUT http://127.0.0.1:3301/api/categories/2147483647 [401 Unauthorized, 301B, 6ms]
+  √  FR14 category update without JWT returns 401
+
+└ FR14 - DELETE category without JWT is rejected
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  DELETE http://127.0.0.1:3301/api/categories/2147483647 [401 Unauthorized, 301B, 5ms]
+  √  FR14 category deletion without JWT returns 401
+
+└ FR14 - POST category with malformed JWT is rejected
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://127.0.0.1:3301/api/categories [403 Forbidden, 295B, 5ms]
+  √  FR14 category creation with malformed JWT returns 403
+
+└ FR14 - PUT category with malformed JWT is rejected
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  PUT http://127.0.0.1:3301/api/categories/2147483647 [403 Forbidden, 295B, 6ms]
+  √  FR14 category update with malformed JWT returns 403
+
+└ FR14 - DELETE category with malformed JWT is rejected
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  DELETE http://127.0.0.1:3301/api/categories/2147483647 [403 Forbidden, 295B, 5ms]
+  √  FR14 category deletion with malformed JWT returns 403
+
+└ FR14 - PUT requires an admin JWT
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  PUT http://127.0.0.1:3301/api/categories/2147483647 [200 OK, 297B, 10ms]
+  1. FR14 category update with a regular-user JWT is forbidden
+
+└ FR14 - DELETE requires an admin JWT
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  DELETE http://127.0.0.1:3301/api/categories/2147483647 [200 OK, 297B, 7ms]
+  2. FR14 category deletion with a regular-user JWT is forbidden
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               13 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               13 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │               13 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               17 │                2 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 1179ms                                    │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 1.71kB (approx)                          │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 11ms [min: 5ms, max: 52ms, s.d.: 13ms] │
+└───────────────────────────────────────────────────────────────┘
+
+[31m  # [39m[31m failure        [39m[31m detail                                                                  [39m
+[90m    [39m[90m                [39m[90m                                                                         [39m
+ 1.  AssertionError  FR14 category update with a regular-user JWT is forbidden
+                     expected response to have status code 403 but got 200
+                     at assertion:0 in test-script
+                     inside "02 - FR14 Category Tests / FR14 - PUT requires an admin JWT"
+[90m    [39m[90m                [39m[90m                                                                         [39m
+ 2.  AssertionError  FR14 category deletion with a regular-user JWT is forbidden
+                     expected response to have status code 403 but got 200
+                     at assertion:0 in test-script
+                     inside "02 - FR14 Category Tests / FR14 - DELETE requires an admin JWT"

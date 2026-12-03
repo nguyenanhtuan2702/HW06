@@ -1,0 +1,242 @@
+{
+  "generatedBy": "Newman JSON reporter; sensitive request, response, and environment data omitted",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 14,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 28,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 14,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 14,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 14,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 21,
+      "pending": 0,
+      "failed": 1
+    },
+    "testScripts": {
+      "total": 14,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 14,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "executions": [
+    {
+      "request": "FR05 - GET Products",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "GET Products - Status 200",
+          "passed": true
+        },
+        {
+          "name": "GET Products - Response is an array",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR14 - GET Categories",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "GET Categories - Status 200",
+          "passed": true
+        },
+        {
+          "name": "GET Categories - Valid JSON",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "AUTH - POST Login User",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "Login returns 200 OK",
+          "passed": true
+        },
+        {
+          "name": "Login returns JWT token",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR07 - GET Cart",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "GET Cart - Status 200",
+          "passed": true
+        },
+        {
+          "name": "GET Cart - Response is an array",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR07 - POST Add to Cart",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "POST Add to Cart - Status 200",
+          "passed": true
+        },
+        {
+          "name": "POST Add to Cart - Success message",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR07 - POST Add to Cart - Quantity Zero",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "Quantity Zero - Response is valid JSON",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR07 - POST Add to Cart - Negative Quantity",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "Negative Quantity - Response is valid JSON",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR07 - POST Add to Cart - Missing Product ID",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "Missing Product ID - Response is valid JSON",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR07 - POST Add to Cart - Missing Quantity",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "Missing Quantity - Response is valid JSON",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR07 - POST Add to Cart - No JWT",
+      "statusCode": 401,
+      "status": "Unauthorized",
+      "assertions": [
+        {
+          "name": "No JWT - Request is rejected",
+          "passed": true
+        },
+        {
+          "name": "No JWT - Response is valid JSON",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "AUTH - Login for State Transition",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "Login successful and token saved",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR07 - POST Duplicate Product - Step 1",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "Duplicate Step 1 - Successful response",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR07 - POST Duplicate Product - Step 2",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "Duplicate Step 2 - Successful response",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR07 - GET Cart - Verify Duplicate-1",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "GET Cart - Response is an array",
+          "passed": true
+        },
+        {
+          "name": "Same product appears once with quantity 3",
+          "passed": false,
+          "failure": "expected [ { id: 2, …(3) }, { id: 2, …(3) } ] to have a length of 1 but got 2"
+        }
+      ]
+    }
+  ],
+  "failedAssertions": [
+    {
+      "request": "FR07 - GET Cart - Verify Duplicate-1",
+      "assertion": "Same product appears once with quantity 3",
+      "failure": "expected [ { id: 2, …(3) }, { id: 2, …(3) } ] to have a length of 1 but got 2"
+    }
+  ]
+}

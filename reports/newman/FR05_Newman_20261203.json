@@ -1,0 +1,79 @@
+{
+  "generatedBy": "Newman JSON reporter; sensitive request, response, and environment data omitted",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 2,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 4,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 2,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 2,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 2,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 3,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 2,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 2,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "executions": [
+    {
+      "request": "FR05 - Search by an existing exact product name",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "FR05 search response is JSON",
+          "passed": true
+        },
+        {
+          "name": "FR05 search returns an array with the matching product",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR05 - Search with a keyword that has no matches",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "FR05 no-match search returns an empty array",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "failedAssertions": []
+}

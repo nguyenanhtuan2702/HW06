@@ -1,0 +1,225 @@
+{
+  "generatedBy": "Newman JSON reporter; sensitive request, response, and environment data omitted",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 13,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 26,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 13,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 13,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 13,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 17,
+      "pending": 0,
+      "failed": 2
+    },
+    "testScripts": {
+      "total": 13,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 13,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "executions": [
+    {
+      "request": "FR05 - GET Products",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "GET Products - Status 200",
+          "passed": true
+        },
+        {
+          "name": "GET Products - Response is an array",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR14 - GET Categories",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "GET Categories - Status 200",
+          "passed": true
+        },
+        {
+          "name": "GET Categories - Valid JSON",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "AUTH - POST Login User",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "Login returns 200 OK",
+          "passed": true
+        },
+        {
+          "name": "Login returns JWT token",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR07 - GET Cart",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "GET Cart - Status 200",
+          "passed": true
+        },
+        {
+          "name": "GET Cart - Response is an array",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR14 - GET categories returns a list",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "FR14 category listing returns an array",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR14 - POST category without JWT is rejected",
+      "statusCode": 401,
+      "status": "Unauthorized",
+      "assertions": [
+        {
+          "name": "FR14 category creation without JWT returns 401",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR14 - PUT category without JWT is rejected",
+      "statusCode": 401,
+      "status": "Unauthorized",
+      "assertions": [
+        {
+          "name": "FR14 category update without JWT returns 401",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR14 - DELETE category without JWT is rejected",
+      "statusCode": 401,
+      "status": "Unauthorized",
+      "assertions": [
+        {
+          "name": "FR14 category deletion without JWT returns 401",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR14 - POST category with malformed JWT is rejected",
+      "statusCode": 403,
+      "status": "Forbidden",
+      "assertions": [
+        {
+          "name": "FR14 category creation with malformed JWT returns 403",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR14 - PUT category with malformed JWT is rejected",
+      "statusCode": 403,
+      "status": "Forbidden",
+      "assertions": [
+        {
+          "name": "FR14 category update with malformed JWT returns 403",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR14 - DELETE category with malformed JWT is rejected",
+      "statusCode": 403,
+      "status": "Forbidden",
+      "assertions": [
+        {
+          "name": "FR14 category deletion with malformed JWT returns 403",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "request": "FR14 - PUT requires an admin JWT",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "FR14 category update with a regular-user JWT is forbidden",
+          "passed": false,
+          "failure": "expected response to have status code 403 but got 200"
+        }
+      ]
+    },
+    {
+      "request": "FR14 - DELETE requires an admin JWT",
+      "statusCode": 200,
+      "status": "OK",
+      "assertions": [
+        {
+          "name": "FR14 category deletion with a regular-user JWT is forbidden",
+          "passed": false,
+          "failure": "expected response to have status code 403 but got 200"
+        }
+      ]
+    }
+  ],
+  "failedAssertions": [
+    {
+      "request": "FR14 - PUT requires an admin JWT",
+      "assertion": "FR14 category update with a regular-user JWT is forbidden",
+      "failure": "expected response to have status code 403 but got 200"
+    },
+    {
+      "request": "FR14 - DELETE requires an admin JWT",
+      "assertion": "FR14 category deletion with a regular-user JWT is forbidden",
+      "failure": "expected response to have status code 403 but got 200"
+    }
+  ]
+}
