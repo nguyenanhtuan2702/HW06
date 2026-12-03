@@ -1,0 +1,844 @@
+newman	Run API regression collection	﻿2026-12-03T15:24:24.4673059Z ##[group]Run mkdir -p reports/newman
+^[[36;1mmkdir -p reports/newman^[[0m
+^[[36;1mnewman run postman/HW06_CI_Regression.json \^[[0m
+^[[36;1m  --env-var "baseUrl=${BASE_URL}" \^[[0m
+^[[36;1m  --env-var "studentId=${STUDENT_ID}" \^[[0m
+^[[36;1m  --env-var "adminEmail=${ADMIN_EMAIL}" \^[[0m
+^[[36;1m  --env-var "adminPassword=${ADMIN_PASSWORD}" \^[[0m
+^[[36;1m  --reporters cli,htmlextra \^[[0m
+^[[36;1m  --reporter-htmlextra-export reports/newman/newman-report.html \^[[0m
+^[[36;1m  --reporter-htmlextra-skipSensitiveData \^[[0m
+^[[36;1m  --reporter-htmlextra-logs^[[0m
+shell: /usr/bin/bash -e {0}
+env:
+  SUT_REPOSITORY: ttbhanh/eshop-sut
+  SUT_REF: 85af3ba875c88283615e22cb108f13e2fccaf0e9
+  BASE_URL: http://localhost:3000
+  STUDENT_ID: 23120184
+  ADMIN_EMAIL: ***
+  ADMIN_PASSWORD: ***
+##[endgroup]
+newman
+
+HW06 - CI Regression
+
+❏ 00 - Smoke Tests
+↳ FR05 - GET Products
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 18ms]
+  ✓  GET Products - Status 200
+  ✓  GET Products - Response is an array
+
+↳ FR14 - GET Categories
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/categories [200 OK, 358B, 3ms]
+  ✓  GET Categories - Status 200
+  ✓  GET Categories - Valid JSON
+
+↳ AUTH - POST Login User
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 11ms]
+  ✓  Login returns 200 OK
+  ✓  Login returns JWT token
+
+↳ AUTH - POST Login Admin
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  │ `Using "CryptoJS" is deprecated. Use "require('crypto-
+  │ js')" instead.`
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 4ms]
+  ✓  Admin login returns 200 OK
+  ✓  Admin login returns a JWT with role admin
+
+↳ FR07 - GET Cart
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/cart [200 OK, 267B, 3ms]
+  ✓  GET Cart - Status 200
+  ✓  GET Cart - Response is an array
+
+❏ 01 - FR05 Product Listing & Search (workbook cases)
+↳ TC_FR05_AI_001 | GET all products without a search filter
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 2ms]
+  ✓  TC_FR05_AI_001: HTTP 200
+  ✓  TC_FR05_AI_001: response matches product-list schema
+  ✓  TC_FR05_AI_001: seeded catalog is listed
+
+↳ TC_FR05_AI_002 | Search by an existing exact product name
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=iPhone%2015%20Pro%20Max [200 OK, 453B, 3ms]
+  ✓  TC_FR05_AI_002: HTTP 200
+  ✓  TC_FR05_AI_002: response matches product-list schema
+  ✓  TC_FR05_AI_002: exact product is returned
+
+↳ TC_FR05_AI_003 | Search by a distinctive substring
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=iPhone [200 OK, 453B, 3ms]
+  ✓  TC_FR05_AI_003: HTTP 200
+  ✓  TC_FR05_AI_003: response matches product-list schema
+  ✓  TC_FR05_AI_003: at least one product is returned
+  ✓  TC_FR05_AI_003: every returned name contains "iPhone" (case-insensitive)
+
+↳ TC_FR05_AI_004 | Search with a keyword known not to occur
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=NO_MATCH_HW06_23120184 [200 OK, 267B, 3ms]
+  ✓  TC_FR05_AI_004: HTTP 200
+  ✓  TC_FR05_AI_004: response matches product-list schema
+  ✓  TC_FR05_AI_004: no product is returned
+
+↳ TC_FR05_AI_005 | Search using lowercase spelling
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=iphone [200 OK, 453B, 2ms]
+  ✓  TC_FR05_AI_005: HTTP 200
+  ✓  TC_FR05_AI_005: response matches product-list schema
+  ✓  TC_FR05_AI_005: every returned name contains "iphone" (case-insensitive)
+
+↳ TC_FR05_AI_006 | Search using uppercase spelling
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=IPHONE [200 OK, 453B, 2ms]
+  ✓  TC_FR05_AI_006: HTTP 200
+  ✓  TC_FR05_AI_006: response matches product-list schema
+  ✓  TC_FR05_AI_006: every returned name contains "iphone" (case-insensitive)
+
+↳ TC_FR05_AI_007 | Search using mixed-case spelling
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=iPhOnE [200 OK, 453B, 2ms]
+  ✓  TC_FR05_AI_007: HTTP 200
+  ✓  TC_FR05_AI_007: response matches product-list schema
+  ✓  TC_FR05_AI_007: every returned name contains "iphone" (case-insensitive)
+
+↳ TC_FR05_AI_008 | Search with leading whitespace
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=%20iPhone [200 OK, 267B, 3ms]
+  ✓  TC_FR05_AI_008: HTTP 200
+  ✓  TC_FR05_AI_008: response matches product-list schema
+  ✓  TC_FR05_AI_008: every returned name contains " iPhone" (case-insensitive)
+
+↳ TC_FR05_AI_009 | Search with trailing whitespace
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=iPhone%20 [200 OK, 453B, 3ms]
+  ✓  TC_FR05_AI_009: HTTP 200
+  ✓  TC_FR05_AI_009: response matches product-list schema
+  ✓  TC_FR05_AI_009: every returned name contains "iPhone " (case-insensitive)
+
+↳ TC_FR05_AI_010 | Search with internal whitespace
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=Galaxy%20S24 [200 OK, 480B, 2ms]
+  ✓  TC_FR05_AI_010: HTTP 200
+  ✓  TC_FR05_AI_010: response matches product-list schema
+  ✓  TC_FR05_AI_010: at least one product is returned
+  ✓  TC_FR05_AI_010: every returned name contains "Galaxy S24" (case-insensitive)
+
+↳ TC_FR05_AI_011 | Search with URL-encoded accented text
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=C%C3%A0%20ph%C3%AA [200 OK, 267B, 4ms]
+  ✓  TC_FR05_AI_011: HTTP 200
+  ✓  TC_FR05_AI_011: response matches product-list schema
+  ✓  TC_FR05_AI_011: every returned name contains "cà phê" (case-insensitive)
+
+↳ TC_FR05_AI_012 | Search with punctuation in keyword
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=Phone-15 [200 OK, 267B, 3ms]
+  ✓  TC_FR05_AI_012: HTTP 200
+  ✓  TC_FR05_AI_012: response matches product-list schema
+  ✓  TC_FR05_AI_012: every returned name contains "phone-15" (case-insensitive)
+
+↳ TC_FR05_AI_013 | Search with a numeric keyword
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=15 [200 OK, 453B, 2ms]
+  ✓  TC_FR05_AI_013: HTTP 200
+  ✓  TC_FR05_AI_013: response matches product-list schema
+  ✓  TC_FR05_AI_013: every returned name contains "15" (case-insensitive)
+
+↳ TC_FR05_AI_014 | Search with an empty value
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search= [200 OK, 1.24kB, 2ms]
+  ✓  TC_FR05_AI_014: HTTP 200
+  ✓  TC_FR05_AI_014: response matches product-list schema
+  ✓  TC_FR05_AI_014: empty keyword behaves like the full listing
+
+↳ TC_FR05_AI_015 | Search with literal null text
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=null [200 OK, 267B, 2ms]
+  ✓  TC_FR05_AI_015: HTTP 200
+  ✓  TC_FR05_AI_015: response matches product-list schema
+  ✓  TC_FR05_AI_015: no product is returned
+
+↳ TC_FR05_AI_016 | Search with an HTML-like harmless marker
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=%3Cb%3Eoffer%3C%2Fb%3E [200 OK, 267B, 2ms]
+  ✓  TC_FR05_AI_016: HTTP 200
+  ✓  TC_FR05_AI_016: response matches product-list schema
+  ✓  TC_FR05_AI_016: no product is returned
+  ✓  TC_FR05_AI_016: response is JSON, not HTML
+
+↳ TC_FR05_AI_019 | Search with encoded ampersand
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=phone%26case [200 OK, 267B, 2ms]
+  ✓  TC_FR05_AI_019: HTTP 200
+  ✓  TC_FR05_AI_019: response matches product-list schema
+  ✓  TC_FR05_AI_019: no product is returned
+
+↳ TC_FR05_AI_020 | Search with slash and backslash
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=%2F%5C [200 OK, 267B, 2ms]
+  ✓  TC_FR05_AI_020: HTTP 200
+  ✓  TC_FR05_AI_020: response matches product-list schema
+  ✓  TC_FR05_AI_020: no product is returned
+
+↳ TC_FR05_AI_021 | Search with a long keyword (256 chars)
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA [200 OK, 267B, 2ms]
+  ✓  TC_FR05_AI_021: HTTP 200
+  ✓  TC_FR05_AI_021: response matches product-list schema
+  ✓  TC_FR05_AI_021: no product is returned
+
+↳ TC_FR05_AI_022 | Search with repeated search parameters
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=phone&search=case [200 OK, 267B, 2ms]
+  ✓  TC_FR05_AI_022: repeated parameter does not cause a server error
+
+↳ TC_FR05_AI_023 | Search with an array-style parameter
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search%5B%5D=phone [200 OK, 1.24kB, 2ms]
+  ✓  TC_FR05_AI_023: unsupported parameter shape does not cause a server error
+
+↳ TC_FR05_AI_024 | Search with unrelated extra query parameter
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=phone&sort=price [200 OK, 453B, 2ms]
+  ✓  TC_FR05_AI_024: HTTP 200
+  ✓  TC_FR05_AI_024: response matches product-list schema
+  ✓  TC_FR05_AI_024: every returned name contains "phone" (case-insensitive)
+
+↳ TC_FR05_AI_025 | Repeat identical search and compare IDs
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=phone [200 OK, 453B, 2ms]
+  ✓  TC_FR05_AI_025: HTTP 200
+  ✓  TC_FR05_AI_025: response matches product-list schema
+  GET http://localhost:3000/api/products?search=phone [200 OK, 453B, 2ms]
+  ✓  TC_FR05_AI_025: identical search returns identical IDs
+
+↳ TC_FR05_AI_026 | Compare search result IDs with full listing
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=iPhone [200 OK, 453B, 1ms]
+  ✓  TC_FR05_AI_026: HTTP 200
+  ✓  TC_FR05_AI_026: response matches product-list schema
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 2ms]
+  ✓  TC_FR05_AI_026: every search result exists in the full listing
+
+↳ TC_FR05_AI_027 | Send request with Accept: application/json
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 2ms]
+  ✓  TC_FR05_AI_027: HTTP 200
+  ✓  TC_FR05_AI_027: response matches product-list schema
+
+↳ TC_FR05_AI_028 | Send request without an Accept header
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 2ms]
+  ✓  TC_FR05_AI_028: HTTP 200
+  ✓  TC_FR05_AI_028: response matches product-list schema
+
+↳ TC_FR05_AI_029 | Send request with an unsupported Accept type
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 2ms]
+  ✓  TC_FR05_AI_029: unsupported Accept does not cause a server error
+
+↳ TC_FR05_AI_030 | Send GET to trailing-slash path
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products/ [200 OK, 1.24kB, 2ms]
+  ✓  TC_FR05_AI_030: HTTP 200
+  ✓  TC_FR05_AI_030: response matches product-list schema
+
+↳ TC_FR05_AI_031 | Send HEAD to products listing
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  HEAD http://localhost:3000/api/products [200 OK, 269B, 1ms]
+  ✓  TC_FR05_AI_031: HTTP 200
+  ✓  TC_FR05_AI_031: HEAD response has no body (RFC 9110)
+
+↳ TC_FR05_AI_033 | Verify listing request does not alter product count
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 2ms]
+  ✓  TC_FR05_AI_033: HTTP 200
+  ✓  TC_FR05_AI_033: response matches product-list schema
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 1ms]
+  ✓  TC_FR05_AI_033: product count is unchanged by a read
+
+↳ TC_FR05_AI_034 | Search using percent-encoded plus sign
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=phone%2Bcase [200 OK, 267B, 1ms]
+  ✓  TC_FR05_AI_034: HTTP 200
+  ✓  TC_FR05_AI_034: response matches product-list schema
+  ✓  TC_FR05_AI_034: no product is returned
+
+↳ TC_FR05_AI_035 | Search using a Unicode emoji keyword
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=%F0%9F%9B%92 [200 OK, 267B, 2ms]
+  ✓  TC_FR05_AI_035: HTTP 200
+  ✓  TC_FR05_AI_035: response matches product-list schema
+  ✓  TC_FR05_AI_035: no product is returned
+
+↳ STU_FR05_001 | Cross-check search result names against requested substring
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=phone [200 OK, 453B, 2ms]
+  ✓  STU_FR05_001: HTTP 200
+  ✓  STU_FR05_001: response matches product-list schema
+  ✓  STU_FR05_001: at least one product is returned
+  ✓  STU_FR05_001: every returned name contains "phone" (case-insensitive)
+
+↳ STU_FR05_002 | Run a search before and after an unrelated query
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=phone [200 OK, 453B, 2ms]
+  ✓  STU_FR05_002: HTTP 200
+  ✓  STU_FR05_002: response matches product-list schema
+  GET http://localhost:3000/api/products?search=tablet [200 OK, 267B, 2ms]
+  GET http://localhost:3000/api/products?search=phone [200 OK, 453B, 3ms]
+  ✓  STU_FR05_002: result IDs are unchanged after an unrelated query
+
+↳ STU_FR05_004 | Compare encoded and literal Unicode search values
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=C%C3%A0%20ph%C3%AA [200 OK, 267B, 1ms]
+  ✓  STU_FR05_004: HTTP 200
+  ✓  STU_FR05_004: response matches product-list schema
+  GET http://localhost:3000/api/products?search=C%C3%A0%20ph%C3%AA [200 OK, 267B, 1ms]
+  ✓  STU_FR05_004: encoded and literal Unicode keywords return the same IDs
+
+↳ STU_FR05_005 | Verify unrelated products are absent from a distinctive match
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/products?search=Keychron [200 OK, 469B, 2ms]
+  ✓  STU_FR05_005: HTTP 200
+  ✓  STU_FR05_005: response matches product-list schema
+  ✓  STU_FR05_005: at least one product is returned
+  ✓  STU_FR05_005: every returned name contains "Keychron" (case-insensitive)
+
+❏ 02 - FR07 Shopping Cart (workbook cases)
+↳ TC_FR07_AI_001 | GET empty cart returns a valid JSON array
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 62ms]
+  POST http://localhost:3000/api/login [200 OK, 676B, 3ms]
+  GET http://localhost:3000/api/cart [200 OK, 267B, 2ms]
+  ✓  TC_FR07_AI_001: HTTP 200
+  ✓  TC_FR07_AI_001: new user has an empty array cart
+
+↳ TC_FR07_AI_002 | GET populated cart returns a valid JSON array
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 11ms]
+  POST http://localhost:3000/api/login [200 OK, 678B, 3ms]
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  GET http://localhost:3000/api/cart [200 OK, 334B, 1ms]
+  ✓  TC_FR07_AI_002: HTTP 200
+  ✓  TC_FR07_AI_002: cart is a non-empty array of objects
+
+↳ TC_FR07_AI_003 | GET cart item fields match the cart-item schema
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 3ms]
+  POST http://localhost:3000/api/login [200 OK, 678B, 3ms]
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  GET http://localhost:3000/api/cart [200 OK, 334B, 2ms]
+  ✓  TC_FR07_AI_003: HTTP 200
+  ✓  TC_FR07_AI_003: response matches cart-item schema (spec 4.2 body)
+
+↳ TC_FR07_AI_004 | POST successful add returns the observed message object
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 3ms]
+  POST http://localhost:3000/api/login [200 OK, 676B, 2ms]
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  ✓  TC_FR07_AI_004: HTTP 200
+  ✓  TC_FR07_AI_004: response is an object with a message string
+
+↳ TC_FR07_AI_005 | Add an existing product with quantity = 1
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 4ms]
+  POST http://localhost:3000/api/login [200 OK, 678B, 3ms]
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  ✓  TC_FR07_AI_005: HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 334B, 2ms]
+  ✓  TC_FR07_AI_005: cart holds product 1 with quantity 1
+
+↳ TC_FR07_AI_006 | Add an existing product with quantity greater than 1
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 3ms]
+  POST http://localhost:3000/api/login [200 OK, 678B, 3ms]
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  ✓  TC_FR07_AI_006: HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 334B, 3ms]
+  ✓  TC_FR07_AI_006: cart holds product 1 with quantity 5
+
+↳ TC_FR07_AI_007 | Add a different existing product to a cart
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 4ms]
+  POST http://localhost:3000/api/login [200 OK, 678B, 3ms]
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  ✓  TC_FR07_AI_007: HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 408B, 1ms]
+  ✓  TC_FR07_AI_007: cart contains both product 1 and product 2
+
+↳ TC_FR07_AI_008 | GET cart reflects a successful add operation
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 7ms]
+  POST http://localhost:3000/api/login [200 OK, 681B, 2ms]
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  GET http://localhost:3000/api/cart [200 OK, 334B, 2ms]
+  ✓  TC_FR07_AI_008: HTTP 200
+  ✓  TC_FR07_AI_008: added item is visible with the submitted quantity
+
+↳ TC_FR07_AI_009 | GET cart without Authorization header
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  POST http://localhost:3000/api/login [200 OK, 681B, 2ms]
+  GET http://localhost:3000/api/cart [401 Unauthorized, 301B, 2ms]
+  ✓  TC_FR07_AI_009: access denied (401/403)
+  ✓  TC_FR07_AI_009: no cart array is disclosed
+
+↳ TC_FR07_AI_011 | GET cart with invalid JWT
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  POST http://localhost:3000/api/login [200 OK, 681B, 2ms]
+  GET http://localhost:3000/api/cart [403 Forbidden, 295B, 2ms]
+  ✓  TC_FR07_AI_011: access denied (401/403)
+  ✓  TC_FR07_AI_011: no cart array is disclosed
+
+↳ TC_FR07_AI_012 | GET cart with expired JWT
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  POST http://localhost:3000/api/login [200 OK, 681B, 2ms]
+  GET http://localhost:3000/api/cart [403 Forbidden, 295B, 2ms]
+  ✓  TC_FR07_AI_012: access denied (401/403)
+  ✓  TC_FR07_AI_012: no cart array is disclosed
+
+↳ TC_FR07_AI_014 | POST add to cart with invalid JWT
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  POST http://localhost:3000/api/login [200 OK, 681B, 2ms]
+  POST http://localhost:3000/api/cart [403 Forbidden, 295B, 1ms]
+  ✓  TC_FR07_AI_014: access denied (401/403)
+  GET http://localhost:3000/api/cart [200 OK, 267B, 1ms]
+  ✓  TC_FR07_AI_014: owner cart is unchanged
+
+↳ TC_FR07_AI_015 | POST add to cart with expired JWT
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 9ms]
+  POST http://localhost:3000/api/login [200 OK, 681B, 2ms]
+  POST http://localhost:3000/api/cart [403 Forbidden, 295B, 2ms]
+  ✓  TC_FR07_AI_015: access denied (401/403)
+  GET http://localhost:3000/api/cart [200 OK, 267B, 1ms]
+  ✓  TC_FR07_AI_015: owner cart is unchanged
+
+↳ TC_FR07_AI_016 | GET cart returns only the authenticated user cart [2 users]
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  POST http://localhost:3000/api/login [200 OK, 681B, 3ms]
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  POST http://localhost:3000/api/login [200 OK, 682B, 2ms]
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  GET http://localhost:3000/api/cart [200 OK, 267B, 2ms]
+  ✓  TC_FR07_AI_016: HTTP 200
+  ✓  TC_FR07_AI_016: User B does not see User A cart rows (IDOR)
+
+↳ TC_FR07_AI_017 | POST by User B does not mutate User A cart [2 users]
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  POST http://localhost:3000/api/login [200 OK, 681B, 2ms]
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  POST http://localhost:3000/api/login [200 OK, 678B, 2ms]
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  ✓  TC_FR07_AI_017: HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 267B, 2ms]
+  ✓  TC_FR07_AI_017: User A cart is still empty after User B POST
+
+↳ TC_FR07_AI_027 | POST markup-like product name (API part of SEC-04)
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  POST http://localhost:3000/api/login [200 OK, 681B, 2ms]
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+  ✓  TC_FR07_AI_027: HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 335B, 2ms]
+  ✓  TC_FR07_AI_027: GET /api/cart is served as JSON so the marker is data, not HTML
+
+↳ TC_FR07_AI_035 | POST cart item with a very large positive quantity
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  POST http://localhost:3000/api/login [200 OK, 681B, 2ms]
+  POST http://localhost:3000/api/cart [200 OK, 294B, 1ms]
+  ✓  TC_FR07_AI_035: HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 338B, 1ms]
+  ✓  TC_FR07_AI_035: quantity 10000 is stored as an integer (no maximum is specified)
+
+↳ STU_FR07_002 | Client-supplied User ID / ownership spoofing [2 users]
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  POST http://localhost:3000/api/login [200 OK, 681B, 2ms]
+  POST http://localhost:3000/api/register [200 OK, 317B, 2ms]
+  POST http://localhost:3000/api/login [200 OK, 682B, 2ms]
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  ✓  STU_FR07_002: HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 267B, 1ms]
+  ✓  STU_FR07_002: User B cart is not changed by a userId field in User A body
+
+↳ STU_FR07_004 | Cart consistency after logout and re-login
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  POST http://localhost:3000/api/login [200 OK, 679B, 2ms]
+  POST http://localhost:3000/api/register [200 OK, 317B, 2ms]
+  POST http://localhost:3000/api/login [200 OK, 687B, 2ms]
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  POST http://localhost:3000/api/login [200 OK, 687B, 3ms]
+  GET http://localhost:3000/api/cart [200 OK, 334B, 2ms]
+  ✓  STU_FR07_004: HTTP 200
+  ✓  STU_FR07_004: the same user sees the item after re-login
+
+❏ 03 - FR14 Category Management (workbook cases)
+↳ TC_FR14_AI_001 | List categories using GET
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/categories [200 OK, 358B, 2ms]
+  ✓  TC_FR14_AI_001: HTTP 200
+  ✓  TC_FR14_AI_001: response matches category-list schema
+
+↳ TC_FR14_AI_002 | Verify category listing includes a known seeded category
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/categories [200 OK, 358B, 2ms]
+  ✓  TC_FR14_AI_002: HTTP 200
+  ✓  TC_FR14_AI_002: response matches category-list schema
+  ✓  TC_FR14_AI_002: seeded category "Laptop" is listed
+
+↳ TC_FR14_AI_003 | Repeat category listing and compare IDs
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/categories [200 OK, 358B, 1ms]
+  ✓  TC_FR14_AI_003: HTTP 200
+  ✓  TC_FR14_AI_003: response matches category-list schema
+  GET http://localhost:3000/api/categories [200 OK, 358B, 2ms]
+  ✓  TC_FR14_AI_003: IDs are identical across two reads
+
+↳ TC_FR14_AI_004 | Create category with admin JWT and a unique name
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/categories [200 OK, 304B, 5ms]
+  ✓  TC_FR14_AI_004: HTTP 200
+  ✓  TC_FR14_AI_004: response returns the new category id
+  GET http://localhost:3000/api/categories [200 OK, 391B, 1ms]
+  ✓  TC_FR14_AI_004: created category is listed
+
+↳ TC_FR14_AI_005 | Create category without Authorization header
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/categories [401 Unauthorized, 301B, 2ms]
+  ✓  TC_FR14_AI_005: access denied (401/403)
+
+↳ TC_FR14_AI_006 | Create category with malformed JWT
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/categories [403 Forbidden, 295B, 2ms]
+  ✓  TC_FR14_AI_006: access denied (401/403)
+
+↳ TC_FR14_AI_012 | Create category with numeric name
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/categories [200 OK, 304B, 3ms]
+  ✓  TC_FR14_AI_012: numeric name does not cause a server error
+  GET http://localhost:3000/api/categories [200 OK, 413B, 2ms]
+  ✓  TC_FR14_AI_012: the created category (if any) is listed with a string name
+
+↳ TC_FR14_AI_013 | Create category with duplicate existing name
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/categories [200 OK, 304B, 4ms]
+  POST http://localhost:3000/api/categories [200 OK, 304B, 4ms]
+  ✓  TC_FR14_AI_013: duplicate name does not cause a server error (uniqueness not required by FR-14)
+
+↳ TC_FR14_AI_014 | Create category with accented Unicode name
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/categories [200 OK, 304B, 20ms]
+  ✓  TC_FR14_AI_014: HTTP 200
+  GET http://localhost:3000/api/categories [200 OK, 513B, 2ms]
+  ✓  TC_FR14_AI_014: Unicode name is listed unchanged
+
+↳ TC_FR14_AI_015 | Create category with a long name (256 chars)
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/categories [200 OK, 304B, 4ms]
+  ✓  TC_FR14_AI_015: long name does not cause a server error (no maximum in FR-14)
+
+↳ TC_FR14_AI_016 | Read created category after POST
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/categories [200 OK, 305B, 5ms]
+  ✓  TC_FR14_AI_016: HTTP 200
+  ✓  TC_FR14_AI_016: response returns the new category id
+  GET http://localhost:3000/api/categories [200 OK, 829B, 2ms]
+  ✓  TC_FR14_AI_016: created category is listed
+
+↳ TC_FR14_AI_017 | Update category with admin JWT
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/categories [200 OK, 305B, 13ms]
+  PUT http://localhost:3000/api/categories/11 [200 OK, 297B, 4ms]
+  ✓  TC_FR14_AI_017: HTTP 200
+  GET http://localhost:3000/api/categories [200 OK, 865B, 3ms]
+  ✓  TC_FR14_AI_017: target category has the expected name
+
+↳ TC_FR14_AI_018 | Update category without Authorization header
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/categories [200 OK, 305B, 4ms]
+  PUT http://localhost:3000/api/categories/12 [401 Unauthorized, 301B, 1ms]
+  ✓  TC_FR14_AI_018: access denied (401/403)
+  GET http://localhost:3000/api/categories [200 OK, 908B, 1ms]
+  ✓  TC_FR14_AI_018: target category name is unchanged
+
+↳ TC_FR14_AI_020 | Update category with invalid token
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/categories [200 OK, 305B, 4ms]
+  PUT http://localhost:3000/api/categories/13 [403 Forbidden, 295B, 1ms]
+  ✓  TC_FR14_AI_020: access denied (401/403)
+  GET http://localhost:3000/api/categories [200 OK, 951B, 1ms]
+  ✓  TC_FR14_AI_020: target category name is unchanged
+
+↳ TC_FR14_AI_025 | Delete category without Authorization header
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/categories [200 OK, 305B, 4ms]
+  DELETE http://localhost:3000/api/categories/14 [401 Unauthorized, 301B, 1ms]
+  ✓  TC_FR14_AI_025: access denied (401/403)
+  GET http://localhost:3000/api/categories [200 OK, 993B, 1ms]
+  ✓  TC_FR14_AI_025: target category still exists
+
+↳ TC_FR14_AI_026 | Delete category with malformed token
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/categories [200 OK, 305B, 6ms]
+  DELETE http://localhost:3000/api/categories/15 [403 Forbidden, 295B, 2ms]
+  ✓  TC_FR14_AI_026: access denied (401/403)
+  GET http://localhost:3000/api/categories [200 OK, 1.03kB, 1ms]
+  ✓  TC_FR14_AI_026: target category still exists
+
+↳ TC_FR14_AI_028 | Delete a disposable category with admin JWT
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/categories [200 OK, 305B, 3ms]
+  DELETE http://localhost:3000/api/categories/16 [200 OK, 297B, 3ms]
+  ✓  TC_FR14_AI_028: HTTP 200
+
+↳ TC_FR14_AI_029 | Verify deletion using GET categories
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/categories [200 OK, 305B, 3ms]
+  DELETE http://localhost:3000/api/categories/17 [200 OK, 297B, 3ms]
+  GET http://localhost:3000/api/categories [200 OK, 1.03kB, 2ms]
+  ✓  TC_FR14_AI_029: HTTP 200
+  ✓  TC_FR14_AI_029: response matches category-list schema
+  ✓  TC_FR14_AI_029: category deleted in the pre-request is absent
+
+↳ TC_FR14_AI_034 | Send GET to category collection with trailing slash
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  GET http://localhost:3000/api/categories/ [200 OK, 1.03kB, 2ms]
+  ✓  TC_FR14_AI_034: HTTP 200
+  ✓  TC_FR14_AI_034: response matches category-list schema
+
+↳ TC_FR14_AI_035 | Attempt unsupported PATCH on category
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/categories [200 OK, 305B, 7ms]
+  PATCH http://localhost:3000/api/categories/18 [404 Not Found, 462B, 2ms]
+  ✓  TC_FR14_AI_035: unsupported PATCH is rejected with 4xx
+  GET http://localhost:3000/api/categories [200 OK, 1.09kB, 1ms]
+  ✓  TC_FR14_AI_035: target category name is unchanged
+
+↳ STU_FR14_003 | Update one category while checking a neighboring category
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/categories   POST http://localhost:3000/api/categories [200 OK, 305B, 6ms]
+[200 OK, 305B, 7ms]
+  PUT http://localhost:3000/api/categories/19 [200 OK, 297B, 3ms]
+  ✓  STU_FR14_003: HTTP 200
+  GET http://localhost:3000/api/categories [200 OK, 1.17kB, 2ms]
+  ✓  STU_FR14_003: only the target changed; neighbor keeps its name
+
+↳ STU_FR14_004 | Send conflicting body ID and path ID during update
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/categories   POST http://localhost:3000/api/categories [200 OK, 305B, 5ms]
+[200 OK, 305B, 6ms]
+  PUT http://localhost:3000/api/categories/21 [200 OK, 297B, 4ms]
+  ✓  STU_FR14_004: HTTP 200
+  GET http://localhost:3000/api/categories [200 OK, 1.25kB, 1ms]
+  ✓  STU_FR14_004: path ID is updated and body ID is untouched
+
+↳ STU_FR14_005 | Run create-read-delete lifecycle with a disposable category
+  ┌
+  │ 'X-Student-Id:', '23120184'
+  └
+  POST http://localhost:3000/api/categories [200 OK, 305B, 4ms]
+  ✓  STU_FR14_005: HTTP 200
+  GET http://localhost:3000/api/categories [200 OK, 1.29kB, 1ms]
+  ✓  STU_FR14_005: created category is visible
+  DELETE http://localhost:3000/api/categories/23 [200 OK, 297B, 6ms]
+  ✓  STU_FR14_005: admin delete succeeds
+  GET http://localhost:3000/api/categories [200 OK, 1.25kB, 1ms]
+  ✓  STU_FR14_005: category is gone after delete
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │             181 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              83 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │             121 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │             199 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 2.1s                                    │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 39.03kB (approx)                       │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 3ms [min: 1ms, max: 62ms, s.d.: 5ms] │
+└─────────────────────────────────────────────────────────────┘

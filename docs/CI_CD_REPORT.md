@@ -1,39 +1,72 @@
-# CI/CD Report — Current Status
+# CI/CD Report
 
-## 1. Pipeline Overview
+## 1. Pipeline overview
 
-- Platform: GitHub Actions
-- Workflow file: `.github/workflows/api-tests.yml`
-- Triggers: `push`, `pull_request`, and `workflow_dispatch`
-- Runner/runtime: GitHub-hosted Ubuntu; Node.js 20
-- Newman: installed globally with `newman-reporter-htmlextra` during the job
-- Collection: `postman/HW06_Collection.json`; request URLs use the collection `{{baseUrl}}` variable.
-- Inputs: repository variables `BASE_URL` and `STUDENT_ID`; the URL must be reachable from the GitHub-hosted runner.
+| Item | Value |
+|---|---|
+| Platform | GitHub Actions, repository https://github.com/nguyenanhtuan2702/HW06 |
+| Workflow file | `.github/workflows/api-tests.yml` (workflow name *HW06 API Tests*) |
+| Triggers | `push`, `pull_request`, `workflow_dispatch` |
+| Runner | `ubuntu-latest`, Node.js 20 |
+| SUT | `ttbhanh/eshop-sut` pinned to commit `85af3ba875c88283615e22cb108f13e2fccaf0e9`, started on the runner at `http://localhost:3000` (fresh seeded database on every run) |
+| Test runner | Newman with `cli` and `htmlextra` reporters |
+| Collection run by CI | `postman/HW06_CI_Regression.json` |
+| Inputs | Repository variable `STUDENT_ID`; repository secrets `ADMIN_EMAIL`, `ADMIN_PASSWORD` (seeded SUT admin account) |
+| Output | Artifact `newman-html-report` (`reports/newman/newman-report.html`, sensitive data skipped), uploaded even when tests fail |
 
-## 2. Pipeline Configuration
+## 2. Pipeline configuration
 
-The workflow runs Newman with CLI and HTML-extra reporters, supplies `baseUrl` and `studentId` as environment variables, omits sensitive request/response data from the HTML report, and includes collection console logs. It uploads `reports/newman/newman-report.html` even when the test step fails. The collection uses the `baseUrl` environment variable rather than hard-coding the local host.
+Steps of the `newman` job:
 
-**Important limitation:** the workflow does not start or deploy the SUT. `BASE_URL` must identify a running, network-accessible test instance. The local value `http://localhost:3000` only works when the SUT is running on the same machine as Newman; it will not refer to a developer's computer from a GitHub-hosted runner. Configure repository variables before expecting a successful hosted run. Do not place a JWT, password, or other credential in the collection or logs.
+1. **Checkout HW06 tests** — this repository.
+2. **Checkout EShop SUT** — the official SUT repository at the pinned commit, into `eshop-sut/`.
+3. **Setup Node.js** — Node 20.
+4. **Validate required configuration** — fails early if `STUDENT_ID`, `ADMIN_EMAIL` or `ADMIN_PASSWORD` is missing.
+5. **Install and start the SUT backend** — `npm ci`, start `node server.js` in the background, wait until `GET /api/categories` answers.
+6. **Install Newman and HTML reporter**.
+7. **Run API regression collection** — `newman run postman/HW06_CI_Regression.json` with `baseUrl`, `studentId`, `adminEmail`, `adminPassword` passed as `--env-var`. The collection-level pre-request script adds `X-Student-Id: 23120184` to every request, and the log shows it.
+8. **Upload Newman report** — always runs.
 
-## 3. Required Demonstration Runs
+Because the SUT runs on the runner itself, the Newman hostname is `localhost`, which the assignment accepts. No credential is stored in the repository: admin credentials are GitHub secrets, and the HTML report skips request/response data.
+
+### Regression suite
+
+The full collection `postman/HW06_Collection.json` has 125 cases. 47 of them fail because of 12 genuine SUT bugs (`docs/BUG_REPORTS.md`), so the full collection can never be green while the SUT is unchanged. The CI suite is therefore a **regression suite**: the smoke folder plus the 78 cases that passed in the reference run `reports/newman/HW06_Full_Collection_20261203.*`. It is generated, not hand-edited:
+
+```
+node scripts/build-ci-regression.js                    # regression suite
+node scripts/build-ci-regression.js --include <CaseID> # add a known-failing case on purpose
+```
+
+A green pipeline means that nothing that worked in the reference run has broken. The known-bug cases stay in the full collection, the workbook, and the bug reports.
+
+## 3. Demonstration runs
 
 ### Passing run
-- Commit SHA / link: **Not recorded**
-- Workflow run link: **Not recorded**
-- Expected result: all API test cases pass
-- Screenshot: **Not present** in `evidence/ci/pass/`
+
+| Item | Value |
+|---|---|
+| Sample commit | [`014312c`](https://github.com/nguyenanhtuan2702/HW06/commit/014312c0191be1f79daeefd3163f895eeab0c19f) — *CI: run SUT on the runner and execute the passing regression suite* |
+| Workflow run | [#13 (run 47138102110)](https://github.com/nguyenanhtuan2702/HW06/actions/runs/47138102110) — **Success** |
+| Newman result | 181 requests, 83 test scripts, **199 assertions, 0 failed** (smoke + 78 cases) |
+| Screenshots | `evidence/ci/pass/CI_Pass_Run_Summary.png`, `CI_Pass_Job_Steps.png`, `CI_Pass_Newman_Report_Summary.png` |
+| Raw evidence | `evidence/ci/pass/CI_Pass_Newman_Log.txt` (Newman step log from the run), `CI_Pass_Newman_Report.html` (the run's artifact) |
 
 ### Failing run
-- Commit SHA / link: **Not recorded**
-- Workflow run link: **Not recorded**
-- Which test was intentionally made to fail: **Not recorded**
-- Screenshot: **Not present** in `evidence/ci/fail/`
+
+| Item | Value |
+|---|---|
+| Sample commit | [`884ce8e`](https://github.com/nguyenanhtuan2702/HW06/commit/884ce8e40fe9cdb64022091b4c01406975812d65) — *CI demo: add one known-failing case to the regression suite* |
+| Change | The suite was regenerated with `--include TC_FR07_DUPLICATE_001`, which adds exactly one case. It is a known failure: BUG-03, adding the same product twice creates a second cart row. |
+| Workflow run | [#14 (run 47138317711)](https://github.com/nguyenanhtuan2702/HW06/actions/runs/47138317711) — **Failure** at *Run API regression collection* |
+| Newman result | 186 requests, 84 test scripts, **201 assertions, 1 failed**: `TC_FR07_DUPLICATE_001: product 2 appears once with quantity 3 (FR-07)` |
+| Screenshots | `evidence/ci/fail/CI_Fail_Run_Summary.png`, `CI_Fail_Job_Steps.png`, `CI_Fail_Newman_Report_Summary.png` |
+| Raw evidence | `evidence/ci/fail/CI_Fail_Newman_Log.txt`, `CI_Fail_Newman_Report.html` |
+
+The next commit regenerates the suite without `--include`, which restores the content of the passing commit, so `main` is green again.
 
 ## 4. Notes
 
-- Inputs now also include repository **secrets** `ADMIN_EMAIL` and `ADMIN_PASSWORD` (the SUT's seeded admin account), passed to Newman as `adminEmail`/`adminPassword`. They are needed by the admin login in `00 - Smoke Tests` and by the FR-14 admin cases. Do not put them in repository variables or in the collection.
-- Every workflow run so far (for example the run for commit `691a2da`) stopped at *Validate required configuration* because `BASE_URL` and `STUDENT_ID` are not set; Newman has never run on GitHub Actions.
-- The current collection has one request per workbook case. Its latest local run (`reports/newman/HW06_Full_Collection_20261203.*`, isolated SUT at `http://localhost:3301`) has 47 failing cases caused by 12 genuine SUT bugs (`docs/BUG_REPORTS.md`). A run of the full collection therefore cannot be all-passing while the SUT is unchanged. For the required **all-passing** sample commit, the workflow must run a subset that the current SUT passes (for example `--folder` on a regression folder of passing cases); the **one-failing** sample commit then changes a single assertion or adds one known-failing case. This choice is still open.
-- The workflow does not start the SUT. A GitHub-hosted runner cannot reach `localhost` on the developer's machine. One option is to check out `ttbhanh/eshop-sut` in the job, start `backend/server.js` on the runner, and set `baseUrl=http://localhost:3000`; this keeps the Newman hostname at `localhost`, which the assignment accepts.
-- Local Newman reports are not GitHub Actions evidence. No CI run, sample commit, or screenshot has been invented.
+- The run-page screenshots were taken with headless Chrome while signed out, so GitHub hides the step logs ("Sign in to view logs"). The Newman results are shown by the report screenshots and by the log text files, which were downloaded from the same runs with `gh run view --log` and `gh run download`.
+- GitHub shows a warning that `actions/checkout@v4` and `actions/setup-node@v4` target Node.js 20 and are run on Node.js 24. It does not affect the tests.
+- Earlier runs (before commit `014312c`) all stopped at the configuration check because no SUT URL was configured. Newman did not run in them.

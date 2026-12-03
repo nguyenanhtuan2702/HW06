@@ -133,7 +133,14 @@ Newman execution confirms the script log, and the imported Desktop collection co
 
 ## 9. CI/CD Integration
 
-Workflow configuration and remaining CI work are documented in `CI_CD_REPORT.md`. No GitHub Actions passing/failing run URLs or corresponding CI screenshots are recorded yet; existing local Newman reports do not satisfy that requirement.
+GitHub Actions starts the SUT on the runner (`localhost:3000`, SUT pinned to `ttbhanh/eshop-sut@85af3ba`) and runs the regression suite `postman/HW06_CI_Regression.json`: the smoke folder plus the 78 cases that pass; the 47 known-bug cases are excluded and tracked in `docs/BUG_REPORTS.md`.
+
+| Sample | Commit | Run | Result |
+|---|---|---|---|
+| All passing | `014312c` | [run 47138102110](https://github.com/nguyenanhtuan2702/HW06/actions/runs/47138102110) | Success: 199 assertions, 0 failed |
+| One failing case | `884ce8e` (adds TC_FR07_DUPLICATE_001, BUG-03) | [run 47138317711](https://github.com/nguyenanhtuan2702/HW06/actions/runs/47138317711) | Failure: 201 assertions, 1 failed |
+
+Configuration, screenshots, and logs: `CI_CD_REPORT.md`, `evidence/ci/pass/`, `evidence/ci/fail/`.
 
 See `CI_CD_REPORT.md` and `evidence/ci/`.
 
@@ -158,6 +165,6 @@ Key lessons proposed for review: separate requirements from examples and impleme
 1. Fill in student name, course/class, repository URL, and group-duplication check.
 2. Review the corrected oracles in Section 4 and the 12 bug reports in `docs/BUG_REPORTS.md`.
 3. Create the GitHub Issues for BUG-01 to BUG-12, attach a screenshot to each, and record the issue URLs.
-4. Configure the GitHub Actions variables/secrets (`BASE_URL`, `STUDENT_ID`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`), then capture one passing and one failing Actions run.
+4. Done: GitHub Actions passing and failing sample runs are recorded in `CI_CD_REPORT.md` with screenshots.
 5. Draw/export the required Agent Skill diagram personally; review/personalize the suggested AI Critique draft.
 6. Refresh the commit log and prepare the final submission ZIP/PDF.

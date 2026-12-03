@@ -46,7 +46,7 @@ FR-07 student-added cases: 5 earlier manual cases plus 5 extension cases. Bug de
 3. Proposed case verdicts and rationales are recorded in the workbook; the student accepted them as a batch KEEP decision on 2026-12-03.
 4. Done: all 125 cases are executed from the committed collection (78 PASS / 47 FAIL); review the corrected oracles in `docs/report.md` §4.
 5. Create GitHub Issues for BUG-01 … BUG-12 (`docs/BUG_REPORTS.md`) with a screenshot each.
-6. Configure `BASE_URL`, `STUDENT_ID`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` and run the GitHub Actions pass/fail demonstrations.
+6. Done: GitHub Actions pass/fail sample runs (`docs/CI_CD_REPORT.md`, `evidence/ci/`).
 7. Draw the Agent Skill diagram yourself; the supplied pseudocode is a design aid only.
 8. Complete the student identity/repository fields, review the AI Critique draft, update commit/run links, and prepare the final submission ZIP.
 
@@ -55,8 +55,8 @@ FR-07 student-added cases: 5 earlier manual cases plus 5 extension cases. Bug de
 - `docs/`: main report, AI audit, AI Critique draft, API case audits, and CI/CD status.
 - `test-cases/`: Excel workbook with API cases and a summary sheet.
 - `postman/`: exported collection and local environment files.
-- `scripts/`: local Newman runner helper.
-- `.github/workflows/`: GitHub Actions Newman workflow; it requires a reachable SUT URL in repository variables.
+- `scripts/`: local Newman runner helper and the CI regression-suite generator.
+- `.github/workflows/`: GitHub Actions workflow that starts the SUT on the runner and runs the Newman regression suite.
 - `reports/newman/`: actual Newman HTML reports.
 - `evidence/`: genuine screenshots for header verification, CI runs and bugs.
 - `agent-skill/`: pseudocode and instructions for your self-drawn diagram.

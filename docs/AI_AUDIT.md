@@ -468,7 +468,7 @@ A test case can be `VALID` while `NOT RUN`. A test case with a useful idea but a
 | Postman coverage | One request per workbook case in folders `01`–`03` of the committed collection; admin credentials come from the private environment only |
 | FR-05/FR-14 per-feature screenshots | PENDING_HUMAN; Newman HTML/logs are saved, but these are not screenshots |
 | Postman Desktop Console screenshot | PENDING_HUMAN; imported script is visible in Desktop, but the Console screenshot could not be captured/saved through Computer Use |
-| GitHub Actions CI/CD evidence | Still absent; hosted pass/fail runs and screenshots remain outstanding |
+| GitHub Actions CI/CD evidence | Passing run 47138102110 (commit 014312c) and failing run 47138317711 (commit 884ce8e) with screenshots; see `docs/CI_CD_REPORT.md` |
 
 ---
 
@@ -556,6 +556,9 @@ The tool name is recorded as **Copilot SDK in VS Code**, matching the assistant 
 | 3 | “bạn có thể chụp ảnh evidence được ko” | Explained which screenshots could be captured from real runs and recommended that the student capture the X-Student-Id Console screenshot personally; the diagram must be self-drawn. No screenshot was taken. |
 | 4 | “kiểm tra dùm tôi” (with a pasted summary of the Section 10 run) | Verified the counts against the workbook and reports (they matched; host `localhost:3301`; no secrets). Found: the executed collection was not in the repository; STU_FR05_003 returned HTTP 500 `SQLITE_ERROR` (SEC-05) but was `BLOCKED`; TC_FR05_AI_032 created a product without a JWT but was `BLOCKED`; `BLOCKED` was used for executed cases; report §7 omitted these bugs; the log was UTF-16. Confirmed the causes in `eshop-sut/backend/server.js`. |
 | 5 | “Sửa hết đi” | Rebuilt the collection, corrected oracles, re-ran Newman, updated workbook and documents (11.2). |
+| 6 | “Commit the working tree changes with a sensible message.” | Commit `2d964a5`. |
+| 7 | “Tiếp theo nên làm gì” | Proposed order: CI/CD, GitHub Issues, screenshots, student-only items, packaging. |
+| 8 | “làm mấy phần này cho tôi lun đi làm trên github này https://github.com/nguyenanhtuan2702/HW06 phần chụp ảnh bạn chụp dùm tui lun cũng được” (with the CI/CD plan pasted) | CI/CD pipeline and both sample runs (11.3). |
 
 ### 11.2 Work performed in interaction 5
 
@@ -565,3 +568,11 @@ The tool name is recorded as **Copilot SDK in VS Code**, matching the assistant 
 - **Workbook.** Expected Status, Expected Response (oracle), Actual Status, Actual Result, Execution, Evidence and Notes updated for all 125 cases from the run; Summary sheet bug counts filled (2/5/5) and the stray `160` cell cleared.
 - **Bugs.** `docs/BUG_REPORTS.md` with 12 bugs (BUG-01 … BUG-12), each confirmed in the run and in the SUT source; report §6–§8 and §11 updated.
 - **Not done by AI:** GitHub Issues, screenshots, GitHub Actions runs, the self-drawn diagram, and the final AI Critique wording remain the student's tasks.
+
+### 11.3 Work performed in interaction 8 (CI/CD)
+
+- Rewrote `.github/workflows/api-tests.yml`: checks out `ttbhanh/eshop-sut` at a pinned commit, starts the backend on the runner (`localhost:3000`), runs Newman on `postman/HW06_CI_Regression.json`, uploads the HTML report.
+- Added `scripts/build-ci-regression.js`, which builds the regression suite from the full collection and the reference run (78 passing cases; 47 known-bug cases excluded), with `--include <CaseID>` for the failing demonstration.
+- With the student's permission, set the repository variable `STUDENT_ID` and secrets `ADMIN_EMAIL`, `ADMIN_PASSWORD` with `gh`, and pushed to `main`.
+- Passing sample: commit `014312c`, run 47138102110, 199 assertions, 0 failed. Failing sample: commit `884ce8e` (adds TC_FR07_DUPLICATE_001 / BUG-03), run 47138317711, 201 assertions, 1 failed. A third commit restores the passing suite.
+- With the student's permission, captured screenshots of both runs with headless Chrome (signed out, so step logs are hidden), downloaded each run's Newman log and HTML artifact with `gh`, and screenshotted the artifacts. Files are in `evidence/ci/pass/` and `evidence/ci/fail/`. These are captures of the real runs; nothing was edited.
