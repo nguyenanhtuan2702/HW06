@@ -1,3 +1,6 @@
+5d8a943 | 2026-12-04 09:21 | Nguyen Anh Tuan | Bổ sung link video + chấm lại điểm
+e49adc2 | 2026-12-04 08:50 | Nguyen Anh Tuan | Add skill for agent
+8e1f59b | 2026-12-04 00:26 | Nguyen Anh Tuan | Refresh commit log
 9fc4210 | 2026-12-04 00:25 | Nguyen Anh Tuan | Add FR-05/FR-14 evidence, issue screenshots, final docs and PDFs
 2f68315 | 2026-12-03 22:27 | Nguyen Anh Tuan | CI: restore the passing regression suite and record both sample runs
 884ce8e | 2026-12-03 22:25 | Nguyen Anh Tuan | CI demo: add one known-failing case to the regression suite

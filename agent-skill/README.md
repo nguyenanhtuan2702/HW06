@@ -1,5 +1,10 @@
 # Agent Skill — AI-driven API Test Generator
 
-The pseudocode and design decisions are drafted in `pseudocode.md`. The assignment still requires a design diagram that is self-drawn by the student. Create your own diagram in a diagramming tool and save/export it as `diagram.png`. Do not use an AI-generated diagram as the submitted self-drawn artifact.
+| File | Content |
+|---|---|
+| `pseudocode.md` | Pseudocode and design decisions of the generator |
+| `diagram.png` | Design diagram, drawn by the student in Lucidchart |
+| `demo-output/FR05_test_cases.md` | Demonstration output of the skill for FR-05 |
+| `../.github/skills/api-test-generator/SKILL.md` | The skill itself, in the GitHub Copilot project-skills location |
 
-Review and personalize the pseudocode before submission. An optional demonstration video can be linked here after recording it yourself.
+Demonstration video: https://www.youtube.com/watch?v=4ZDj429oTaM

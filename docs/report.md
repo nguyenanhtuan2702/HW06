@@ -149,7 +149,8 @@ See `CI_CD_REPORT.md` and `evidence/ci/`.
 - Design overview: Parse authoritative requirements, derive traceable test candidates, flag unspecified oracles, and record human approval before execution.
 - Self-drawn diagram: `agent-skill/diagram.png`
 - Pseudocode: `agent-skill/pseudocode.md`
-- Demonstration video (YouTube): [Link](https://www.youtube.com/watch?v=4ZDj429oTaM)
+- Skill file (GitHub Copilot project skill): `.github/skills/api-test-generator/SKILL.md`; demonstration output: `agent-skill/demo-output/FR05_test_cases.md`
+- Demonstration video (YouTube): https://www.youtube.com/watch?v=4ZDj429oTaM
 
 ## 11. Limitations and Lessons Learned
 

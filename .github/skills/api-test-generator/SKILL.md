@@ -1,4 +1,3 @@
-
 ---
 name: api-test-generator
 description: Generate traceable API test cases from the EShop API specification for the HW06 assignment. Use when analyzing an API, creating test cases, or reviewing API test coverage.

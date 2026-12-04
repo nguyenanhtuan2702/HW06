@@ -54,14 +54,15 @@ FR-07 student-added cases: 5 earlier manual cases plus 5 extension cases. Bug de
 
 ## Folder guide
 
-- `docs/`: main report, AI audit, AI Critique draft, API case audits, and CI/CD status.
+- `docs/`: main report, AI audit, AI Critique, bug reports, API case audits, CI/CD report and commit log (Markdown + PDF).
 - `test-cases/`: Excel workbook with API cases and a summary sheet.
 - `postman/`: exported collection and local environment files.
 - `scripts/`: local Newman runner helper and the CI regression-suite generator.
 - `.github/workflows/`: GitHub Actions workflow that starts the SUT on the runner and runs the Newman regression suite.
 - `reports/newman/`: actual Newman HTML reports.
 - `evidence/`: genuine screenshots for header verification, CI runs and bugs.
-- `agent-skill/`: pseudocode and instructions for your self-drawn diagram.
+- `agent-skill/`: Agent Skill pseudocode, diagram and demonstration output.
+- `.github/skills/api-test-generator/`: the Agent Skill (`SKILL.md`) in the Copilot project-skills location.
 - `issues/`: bug report template.
 
 ## Before publishing the repository
