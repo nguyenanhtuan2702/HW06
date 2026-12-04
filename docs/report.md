@@ -149,7 +149,7 @@ See `CI_CD_REPORT.md` and `evidence/ci/`.
 - Design overview: Parse authoritative requirements, derive traceable test candidates, flag unspecified oracles, and record human approval before execution.
 - Self-drawn diagram: `agent-skill/diagram.png`
 - Pseudocode: `agent-skill/pseudocode.md`
-- Demonstration video (YouTube): _link to be added_
+- Demonstration video (YouTube): [Link](https://www.youtube.com/watch?v=4ZDj429oTaM)
 
 ## 11. Limitations and Lessons Learned
 
@@ -159,20 +159,3 @@ Key lessons proposed for review: separate requirements from examples and impleme
 
 - EShop SUT repository and API specification: https://github.com/ttbhanh/eshop-sut
 - Course materials: HW06 API Testing assignment PDF supplied by the student.
-
-## 13. Remaining student actions
-
-Done:
-
-- 125/125 cases executed (Section 6); 12 bug reports in `docs/BUG_REPORTS.md`.
-- GitHub Issues #204–#215 on `nguyenanhtuan2702/eshop-sut`; the student attached the FR-05/FR-14 Postman screenshots to #204, #205 and #211–#215.
-- GitHub Actions passing and failing sample runs, with screenshots (`CI_CD_REPORT.md`).
-- AI Critique (`docs/AI_CRITIQUE.md`) and self-assessment in `README.md` (93/100).
-- Agent Skill diagram `agent-skill/diagram.png`, drawn by the student in Lucidchart.
-- Student information, group-duplication check, and student review of the Section 4 oracles and the 12 bug reports.
-- Postman Console screenshot (`evidence/pre-request/`) and FR-05/FR-14 Postman screenshots of the key failing cases (`evidence/FR-05/`, `evidence/FR-14/`).
-
-Still to do:
-
-1. Optional: record the Agent Skill demonstration video and paste its YouTube link in Section 10 (placeholder `_link to be added_`).
-2. Commit and push, refresh `docs/commit-log.txt`, export the PDFs, and build the submission ZIP.

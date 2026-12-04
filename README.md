@@ -38,8 +38,8 @@ FR-07 student-added cases: 5 earlier manual cases plus 5 extension cases. Bug de
 | 1 | API 1 (FR-05) — full pipeline (generate + audit + extend + execute + bugs) | 30 | 28 |
 | 2 | API 2 (FR-07) — full pipeline | 30 | 29 |
 | 3 | API 3 (FR-14) — full pipeline | 30 | 28 |
-| 4 | Agent Skills (AI-driven test generator) | 10 | 8 |
-| | **Total** | **100** | **93** |
+| 4 | Agent Skills (AI-driven test generator) | 10 | 10 |
+| | **Total** | **100** | **95** |
 
 ## Suggested workflow
 
